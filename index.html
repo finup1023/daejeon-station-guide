@@ -305,7 +305,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .me circle{fill:#2f7bff;stroke:#fff;stroke-width:6}.me .pulse{fill:rgba(47,123,255,.3);stroke:none}
 .me text{fill:#2f7bff;font-weight:900;paint-order:stroke;stroke:var(--bg);stroke-width:7}
 @media(prefers-reduced-motion:reduce){.me,.fbar i{transition:none}}
-.blk{fill:url(#hatch)}.blkt{fill:#8a929c;font-weight:700}
+.blk{fill:url(#hatch)}.walkway{fill:#fff;stroke:#b9cdf0;stroke-width:3}.walkt{fill:#5b7bb5;font-weight:700}.routing .walkt{display:none}.blkt{fill:#8a929c;font-weight:700}
 .wall{fill:none;stroke:#8a929c;stroke-width:5;stroke-linecap:square}
 .gate{cursor:pointer;outline:none}.gate rect{fill:#1f9a6b;stroke:#fff;stroke-width:3}.gate path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .gate text{fill:#13724e;font-weight:900;paint-order:stroke;stroke:var(--soft);stroke-width:7}
@@ -542,18 +542,18 @@ const FLOORS={
    {n:'3번 출구',x:380,y:708,d:'맞이방 아래쪽 3번 출구.'},
    {n:'2번 출구',x:720,y:708,d:'맞이방 아래쪽 2번 출구.'},
    {n:'1번 출구',x:1006,y:600,side:'r',d:'맞이방 오른쪽 끝 1번 출구.'}]},
- f4:{n:'4층',s:'식당가',h:360,rooms:[
-  {id:'d1',n:'탐앤탐스',k:'food',r:[690,40,143,82],d:'카페.'},
-  {id:'d2',n:'미미짬뽕',k:'food',r:[837,40,143,82],d:'중식.'},
-  {id:'d3',n:'수순두부',k:'food',r:[690,126,143,82],d:'순두부 전문점.'},
-  {id:'d4',n:'육거리\n소문난 만두',k:'food',r:[837,126,143,82],d:'만두 전문점.'},
-  {id:'d5',n:'엘리베이터',k:'move',r:[540,240,96,40],door:[588,280],d:'층간 이동 엘리베이터.'},
-  {id:'d6',n:'에스컬레이터',lab:'에스컬\n레이터',k:'move',r:[540,90,96,140],door:[588,230],d:'3층 맞이방과 이어지는 에스컬레이터.'},
-  {id:'d7',n:'던킨\n도넛',k:'food',r:[224,50,96,190],d:'도넛·커피.'},
-  {id:'d8',n:'정동\n하나미',k:'food',r:[324,50,96,190],d:'식당.'},
-  {id:'d9',n:'틈새\n라면',k:'food',r:[424,50,96,190],d:'라면 전문점.'},
-  {id:'d10',n:'남자 화장실',k:'wc',r:[0,240,190,44],d:'4층 남자 화장실.'},
-  {id:'d11',n:'여자 화장실',k:'wc',r:[0,290,190,44],d:'4층 여자 화장실.'}],
+ f4:{n:'4층',s:'식당가',h:390,walk:[[186,250,814,70]],rooms:[
+  {id:'d1',n:'탐앤탐스',k:'food',r:[837,164,143,80],d:'카페.'},
+  {id:'d2',n:'미미짬뽕',k:'food',r:[690,164,143,80],d:'중식.'},
+  {id:'d3',n:'수순두부',k:'food',r:[837,80,143,80],d:'순두부 전문점.'},
+  {id:'d4',n:'육거리\n소문난 만두',k:'food',r:[690,80,143,80],d:'만두 전문점.'},
+  {id:'d5',n:'엘리베이터',k:'move',r:[540,326,96,44],door:[588,326],d:'층간 이동 엘리베이터. 통로 아래쪽에 있어요.'},
+  {id:'d6',n:'에스컬레이터',lab:'에스컬\n레이터',k:'move',r:[540,150,96,96],door:[588,246],d:'3층 맞이방과 이어지는 에스컬레이터.'},
+  {id:'d7',n:'던킨\n도넛',k:'food',r:[424,56,96,190],d:'도넛·커피.'},
+  {id:'d8',n:'정동\n하나미',k:'food',r:[324,56,96,190],d:'식당.'},
+  {id:'d9',n:'틈새\n라면',k:'food',r:[224,56,96,190],d:'라면 전문점.'},
+  {id:'d10',n:'남자 화장실',k:'wc',r:[0,236,186,44],d:'4층 남자 화장실.'},
+  {id:'d11',n:'여자 화장실',k:'wc',r:[0,284,186,44],d:'4층 여자 화장실.'}],
   exits:[]}
 };
 /* ===== QR 길찾기 데이터 =====
@@ -575,7 +575,7 @@ const NODES={
  f2:{p:{q:[170,30],r:[540,30],r2:[540,120],t:[600,120],s:[560,200],u:[600,300],v:[600,470]},e:'q-r r-r2 r2-t t-s t-u u-v'},
  f3:{p:{A:[135,240],B:[390,240],C:[560,240],D:[770,240],E:[865,205],e0:[780,205],p1:[175,240],p2:[313,240],p3:[523,240],p4:[680,240],Y:[20,240],X:[20,600],T:[890,425],F:[135,460],G:[390,460],H:[560,460],I:[770,460],P:[840,460],J:[880,460],M:[880,600],K:[960,600],L:[40,460],Z:[18,330],N:[380,600],O:[720,600],Q:[135,600],m1:[182,460],m2:[250,460],m3:[323,460],n0:[522,460],n1:[582,460],n2:[632,460],n3:[676,460],n4:[722,460]},
   e:'A-p1 p1-p2 p2-B B-p3 p3-C C-p4 p4-D D-e0 e0-E F-m1 m1-m2 m2-m3 m3-G G-n0 n0-H H-n1 n1-n2 n2-n3 n3-n4 n4-I I-P P-J J-M M-K B-G D-I L-F G-N I-O Q-N N-O O-M L-Z A-Y Q-X J-T'},
- f4:{p:{m1:[200,285],m2:[440,285],m3:[588,285],m4:[665,285],m5:[840,285]},e:'m1-m2 m2-m3 m3-m4 m4-m5'}};
+ f4:{p:{m0:[190,285],m1:[200,285],m2:[440,285],m3:[588,285],m4:[665,285],m5:[840,285]},e:'m0-m1 m1-m2 m2-m3 m3-m4 m4-m5'}};
 const LINKS=[
  {a:['f1','a3'],b:['f3','c26'],k:'에스컬레이터'},
  {a:['f3','c26'],b:['f2','b4'],k:'계단'},
@@ -792,6 +792,7 @@ function lab(n,x,y,fs){const L=n.split('\n');return `<text x="${x}" y="${y-(L.le
 function planSVG(f,o={}){const F=FLOORS[f],H=F.h;let g='';
  if(f==='f3')g+=`<rect x="0" y="0" width="1000" height="90" fill="url(#trk)"/>`;
  if(F.blocks)g+=F.blocks.map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" class="blk"/>`).join('')+(f==='f3'?`<text x="75" y="138" text-anchor="middle" font-size="20" class="blkt">통행 불가</text>`:'');
+ if(F.walk){g+=`<rect x="0" y="0" width="1000" height="${H}" class="blk"/>`+F.walk.map(w=>`<rect x="${w[0]}" y="${w[1]}" width="${w[2]}" height="${w[3]}" class="walkway"/>`).join('');const w=F.walk[0];g+=`<text x="${w[0]+w[2]-20}" y="${w[1]+w[3]/2}" text-anchor="end" dominant-baseline="middle" font-size="17" class="walkt">🚶 다닐 수 있는 길</text><text x="95" y="130" text-anchor="middle" font-size="20" class="blkt">통행 불가</text>`}
  if(F.walls)g+=`<path d="${F.walls}" class="wall"/>`;
  if(F.top)g+=`<text x="${o.zx?(o.zx[0]+o.zx[1])/2:500}" y="-22" text-anchor="middle" font-size="19" font-weight="700" fill="var(--sub)">${esc(F.top)} ↑</text>`;
  g+=F.rooms.filter(r=>r.r||r.p).map(r=>{const on=(r.id===o.sel||r.id===o.dest)?' on':'',dim=o.path&&r.id!==o.dest&&r.id!==o.via?' dim':'';

@@ -138,7 +138,7 @@ dl.kv dt{color:var(--sub)}dl.kv dd{margin:0}
 #fdetail::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 #fdetail.show{transform:none}#fdetail:not(.show){visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
 #fdetail h3{margin:2px 40px 0 0;font-size:24px}
-#fdetail p{margin:6px 0 0;font-size:18px}
+#fdetail p{margin:6px 0 0;font-size:18px}#fdetail .pdirbig{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:var(--acc2);color:var(--acc);font-weight:900}
 /* 연계 교통 */
 .line1 ol{margin:4px 0 0;padding:0;list-style:none;position:relative}
 .line1 ol::before{content:"";position:absolute;left:13px;top:12px;bottom:12px;width:6px;border-radius:3px;background:var(--acc)}
@@ -161,6 +161,28 @@ td.n{text-align:right;white-space:nowrap}
 .ctabs button b{display:block;font-size:18px}.ctabs button span{font-size:15px;color:var(--sub)}
 .ctabs button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
 .steps{margin:0;padding:0;list-style:none}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.cgrid button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-align:center}
+.cgrid .ce{font-size:30px;line-height:1.2}
+.cgrid b{font-size:18px}
+.cgrid button>span:last-child{font-size:14px;color:var(--sub)}
+.cgrid button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+.cgrid button[aria-pressed=true] b{color:var(--acc)}
+.cstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.cstat div{background:var(--acc2);border-radius:14px;padding:10px 6px;text-align:center}
+.cstat small{display:block;font-size:13px;color:var(--sub)}
+.cstat b{display:block;font-size:16px;color:var(--acc);margin-top:2px;word-break:keep-all}
+.csum{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-size:17px;line-height:1.5}
+.csteps{margin:0;padding:0;list-style:none}
+.cstop{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff}
+.cstop .chead{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.cnum{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center}
+.cem{font-size:22px}
+.ctm{margin-left:auto;font-weight:900;color:var(--acc);font-size:16px}
+.cstop b{font-size:19px;display:block}
+.cstop p{margin:4px 0 10px;font-size:16px;color:var(--sub)}
+.cstop .mini{display:inline-flex;align-items:center;text-decoration:none}
+.cmove{text-align:center;color:var(--sub);font-size:15px;font-weight:700;padding:6px 0}
 .steps li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;position:relative;padding-bottom:14px}
 .steps li::before{content:"";position:absolute;left:30px;top:40px;bottom:0;width:2px;background:var(--line)}
 .steps li:last-child::before{display:none}
@@ -202,7 +224,7 @@ td.n{text-align:right;white-space:nowrap}
 .qrbig{width:64px;height:64px;margin:0 auto;border-radius:20px;background:var(--acc);color:#fff;display:grid;place-items:center}
 .qlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .qlist b{display:block;font-size:19px}.qlist small{display:block;font-size:15px;color:var(--sub)}.oi{flex:none;width:44px;height:44px;border-radius:12px;background:var(--acc2);color:var(--acc);display:grid;place-items:center}
-.bigpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bigpick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:100px;border:0;border-radius:16px;background:var(--chip);color:var(--ink);cursor:pointer}.bigpick button svg{color:var(--acc)}.bigpick b{font-size:21px}
+.bigpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bigpick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:100px;border:0;border-radius:16px;background:var(--chip);color:var(--ink);cursor:pointer}.bigpick button svg{color:var(--acc)}.bigpick b{font-size:21px}.bigpick .pdir{font-size:14px;color:var(--sub);text-align:center;line-height:1.3;padding:0 6px}
 button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.menu>svg{flex:none;color:var(--acc)}
 .back{display:inline-flex;align-items:center;min-height:40px;padding:0 4px;margin-bottom:8px;border:0;background:none;color:var(--sub);font-weight:700;font-size:18px;cursor:pointer;text-decoration:none}
 .rsum{display:flex;gap:12px;align-items:stretch;padding:14px;border-radius:16px;background:var(--acc);color:#fff;margin-bottom:12px}
@@ -221,7 +243,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .leg{margin-bottom:14px}
 .leg h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:18px}
 .lno{flex:none;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;display:grid;place-items:center}
-.rm.dim rect,.rm.dim polygon{opacity:.35}.routing .rm.dim text:not(.emo),.routing .gate text,.routing .blkt{display:none}.rm text.emo{font-weight:400}.routing .gate{opacity:.5}
+.rm.dim rect,.rm.dim polygon{opacity:.35}.routing .gate text,.routing .blkt{display:none}.rm text.emo{font-weight:400}.routing .gate{opacity:.5}
 .route-bg{fill:none;stroke:var(--bg);stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
 .route{fill:none;stroke:var(--acc);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 18}
 @media(prefers-reduced-motion:no-preference){.route{animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-20}}.pulse{animation:pl 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.3);opacity:0}}}
@@ -393,10 +415,11 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 
 <section class="view page" id="v-tour"><div class="wrap">
  <h2 class="t">관광 코스</h2>
- <p class="lead">대전역에서 출발하는 코스 4가지. "지도에서 보기"를 누르면 지도로 넘어가요.</p>
- <div class="ctabs" id="ctabs" role="group" aria-label="코스 선택"></div>
- <div class="box" id="csum"></div>
- <ol class="steps" id="steps"></ol>
+ <p class="lead">대전역에서 출발하는 코스예요. 하나를 고르세요.</p>
+ <div class="cgrid" id="ctabs" role="group" aria-label="코스 선택"></div>
+ <div id="csum"></div>
+ <ol class="csteps" id="steps"></ol>
+ <small class="note" style="display:block;margin-top:8px">시간은 예시예요. 운영시간·휴무일은 방문 전에 확인하세요.</small>
 </div></section>
 <div id="fdetail" aria-live="polite"></div>
 </main>
@@ -469,11 +492,11 @@ const FLOORS={
   gates:[{id:'g1',n:'타는 곳 가는 길 ①',x:390,y:338,d:'맞이방에서 홈 입구가 있는 위쪽 통로로 올라가는 길(왼쪽). 매표창구 묶음과 역무실 묶음 사이예요. 3·4번~7·8번 홈은 이쪽이 가까워요.'},
    {id:'g2',n:'타는 곳 가는 길 ②',x:772,y:338,d:'맞이방에서 홈 입구가 있는 위쪽 통로로 올라가는 길(오른쪽). 역무실 오른쪽 매장과 철도사법경찰대 사이예요. 9·10번, 11·12번 홈은 이쪽이 가까워요.'}],
   rooms:[
-  {id:'c1',n:'3·4번 홈',k:'plat',r:[150,96,110,64],door:[175,175],d:'3·4번 타는 곳으로 내려가는 입구. 열차별 타는 곳은 승차권과 전광판을 확인하세요.'},
-  {id:'c2',n:'5·6번 홈',k:'plat',r:[290,96,110,64],door:[313,175],d:'5·6번 타는 곳 입구.'},
-  {id:'c3',n:'7·8번 홈',k:'plat',r:[430,96,110,64],door:[523,175],d:'7·8번 타는 곳 입구.'},
-  {id:'c4',n:'9·10번 홈',k:'plat',r:[620,96,120,64],door:[680,175],d:'9·10번 타는 곳 입구.'},
-  {id:'c5',n:'11·12번 홈',k:'plat',r:[800,96,130,64],door:[865,175],d:'11·12번 타는 곳 입구.'},
+  {id:'c1',n:'3·4번 홈',k:'plat',r:[150,96,110,64],door:[175,175],dir:'⬆ 상행 · 서울·수서 방면 KTX·SRT',d:'⬆ 상행(서울 방면) · 경부고속선·경부선 KTX·SRT. 광명·서울·행신, 천안아산·동탄·수서, 수원·영등포 방면. 타기 전에 승차권과 전광판의 타는 곳 번호를 꼭 확인하세요.'},
+  {id:'c2',n:'5·6번 홈',k:'plat',r:[290,96,110,64],door:[313,175],dir:'⬆ 상행 · 서울 방면 일반열차',d:'⬆ 상행(서울 방면) · 경부선 일반열차(ITX-새마을·ITX-마음·무궁화호). 천안·수원·영등포·서울 방면.'},
+  {id:'c3',n:'7·8번 홈',k:'plat',r:[430,96,110,64],door:[523,175],dir:'⬇ 하행 · 부산 방면 일반열차',d:'⬇ 하행(부산 방면) · 경부선 일반열차, 충북선(청주·제천 방면) 열차가 쓰는 홈이에요. 열차마다 달라질 수 있으니 전광판을 꼭 확인하세요.'},
+  {id:'c4',n:'9·10번 홈',k:'plat',r:[620,96,120,64],door:[680,175],dir:'⬇ 하행 · 부산 방면 KTX·SRT',d:'⬇ 하행(부산 방면) · 경부고속선 KTX·SRT(동대구·울산·부산), 경부선 일반열차(부산·신해운대), 경전선(마산·진주 방면).'},
+  {id:'c5',n:'11·12번 홈',k:'plat',r:[800,96,130,64],door:[865,175],dir:'⬇ 하행 · 부산 방면 (임시)',d:'⬇ 하행(부산 방면) 쪽 홈이에요. 공사 등으로 임시로 쓰지 않을 때가 있어 전광판에 이 번호가 뜰 때만 이용하세요.'},
   {id:'c6',n:'복순도가',k:'food',r:[200,180,110,40],d:'막걸리·전통주 매장.'},
   {id:'c7',n:'도심속작은자연 flos',k:'shop',r:[316,180,190,40],d:'꽃·식물 매장.'},
   {id:'c8',n:'여자 화장실',k:'wc',r:[40,300,80,60],door:[40,330],d:'3층 왼쪽 여자 화장실. 위쪽은 막혀 있어서 맞이방 아래쪽에서 왼쪽 통로로 들어가요.'},
@@ -583,30 +606,30 @@ const BUS=[
 const PARK=[['선상 주차장',355,'맞이방 직결, 가장 가까움'],['동광장 제2',102,'동광장·소제동 방면'],['서광장 제1',75,'서광장 택시 승강장 옆'],['판암역 환승주차장','—','지하철 판암역에 세우고 1호선으로 3정거장']];
 const ETC=[['택시','서광장 택시 승강장. 유성온천 지구까지 약 11km.'],['짐 보관','대전트래블라운지 캐리어 보관실, 역내 물품보관함'],['역 대표번호','1544-7788'],['관광안내','대전역 관광안내소 042-221-1905']];
 const COURSES=[
- {id:'old',n:'원도심 걸어서',s:'도보 · 반나절',sum:'지하철 없이 걸어서 도는 코스. 시장 먹거리와 빵집, 원도심 거리를 한 번에 봐요.',steps:[
-  ['10:00','대전역 서광장','출발. 트래블라운지에 짐을 맡기면 가볍게 다녀요.','wsq','출발'],
-  ['10:10','꿈돌이하우스','대전 캐릭터 굿즈와 VR 드라이브. 월요일 휴무.','kkd','도보 약 7분'],
-  ['10:50','대전 중앙시장','먹거리 골목에서 간단히 요기.','mkt','도보'],
-  ['11:50','목척교 · 대전천','중앙로가 하천을 건너는 다리, 산책로.','mok','도보'],
-  ['12:20','으능정이 문화의거리','LED 스카이로드가 있는 번화가.','eun','도보'],
-  ['12:50','성심당 본점','점심 겸 빵 쇼핑. 줄이 길 수 있어요.','ssm','도보'],
-  ['14:00','중앙로역 → 대전역','지하철로 1정거장, 걷기 지치면 추천.','jng','지하철 1정거장']]},
- {id:'sj',n:'동광장 소제동',s:'도보 · 2~3시간',sum:'역 뒤편 동광장으로 나가 옛 철도관사촌 골목을 걷는 짧은 코스. 기차 시간이 애매할 때 좋아요.',steps:[
-  ['13:00','대전역 맞이방','동광장 방면으로 나가요.','st','출발'],
-  ['13:10','동광장 (호국철도광장)','광장 공원과 조형물.','esq','도보'],
-  ['13:30','소제동 카페거리','관사촌 골목 카페·식당.','sj','도보'],
-  ['15:30','대전역 성심당 (2층)','열차 타기 전 빵 포장.','ssd','도보']]},
- {id:'sci',n:'엑스포·수목원',s:'지하철+버스 · 하루',sum:'1호선 정부청사역에서 내려 한밭수목원과 엑스포과학공원(한빛탑)을 보는 코스. 정부청사역에서 수목원까지는 걸으면 꽤 멀어 버스나 택시를 추천해요.',steps:[
-  ['10:00','대전역 (지하철)','1호선 반석 방면 탑승.','mt','출발'],
-  ['10:20','정부청사역','대전역에서 8정거장.',null,'지하철'],
-  ['10:40','한밭수목원','도심 속 큰 수목원.',null,'버스·택시 환승'],
-  ['13:00','엑스포과학공원 · 한빛탑','1993 대전엑스포 기념 공원, 한빛탑 전망.',null,'도보'],
-  ['16:00','대전역 복귀','정부청사역에서 1호선 판암 방면.','st','지하철']]},
- {id:'ys',n:'유성온천',s:'지하철 · 반나절',sum:'1호선 한 번이면 가는 온천 지구. 갈아탈 필요가 없어 짐이 있어도 편해요.',steps:[
-  ['14:00','대전역 (지하철)','1호선 반석 방면 탑승.','mt','출발'],
-  ['14:30','유성온천역','대전역에서 12정거장.',null,'지하철'],
-  ['14:40','유성온천 지구','온천 호텔·대중탕, 먹자골목.',null,'도보'],
-  ['18:00','대전역 복귀','유성온천역에서 판암 방면.','st','지하철']]}
+ {id:'old',e:'🚶',n:'원도심 걸어서',s:'도보 · 반나절',sum:'지하철 없이 걸어서 도는 코스. 시장 먹거리와 빵집, 원도심 거리를 한 번에 봐요.',steps:[
+  ['10:00','대전역 서광장','출발. 트래블라운지에 짐을 맡기면 가볍게 다녀요.','wsq','출발','🚉'],
+  ['10:10','꿈돌이하우스','대전 캐릭터 굿즈와 VR 드라이브. 월요일 휴무.','kkd','도보 약 7분','🧸'],
+  ['10:50','대전 중앙시장','먹거리 골목에서 간단히 요기.','mkt','도보','🛒'],
+  ['11:50','목척교 · 대전천','중앙로가 하천을 건너는 다리, 산책로.','mok','도보','🌉'],
+  ['12:20','으능정이 문화의거리','LED 스카이로드가 있는 번화가.','eun','도보','✨'],
+  ['12:50','성심당 본점','점심 겸 빵 쇼핑. 줄이 길 수 있어요.','ssm','도보','🥐'],
+  ['14:00','중앙로역 → 대전역','지하철로 1정거장, 걷기 지치면 추천.','jng','지하철 1정거장','🚇']]},
+ {id:'sj',e:'☕',n:'동광장 소제동',s:'도보 · 2~3시간',sum:'역 뒤편 동광장으로 나가 옛 철도관사촌 골목을 걷는 짧은 코스. 기차 시간이 애매할 때 좋아요.',steps:[
+  ['13:00','대전역 맞이방','동광장 방면으로 나가요.','st','출발','🚉'],
+  ['13:10','동광장 (호국철도광장)','광장 공원과 조형물.','esq','도보','🏞️'],
+  ['13:30','소제동 카페거리','관사촌 골목 카페·식당.','sj','도보','☕'],
+  ['15:30','대전역 성심당 (2층)','열차 타기 전 빵 포장.','ssd','도보','🥐']]},
+ {id:'sci',e:'🌳',n:'엑스포·수목원',s:'지하철+버스 · 하루',sum:'1호선 정부청사역에서 내려 한밭수목원과 엑스포과학공원(한빛탑)을 보는 코스. 정부청사역에서 수목원까지는 걸으면 꽤 멀어 버스나 택시를 추천해요.',steps:[
+  ['10:00','대전역 (지하철)','1호선 반석 방면 탑승.','mt','출발','🚇'],
+  ['10:20','정부청사역','대전역에서 8정거장.',null,'지하철','🚇'],
+  ['10:40','한밭수목원','도심 속 큰 수목원.',null,'버스·택시 환승','🌳'],
+  ['13:00','엑스포과학공원 · 한빛탑','1993 대전엑스포 기념 공원, 한빛탑 전망.',null,'도보','🗼'],
+  ['16:00','대전역 복귀','정부청사역에서 1호선 판암 방면.','st','지하철','🏁']]},
+ {id:'ys',e:'♨️',n:'유성온천',s:'지하철 · 반나절',sum:'1호선 한 번이면 가는 온천 지구. 갈아탈 필요가 없어 짐이 있어도 편해요.',steps:[
+  ['14:00','대전역 (지하철)','1호선 반석 방면 탑승.','mt','출발','🚇'],
+  ['14:30','유성온천역','대전역에서 12정거장.',null,'지하철','🚇'],
+  ['14:40','유성온천 지구','온천 호텔·대중탕, 먹자골목.',null,'도보','♨️'],
+  ['18:00','대전역 복귀','유성온천역에서 판암 방면.','st','지하철','🏁']]}
 ];
 /* ===== 공통 ===== */
 const $=s=>document.querySelector(s);
@@ -713,13 +736,13 @@ function renderStation(){const F=FLOORS[fl];
  $('#floors').innerHTML=Object.entries(FLOORS).map(([k,f])=>`<button type="button" data-f="${k}" aria-pressed="${k===fl}"><b>${f.n}</b> <span>${esc(f.s)}</span></button>`).join('');
  $('#plan').classList.toggle('wide',fl==='f3');$('#facgot').textContent=F.n+' 시설 목록';$('#factitle').textContent=F.n+' 시설 목록';$('#phint').textContent=fl==='f3'?'← 평면도를 좌우로 밀어서 보세요 →':'칸을 누르면 아래에 설명이 나와요.';
  $('#plan').innerHTML=planSVG(fl,{sel:fsel,here:here&&here.fl===fl?here:null});{const pl=$('#plan'),k=fsel;if(!k)requestAnimationFrame(()=>{pl.scrollLeft=(pl.scrollWidth-pl.clientWidth)*.3})}
- const items=[...(F.gates||[]).map(q=>({id:q.id,n:q.n,k:'exit',d:q.d})),...F.rooms.map(r=>({id:r.id,n:r.n.replace(/\n/g,' '),k:r.k,d:r.d,nomap:!(r.r||r.p)})),...F.exits.map((e,i)=>({id:fl+'x'+i,n:e.n,k:'exit',d:e.d}))];
+ const items=[...(F.gates||[]).map(q=>({id:q.id,n:q.n,k:'exit',d:q.d})),...F.rooms.map(r=>({id:r.id,n:r.n.replace(/\n/g,' '),k:r.k,d:r.d,dir:r.dir,nomap:!(r.r||r.p)})),...F.exits.map((e,i)=>({id:fl+'x'+i,n:e.n,k:'exit',d:e.d}))];
  const groups=[['ticket','표·안내'],['help','표·안내'],['plat','타는 곳·이동'],['move','타는 곳·이동'],['exit','타는 곳·이동'],['food','먹거리'],['shop','매장'],['wc','화장실'],['open','기타']];
  const order=['표·안내','타는 곳·이동','먹거리','매장','화장실','기타'];
  const by={};for(const it of items){const gname=(groups.find(x=>x[0]===it.k)||[0,'기타'])[1];(by[gname]=by[gname]||[]).push(it)}
  $('#fac').innerHTML=order.filter(o=>by[o]).map(o=>`<li class="gh">${o}</li>`+by[o].map(it=>`<li><button type="button" data-r="${it.id}" aria-current="${it.id===fsel}"><span><span class="fe">${remo(it)}</span>${esc(it.n)}</span>${it.nomap?'<small>목록만</small>':''}</button></li>`).join('')).join('');
  const it=items.find(x=>x.id===fsel);
- const fd=$('#fdetail');if(it){fd.innerHTML=`<button class="x" id="fx" aria-label="닫기">✕</button><div class="cat">${F.n} · ${esc(F.s)}</div><h3>${esc(it.n)}</h3><p>${esc(it.d)}</p>${here&&!it.nomap?`<button type="button" class="gohere" id="fgo">${ic('pin',18)} 현재 위치에서 길찾기</button>`:''}`;fd.classList.add('show');$('#fx').onclick=()=>{fsel=null;renderStation()};const g=$('#fgo');if(g)g.onclick=()=>{const id=fsel;fsel=null;fd.classList.remove('show');location.hash=here.id;route();go(fl,id,null)}}else fd.classList.remove('show')}
+ const fd=$('#fdetail');if(it){fd.innerHTML=`<button class="x" id="fx" aria-label="닫기">✕</button><div class="cat">${F.n} · ${esc(F.s)}</div><h3>${esc(it.n)}</h3>${it.dir?`<p class="pdirbig">${esc(it.dir)}</p>`:''}<p>${esc(it.d)}</p>${here&&!it.nomap?`<button type="button" class="gohere" id="fgo">${ic('pin',18)} 현재 위치에서 길찾기</button>`:''}`;fd.classList.add('show');$('#fx').onclick=()=>{fsel=null;renderStation()};const g=$('#fgo');if(g)g.onclick=()=>{const id=fsel;fsel=null;fd.classList.remove('show');location.hash=here.id;route();go(fl,id,null)}}else fd.classList.remove('show')}
 $('#floors').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fl=b.dataset.f;fsel=null;renderStation()}});
 for(const s of ['#plan','#fac']){$(s).addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){fsel=b.dataset.r;if(s==='#fac'){location.hash='station'}else renderStation()}});
  $(s).addEventListener('keydown',e=>{const b=e.target.closest('g[data-r]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fsel=b.dataset.r;renderStation();$(`#plan [data-r="${fsel}"]`)?.focus()}})}
@@ -731,7 +754,7 @@ const KEMO={wc:'🚻',food:'🍴',shop:'🛍️',help:'ℹ️',move:'↕️',tic
 const remo=r=>REMO[r.id]||KEMO[r.k]||'';
 const tw=t=>[...t].reduce((a,c)=>a+(/[\u3131-\uD79D]/.test(c)?1:/\s/.test(c)?.32:/[\x21-\x7e·]/.test(c)?.6:1.15),0);
 const BASE_FS=18;
-function fitLab(r,cx,cy){const lines=r.n.split('\n'),e=remo(r);if(r.p)return lab(e+'\n'+r.n,cx,cy,BASE_FS+4);
+function fitLab(r,cx,cy){const lines=(r.k==='plat'&&r.dir?r.n+'\n'+r.dir.split(' · ')[0]:r.n).split('\n'),e=remo(r);if(r.p)return lab(e+'\n'+r.n,cx,cy,BASE_FS+4);
  const w=r.r[2]-14,h=r.r[3]-8,opt=[];
  if(e){opt.push([e,...lines]);opt.push([e+' '+lines[0],...lines.slice(1)])}else opt.push(lines);
  let best=null;for(const L of opt){const fs=Math.min(BASE_FS,w/Math.max(...L.map(tw)),h/(L.length*1.2));if(!best||fs>best.fs+.5)best={L,fs}}
@@ -745,7 +768,7 @@ function planSVG(f,o={}){const F=FLOORS[f],H=F.h;let g='';
  g+=F.rooms.filter(r=>r.r||r.p).map(r=>{const on=(r.id===o.sel||r.id===o.dest)?' on':'',dim=o.path&&r.id!==o.dest&&r.id!==o.via?' dim':'';
   const shape=r.p?`<polygon points="${r.p}"/>`:`<rect x="${r.r[0]}" y="${r.r[1]}" width="${r.r[2]}" height="${r.r[3]}" rx="8"/>`;
   const cx=r.p?r.lx:r.r[0]+r.r[2]/2,cy=r.p?r.ly:r.r[1]+r.r[3]/2;
-  return `<g class="rm ${KC[r.k]}${on}${dim}" data-r="${r.id}"${o.path?'':' tabindex="0" role="button"'} aria-label="${esc(r.n.replace(/\n/g,' '))}">${shape}${dim&&remo(r)?`<text class="emo" x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-size="${Math.max(14,Math.min(28,(r.r?Math.min(r.r[2],r.r[3]):120)*.55))}">${remo(r)}</text>`:fitLab(r,cx,cy)}</g>`}).join('');
+  return `<g class="rm ${KC[r.k]}${on}${dim}" data-r="${r.id}"${o.path?'':' tabindex="0" role="button"'} aria-label="${esc(r.n.replace(/\n/g,' '))}">${shape}${fitLab(r,cx,cy)}</g>`}).join('');
  g+=F.exits.map((e,i)=>{const w=tw(e.n)*17+30,x=e.side==='l'?e.x-w:e.side==='r'?e.x:e.x-w/2,id=f+'x'+i,on=(o.sel===id||o.dest===id)?' on':'';
   return `<g class="ex${on}" data-r="${id}"${o.path?'':' tabindex="0" role="button"'}><rect x="${x}" y="${e.y-23}" width="${w}" height="46" rx="23"/><text x="${x+w/2}" y="${e.y+1}" text-anchor="middle" dominant-baseline="middle" font-size="17">${esc(e.n)}</text></g>`}).join('');
  if(F.gates)g+=F.gates.map(q=>{const on=(o.sel===q.id||o.dest===q.id)?' on':'';return `<g class="gate${on}" data-r="${q.id}"${o.path?'':' tabindex="0" role="button"'} aria-label="${esc(q.n)}"><rect x="${q.x-18}" y="${q.y-40}" width="36" height="80" rx="18"/><path d="M${q.x} ${q.y+22}V${q.y-24}M${q.x-10} ${q.y-13}L${q.x} ${q.y-25}L${q.x+10} ${q.y-13}"/><text x="${q.x}" y="${q.y+104}" text-anchor="middle" font-size="17">${esc(q.n)}</text></g>`}).join('');
@@ -796,7 +819,7 @@ function evBox(){return here?`<button type="button" class="evt" id="evt" aria-pr
 function hereBox(){return here?`<div class="herecard"><span class="hdot"></span><div><small>현재 위치 · QR</small><b>${esc(here.n)}</b></div><button type="button" class="chg" id="chg">바꾸기</button></div>`:''}
 function tileGrid(list){return `<div class="tiles">${list.map(([d,i])=>`<button type="button" class="tile" data-d="${i}">${ic(d.i,26)}<span>${esc(d.n)}</span>${d.s?`<small>${esc(d.s)}</small>`:''}</button>`).join('')}</div>`}
 function renderSub(){const el=$('#homebody');
- if(sub==='plat'){const d=DEST.find(x=>x.pick);el.innerHTML=`<button type="button" class="back" data-back>‹ 처음으로</button><h2 class="t">몇 번 홈으로 가세요?</h2><p class="lead">승차권이나 전광판에 적힌 타는 곳 번호를 고르세요.</p><div class="bigpick">${d.pick.map(id=>`<button type="button" data-go="f3|${id}">${ic('train',24)}<b>${esc(findRoom('f3',id).n)}</b></button>`).join('')}</div>`;return}
+ if(sub==='plat'){const d=DEST.find(x=>x.pick);el.innerHTML=`<button type="button" class="back" data-back>‹ 처음으로</button><h2 class="t">몇 번 홈으로 가세요?</h2><p class="lead">승차권이나 전광판에 적힌 타는 곳 번호를 고르세요.</p><div class="bigpick">${d.pick.map(id=>`<button type="button" data-go="f3|${id}">${ic('train',24)}<b>${esc(findRoom('f3',id).n)}</b><small class="pdir">${esc(findRoom('f3',id).dir||'')}</small></button>`).join('')}</div>`;return}
  if(sub==='out'){el.innerHTML=`<button type="button" class="back" data-back>‹ 처음으로</button><h2 class="t">밖으로 나가기</h2><p class="lead">나갈 곳을 고르면 그 출구까지 길을 보여드려요.</p><ul class="qlist">${DEST.map((d,i)=>[d,i]).filter(([d])=>d.g==='out').map(([d,i])=>`<li><button type="button" data-d="${i}"><span class="oi">${ic(d.i,22)}</span><span><b>${esc(d.n)}</b><small>${esc(d.s||'')}</small></span></button></li>`).join('')}</ul>`}}
 const d0=i=>DEST[i];
 function renderHome(){const el=$('#homebody');document.querySelector('.qfoot').hidden=!!here;
@@ -871,6 +894,19 @@ function landmark(f,pt,skip){let best=null;const F=FLOORS[f];
    QR 위치에서 출발해 걸음 수(가속도 센서)만큼 경로를 따라 내 위치 점을 옮겨요.
    한 걸음 = 0.65m = 지도 5칸. 층 이동은 '도착' 버튼, 갈림길에서는 '여기 도착' 버튼으로 위치를 맞춰요. */
 const STEP_U=5;let live=null;
+/* ===== 실내 GPS 설정 (여기 숫자만 고치면 돼요) =====
+   lat,lng : 평면도 기준점(cx,cy)의 실제 위도·경도. 지금은 대전역(KTX) 좌표를 평면도 가운데에 맞춰 둠
+   mpu     : 평면도 1칸이 몇 m인지 (0.13 = 1000칸이 약 130m)
+   rot     : 평면도 위쪽이 실제 북쪽에서 몇 도 돌아가 있는지 (시계 방향 +)
+   maxAcc  : 이보다 오차(m)가 큰 위치는 무시하고 걸음 추적만 사용 */
+const GEO={lat:36.3318944,lng:127.4345222,cx:500,cy:350,mpu:0.13,rot:0,maxAcc:40};
+function ll2plan(lat,lng){const ex=(lng-GEO.lng)*Math.cos(lat*Math.PI/180)*111320,ny=(lat-GEO.lat)*110540,r=-GEO.rot*Math.PI/180;
+ const x=ex*Math.cos(r)-ny*Math.sin(r),y=ex*Math.sin(r)+ny*Math.cos(r);return[GEO.cx+x/GEO.mpu,GEO.cy-y/GEO.mpu]}
+function onGeo(pos){if(!live||live.done||live.wait)return;const c=pos.coords;live.gpsAcc=Math.round(c.accuracy);
+ if(c.accuracy>GEO.maxAcc){liveRender();return}
+ const P=goal.plan,f=P.legs[live.leg].fl,p=ll2plan(c.latitude,c.longitude);if(p[0]<-300||p[0]>1300||p[1]<-300||p[1]>1100){live.gpsOut=true;liveRender();return}
+ live.gpsOut=false;live.e=onEdge(f,p);live.pos=edgePos(f,live.e);live.off=live.off===null&&live.head!==null?null:live.off;
+ live.path=pathFrom(f,live.e,live.pos,legEnd(live.leg));liveRender()}
 /* 걸음 + 나침반으로 내 위치를 계속 계산하고, 그 위치에서 목적지까지 점선을 매번 다시 그려요.
    처음 몇 걸음은 경로 방향으로 걷는다고 보고 나침반과 안내도 방향을 자동으로 맞춰요(보정). */
 const EDGES={};for(const f in GRAPH){const G=GRAPH[f],seen=new Set(),E=[];for(const a in G.adj)for(const b of G.adj[a]){const k=[a,b].sort().join('-');if(!seen.has(k)){seen.add(k);E.push([G.p[a],G.p[b],a,b])}}EDGES[f]=E}
@@ -902,8 +938,10 @@ async function liveStart(){let ok=true,okO=true;
  try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)okO=(await DeviceOrientationEvent.requestPermission())==='granted'}catch(e){okO=false}
  liveSetup();live.sensor=ok;if(ok)addEventListener('devicemotion',onMotion);
  if(okO){addEventListener('deviceorientationabsolute',onOrient);addEventListener('deviceorientation',onOrient)}
- live.timer=setInterval(liveTick,1000);liveRender()}
-function liveStop(){if(live){removeEventListener('devicemotion',onMotion);removeEventListener('deviceorientationabsolute',onOrient);removeEventListener('deviceorientation',onOrient);clearInterval(live.timer);live=null}}
+ live.timer=setInterval(liveTick,1000);
+ if(navigator.geolocation){try{live.geo=navigator.geolocation.watchPosition(onGeo,()=>{live&&(live.gpsAcc=null)},{enableHighAccuracy:true,maximumAge:2000,timeout:15000})}catch(e){}}
+ liveRender()}
+function liveStop(){if(live){removeEventListener('devicemotion',onMotion);removeEventListener('deviceorientationabsolute',onOrient);removeEventListener('deviceorientation',onOrient);clearInterval(live.timer);if(live.geo!=null&&navigator.geolocation)navigator.geolocation.clearWatch(live.geo);live=null}}
 function onOrient(e){if(!live)return;let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=(360-e.alpha)%360;if(h!=null)live.head=h}
 function onMotion(e){if(!live)return;const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;const m=Math.hypot(a.x,a.y,a.z),S=live.acc;S.lp=S.lp*.8+m*.2;const now=Date.now();
  if(!S.hi&&S.lp>10.8&&now-S.t>320){S.hi=true;S.t=now;liveStep()}else if(S.hi&&S.lp<9.9)S.hi=false}
@@ -925,7 +963,7 @@ function liveRender(){const box=$('#livebox');if(!box||!live)return;const P=goal
  else if(next){t=`약 ${meters(next.at)}m 가서 <b>${jRo(next.dir)}</b>`;s=next.lm?`${next.lm.replace('\u0001','')} 근처에서 돌아요`:'갈림길에서 돌아요'}
  else{t=`<b>${esc(last?P.dest.n:leg.link.k)}</b>까지 약 ${meters(left)}m`;s='곧장 가세요'}
  const cal=live.off===null&&live.head!==null&&live.sensor;
- box.innerHTML=`<div class="live"><p class="lt">${t}</p><p class="ls">${s} · ${FLN(leg.fl)}${!live.sensor?' · 동작 센서 권한이 없어요':live.head===null?' · 나침반 없이 경로를 따라 안내해요':cal?' · 방향 맞추는 중(경로대로 몇 걸음 걸어 주세요)':''}</p>
+ box.innerHTML=`<div class="live"><p class="lt">${t}</p><p class="ls">${s} · ${FLN(leg.fl)}${live.gpsAcc!=null?(live.gpsOut?' · GPS: 대전역 밖이에요':live.gpsAcc<=GEO.maxAcc?` · GPS ±${live.gpsAcc}m`:` · GPS 오차 큼(±${live.gpsAcc}m), 걸음으로 추적`):''}${!live.sensor?' · 동작 센서 권한이 없어요':live.head===null?' · 나침반 없이 경로를 따라 안내해요':cal?' · 방향 맞추는 중(경로대로 몇 걸음 걸어 주세요)':''}</p>
   <div class="lbtns"><button type="button" class="q" data-lend>${live.done?'안내 마치기':'안내 끄기'}</button></div></div>`;
  const pl=document.querySelector(`.plan[data-leg="${live.leg}"]`);
  document.querySelectorAll('.plan[data-leg]').forEach(x=>{if(x!==pl&&x.dataset.live){x.innerHTML=x.dataset.orig;delete x.dataset.live}});
@@ -991,10 +1029,10 @@ $('#park').innerHTML=PARK.map(p=>`<tr><td>${esc(p[0])}</td><td class="n">${typeo
 $('#etc').innerHTML=ETC.map(e=>`<dt>${esc(e[0])}</dt><dd>${esc(e[1])}</dd>`).join('');
 /* ===== 관광 코스 ===== */
 let cid=COURSES[0].id;
-function renderTour(){const C=COURSES.find(c=>c.id===cid);
- $('#ctabs').innerHTML=COURSES.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${c.id===cid}"><b>${esc(c.n)}</b><span>${esc(c.s)}</span></button>`).join('');
- $('#steps').innerHTML=C.steps.map(s=>`<li><div class="tm">${esc(s[0])}</div><div class="sb"><span class="go">${esc(s[4])}</span><br><b>${esc(s[1])}</b><p>${esc(s[2])}</p>${s[3]?`<button type="button" class="mini" data-go="${s[3]}">지도에서 보기</button>`:`<a class="mini" style="display:inline-flex;align-items:center;text-decoration:none" href="https://map.kakao.com/?q=${encodeURIComponent(s[1]+' 대전')}" target="_blank" rel="noopener">카카오맵에서 보기</a>`}</div></li>`).join('');
- $('#csum').innerHTML=`<div class="cat">${esc(C.s)}</div><h3>${esc(C.n)}</h3><p style="margin:0 0 10px">${esc(C.sum)}</p><dl class="kv"><dt>들르는 곳</dt><dd>${C.steps.length}곳</dd><dt>출발</dt><dd>${esc(C.steps[0][1])}</dd></dl><small class="note">시간은 예시예요. 운영시간·휴무일은 방문 전에 확인하세요.</small>`}
+function renderTour(){const C=COURSES.find(c=>c.id===cid);const [mode,dur]=C.s.split(' · ');
+ $('#ctabs').innerHTML=COURSES.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${c.id===cid}"><span class="ce">${c.e}</span><b>${esc(c.n)}</b><span>${esc(c.s)}</span></button>`).join('');
+ $('#csum').innerHTML=`<div class="cstat"><div><small>⏱ 걸리는 시간</small><b>${esc(dur)}</b></div><div><small>🧭 이동</small><b>${esc(mode)}</b></div><div><small>📍 들르는 곳</small><b>${C.steps.length}곳</b></div></div><p class="csum">${C.e} ${esc(C.sum)}</p>`;
+ $('#steps').innerHTML=C.steps.map((s,i)=>`${i?`<li class="cmove">↓ ${esc(s[4])}</li>`:''}<li class="cstop"><div class="chead"><span class="cnum">${i+1}</span><span class="cem">${s[5]||'📍'}</span><span class="ctm">${esc(s[0])}</span></div><b>${esc(s[1])}</b><p>${esc(s[2])}</p>${s[3]?`<button type="button" class="mini" data-go="${s[3]}">🗺️ 지도에서 보기</button>`:`<a class="mini" href="https://map.kakao.com/?q=${encodeURIComponent(s[1]+' 대전')}" target="_blank" rel="noopener">🔗 카카오맵에서 보기</a>`}</li>`).join('')}
 $('#ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cid=b.dataset.c;renderTour()}});
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;cat='all';term='';$('#q').value='';location.hash='map';route();fitted=true;requestAnimationFrame(()=>{fit();open(b.dataset.go)})});
 render();renderStation();renderTour();route();

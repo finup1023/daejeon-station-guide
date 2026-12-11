@@ -263,7 +263,16 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .fprev{min-height:56px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font-size:19px;font-weight:700;cursor:pointer}
 .r-done{fill:none;stroke:#9aa1aa;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
 .r-cur{fill:none;stroke:var(--acc);stroke-width:16;stroke-linecap:round}
-.me{transition:transform .8s ease}
+.me{transition:transform .5s ease}
+.livebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;margin:0 0 12px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:19px;font-weight:900;cursor:pointer}
+.live{position:sticky;top:-18px;z-index:4;margin:0 -4px 12px;padding:14px;border-radius:16px;background:var(--acc);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.3)}
+.live .lt{margin:0;font-size:22px;font-weight:900;line-height:1.35}.live .ls{margin:6px 0 0;font-size:16px;opacity:.9}
+.live .lb{height:8px;border-radius:4px;background:rgba(255,255,255,.3);margin-top:10px;overflow:hidden}.live .lb i{display:block;height:100%;background:#fff;transition:width .4s}
+.live .lbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.live .lbtns button{flex:1;min-height:48px;border:0;border-radius:12px;background:#fff;color:var(--acc);font-size:16px;font-weight:700;cursor:pointer}
+.live .lbtns button.q{background:rgba(255,255,255,.18);color:#fff}
+.gpsdot{position:absolute;z-index:3;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#1e3a8a;border:3px solid #fff;box-shadow:0 0 0 6px rgba(30,58,138,.25);pointer-events:none}
+.gpsacc{position:absolute;z-index:2;border-radius:50%;background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.4);pointer-events:none;transform:translate(-50%,-50%)}
+.gpsmsg{position:absolute;left:12px;right:76px;bottom:140px;z-index:6;padding:10px 12px;border-radius:12px;background:var(--bg);box-shadow:0 2px 10px rgba(0,0,0,.2);font-size:16px}
 .me circle{fill:#2f7bff;stroke:#fff;stroke-width:6}.me .pulse{fill:rgba(47,123,255,.3);stroke:none}
 .me text{fill:#2f7bff;font-weight:900;paint-order:stroke;stroke:var(--bg);stroke-width:7}
 @media(prefers-reduced-motion:reduce){.me,.fbar i{transition:none}}
@@ -320,7 +329,8 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
   <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="장소, 주차, 지하철 검색" aria-label="장소 검색" autocomplete="off"><button type="submit" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
   <div class="chips" id="chips" role="group" aria-label="분류"></div>
  </div>
- <div class="zoom"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zreset" aria-label="대전역으로 이동">역</button></div>
+ <div class="zoom"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zreset" aria-label="대전역으로 이동">역</button><button id="zme" aria-label="내 위치">📍</button></div>
+ <div class="gpsacc" id="gpsacc" hidden></div><div class="gpsdot" id="gpsdot" hidden></div><div class="gpsmsg" id="gpsmsg" hidden></div>
  <aside class="sheet" id="sheet" data-s="half">
   <button class="handle" id="handle" aria-label="목록 크기 바꾸기"><span id="count"></span></button>
   <ul class="list" id="list"></ul>
@@ -476,16 +486,18 @@ const FLOORS={
   {id:'c15',n:'와플샵',k:'food',r:[420,314,80,48],door:[420,338],d:'와플 매장.'},
   {id:'c16',n:'플라잉\n스콘',k:'food',r:[420,366,80,48],d:'스콘 매장.'},
   {id:'c17',n:'역무실',k:'help',r:[504,262,126,152],d:'역 업무·안내. 불편 사항이나 분실물은 여기에 문의하세요.'},
-  {id:'c34',n:'4층\n계단',k:'move',r:[634,262,50,100],d:'4층 식당가로 올라가는 계단. 피난안내도의 역무실 옆 계단을 보고 넣은 위치라 현장 확인이 필요해요.'},
+  {id:'c34',n:'4층\n계단',k:'move',r:[634,262,50,48],d:'4층 식당가로 올라가는 계단. 피난안내도의 역무실 옆 계단을 보고 넣은 위치라 현장 확인이 필요해요.'},
+  {id:'c36',n:'4층\n엘베',k:'move',r:[634,314,50,48],door:[659,414],d:'4층 식당가로 가는 엘리베이터. 4층 식당가 엘리베이터와 이어져요. 위치는 현장 확인이 필요해요.'},
   {id:'c18',n:'명품\n마루',k:'shop',r:[688,262,56,100],d:'직영 명품마루(지역 특산품 매장).'},
-  {id:'c19',n:'편의점',k:'shop',r:[800,262,52,48],door:[800,286],d:'직영 편의점.'},
-  {id:'c20',n:'코브라\n독스',k:'food',r:[800,314,52,100],door:[826,414],d:'핫도그 매장.'},
-  {id:'c21',n:'철도\n사법\n경찰대',k:'help',r:[856,230,62,184],door:[887,414],d:'철도사법경찰대. 열차·역 안 사건·분실 신고.'},
-  {id:'c22',n:'여자\n화장실',k:'wc',r:[922,262,78,70],door:[922,414],d:'3층 오른쪽 여자 화장실.'},
-  {id:'c23',n:'남자\n화장실',k:'wc',r:[922,336,78,70],door:[922,414],d:'3층 오른쪽 남자 화장실.'},
+  {id:'c19',n:'편의점',k:'shop',r:[800,262,68,48],door:[800,286],d:'직영 편의점.'},
+  {id:'c20',n:'코브라\n독스',k:'food',r:[800,314,68,100],door:[834,414],d:'핫도그 매장.'},
+  {id:'c21',n:'철도\n사법\n경찰대',k:'help',r:[872,230,62,184],door:[903,414],d:'철도사법경찰대. 열차·역 안 사건·분실 신고.'},
+  {id:'c22',n:'여자\n화장실',k:'wc',r:[938,262,62,70],door:[940,414],d:'3층 오른쪽 여자 화장실.'},
+  {id:'c23',n:'남자\n화장실',k:'wc',r:[938,336,62,70],door:[940,414],d:'3층 오른쪽 남자 화장실.'},
   {id:'c24',n:'레드아이',k:'shop',r:[900,440,100,50],d:'액세서리 매장. 1번 출구 쪽.'},
   {id:'c25',n:'삼진어묵',k:'food',r:[900,494,100,50],d:'어묵 매장. 1번 출구 쪽.'},
   {id:'c26',n:'1층행 에스컬레이터\n· 2층행 계단',k:'move',r:[0,470,170,70],d:'왼쪽 끝. 에스컬레이터로 1층(4번 출구·서광장), 계단으로 2층(성심당)에 가요.'},
+  {id:'c37',n:'5번 출구\n에스컬레이터',k:'move',r:[8,184,112,44],door:[64,228],d:'3층 5번 출구 쪽 에스컬레이터. 2층(성심당)을 거쳐 1층 5번 출구로 내려가요. 연결 층은 현장 확인이 필요해요.'},
   {id:'c35',n:'엘리베이터',k:'move',r:[30,548,60,32],door:[90,564],d:'1층·4층과 이어지는 엘리베이터. 피난안내도의 엘리베이터 표시를 보고 넣은 위치라 현장 확인이 필요해요. 2층(성심당)에 서는지는 확인되지 않았어요.'},
   {id:'c27',n:'직영편의점',k:'shop',r:[0,626,110,50],d:'3층 왼쪽 아래 편의점.'},
   {id:'c28',n:'에그박스',k:'food',r:[114,626,96,50],d:'에그 샌드위치 매장.'},
@@ -530,16 +542,18 @@ const QR=[
  {id:'qr-4f',fl:'f4',x:665,y:285,n:'4층 식당가 입구'}];
 const NODES={
  f1:{p:{a:[130,110],b:[360,110],c:[660,110],d:[130,410],e:[360,410],f:[660,410],g:[960,410]},e:'a-b b-c a-d c-f d-e e-f f-g'},
- f2:{p:{q:[170,30],r:[600,30],t:[600,120],s:[560,200],u:[600,300],v:[600,470]},e:'q-r r-t t-s t-u u-v'},
- f3:{p:{A:[135,240],B:[390,240],C:[560,240],D:[770,240],E:[865,205],e0:[780,205],p1:[175,240],p2:[313,240],p3:[523,240],p4:[680,240],Y:[20,240],X:[20,600],F:[135,460],G:[390,460],H:[560,460],I:[770,460],P:[840,460],J:[880,460],M:[880,600],K:[960,600],L:[40,460],Z:[18,330],N:[380,600],O:[720,600],Q:[135,600]},
-  e:'A-p1 p1-p2 p2-B B-p3 p3-C C-p4 p4-D D-e0 e0-E F-G G-H H-I I-P P-J J-M M-K B-G D-I L-F G-N I-O Q-N N-O O-M L-Z A-Y Q-X'},
+ f2:{p:{q:[170,30],r:[540,30],r2:[540,120],t:[600,120],s:[560,200],u:[600,300],v:[600,470]},e:'q-r r-r2 r2-t t-s t-u u-v'},
+ f3:{p:{A:[135,240],B:[390,240],C:[560,240],D:[770,240],E:[865,205],e0:[780,205],p1:[175,240],p2:[313,240],p3:[523,240],p4:[680,240],Y:[20,240],X:[20,600],T:[890,425],F:[135,460],G:[390,460],H:[560,460],I:[770,460],P:[840,460],J:[880,460],M:[880,600],K:[960,600],L:[40,460],Z:[18,330],N:[380,600],O:[720,600],Q:[135,600]},
+  e:'A-p1 p1-p2 p2-B B-p3 p3-C C-p4 p4-D D-e0 e0-E F-G G-H H-I I-P P-J J-M M-K B-G D-I L-F G-N I-O Q-N N-O O-M L-Z A-Y Q-X J-T'},
  f4:{p:{m1:[200,285],m2:[440,285],m3:[588,285],m4:[665,285],m5:[840,285],m6:[665,60]},e:'m1-m2 m2-m3 m3-m4 m4-m5 m4-m6'}};
 const LINKS=[
  {a:['f1','a3'],b:['f3','c26'],k:'에스컬레이터'},
  {a:['f3','c26'],b:['f2','b4'],k:'계단'},
  {a:['f3','c34'],b:['f4','d6'],k:'계단·에스컬레이터'},
  {a:['f1','a10'],b:['f3','c35'],k:'엘리베이터'},
- {a:['f3','c35'],b:['f4','d5'],k:'엘리베이터'}];
+ {a:['f3','c35'],b:['f4','d5'],k:'엘리베이터'},
+ {a:['f3','c36'],b:['f4','d5'],k:'엘리베이터'},
+ {a:['f3','c37'],b:['f2','b1'],k:'에스컬레이터'}];
 /* 첫 화면 목적지 버튼. to=[층,시설 id] / near=가장 가까운 종류 / out=밖에 나가서 지도에서 보여줄 장소 */
 const DEST=[
  {n:'타는 곳',i:'train',pick:['c1','c2','c3','c4','c5']},
@@ -635,7 +649,7 @@ ${[642,660,680,698].map(x=>`<line x1="${x}" y1="-40" x2="${x}" y2="940" stroke="
  <text x="1010" y="250">소제동</text><text x="415" y="665">중앙시장</text><text x="670" y="30">경부선</text><text x="100" y="230">은행동</text><text x="120" y="500" font-size="13" fill="var(--acc)">1호선</text></g>`;
 let vb={x:0,y:0,w:W0,h:H0},sel=null,cat='all',term='';
 const size=()=>{const r=stage.getBoundingClientRect();return{W:r.width||1,H:r.height||1}};
-function apply(){const{W,H}=size();vb.h=vb.w*H/W;svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);place()}
+function apply(){const{W,H}=size();vb.h=vb.w*H/W;svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);place();if(typeof gpsShow==='function')gpsShow()}
 function place(){const{W}=size(),k=W/vb.w,crowded=k<1.05;
  for(const el of pins.children){const p=P.find(q=>q.id===el.dataset.id);el.style.left=((p.x-vb.x)*k)+'px';el.style.top=((p.y-vb.y)*k)+'px';el.classList.toggle('hide',crowded&&p.id!==sel)}}
 function fit(){const{W,H}=size();vb.w=W<600?900:W0;vb.h=vb.w*H/W;vb.x=670-vb.w/2;vb.y=440-vb.h/2;apply()}
@@ -674,6 +688,25 @@ stage.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set
 const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)stage.classList.remove('drag');else last=[...pts.values()][0]};
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
 const ro=new ResizeObserver(()=>apply());ro.observe(stage);
+/* ===== GPS (역 밖 주변 지도) =====
+   개념도라 실제 축척과 달라요. 기준점 2곳(대전역, 지하철 대전역)으로 위경도를 지도 좌표로 바꿔요.
+   기준점 좌표를 더 정확히 하려면 아래 숫자만 고치면 돼요. */
+const GREF=[{ll:[36.3318944,127.4345222],xy:[705,400]},{ll:[36.331331,127.433019],xy:[500,500]}];
+const gm=(lat,lng)=>[(lng-GREF[0].ll[1])*Math.cos(lat*Math.PI/180)*111320,(lat-GREF[0].ll[0])*110540];
+const G=(()=>{const a=gm(...GREF[1].ll),b=[GREF[1].xy[0]-GREF[0].xy[0],GREF[1].xy[1]-GREF[0].xy[1]];const A=[a[0],-a[1]];const den=A[0]*A[0]+A[1]*A[1];return{c:(A[0]*b[0]+A[1]*b[1])/den,s:(A[0]*b[1]-A[1]*b[0])/den}})();
+const ll2xy=(lat,lng)=>{const m=gm(lat,lng),A=[m[0],-m[1]];return[GREF[0].xy[0]+G.c*A[0]-G.s*A[1],GREF[0].xy[1]+G.s*A[0]+G.c*A[1]]};
+let gpsW=null,gpsP=null;
+function gpsShow(){const dot=$('#gpsdot'),acc=$('#gpsacc');if(!gpsP){dot.hidden=acc.hidden=true;return}const{W}=size(),k=W/vb.w,[x,y]=gpsP.xy;
+ dot.hidden=false;dot.style.left=((x-vb.x)*k)+'px';dot.style.top=((y-vb.y)*k)+'px';
+ const r=Math.max(12,gpsP.acc*Math.hypot(G.c,G.s)*k);acc.hidden=false;acc.style.width=acc.style.height=(2*r)+'px';acc.style.left=dot.style.left;acc.style.top=dot.style.top}
+function gpsMsg(t){const m=$('#gpsmsg');m.hidden=!t;m.textContent=t||''}
+$('#zme').onclick=()=>{if(!navigator.geolocation){gpsMsg('이 기기는 위치 기능을 지원하지 않아요.');return}
+ if(gpsW!==null){if(gpsP)centerOn({x:gpsP.xy[0],y:gpsP.xy[1]});return}
+ gpsMsg('내 위치를 찾는 중이에요…');
+ try{gpsW=navigator.geolocation.watchPosition(p=>{const xy=ll2xy(p.coords.latitude,p.coords.longitude);gpsP={xy,acc:p.coords.accuracy};
+  const out=xy[0]<-200||xy[0]>1400||xy[1]<-200||xy[1]>1100;gpsMsg(out?'지도 범위 밖이에요. 대전역 주변에서 다시 눌러 주세요.':p.coords.accuracy>60?'위치 오차가 커요(약 '+Math.round(p.coords.accuracy)+'m). 건물 밖에서 더 정확해요.':'');
+  if(!out&&!gpsW.centered){gpsW.centered=1;centerOn({x:xy[0],y:xy[1]})}gpsShow()},
+  e=>{gpsW=null;gpsMsg(e.code===1?'위치 권한이 꺼져 있어요. 브라우저 설정에서 위치를 허용해 주세요.':'위치를 찾지 못했어요. 건물 밖에서 다시 시도해 주세요.')},{enableHighAccuracy:true,maximumAge:3000,timeout:20000});if(typeof gpsW==='number')gpsW=new Number(gpsW)}catch(e){gpsMsg('이 화면에서는 위치 기능을 쓸 수 없어요. GitHub Pages 주소로 열어 주세요.')}};
 /* ===== 역사 안내 ===== */
 let fl='f3',fsel=null;
 function renderStation(){const F=FLOORS[fl];
@@ -693,10 +726,10 @@ for(const s of ['#plan','#fac']){$(s).addEventListener('click',e=>{const b=e.tar
 document.addEventListener('click',e=>{const a=e.target.closest('[data-route]');if(!a)return;e.preventDefault();fl=a.dataset.route;fsel=null;renderStation()});
 /* ===== 평면도 그리기 (역사 안내·길찾기 공용) ===== */
 const KC={shop:'k-shop',food:'k-food',help:'k-help',wc:'k-wc',move:'k-move',ticket:'k-ticket',plat:'k-plat',open:'k-open'};
-const REMO={"a1": "✏️", "a2": "🍢", "a3": "⬆️", "a4": "🥨", "a5": "🎀", "a6": "🪖", "a7": "🏪", "a8": "🚹", "a9": "🚺", "a10": "🛗", "a11": "🍜", "a12": "🍔", "b1": "🪜", "b2": "🥐", "b3": "🍰", "b4": "🪜", "b5": "🪜", "c1": "🚆", "c2": "🚆", "c3": "🚆", "c4": "🚆", "c5": "🚆", "c6": "🍶", "c7": "💐", "c8": "🚺", "c9": "🚹", "c10": "🍙", "c11": "📱", "c12": "🍼", "c13": "🎫", "c14": "🍞", "c15": "🧇", "c16": "🧁", "c17": "ℹ️", "c34": "🪜", "c18": "🎁", "c19": "🏪", "c20": "🌭", "c21": "👮", "c22": "🚺", "c23": "🚹", "c24": "💍", "c25": "🍢", "c26": "↕️", "c27": "🏪", "c28": "🥚", "c29": "☕", "c30": "💊", "c31": "🧸", "c32": "💼", "c33": "ℹ️", "c35": "🛗", "d1": "☕", "d2": "🍜", "d3": "🍲", "d4": "🥟", "d5": "🛗", "d6": "↕️", "d7": "🍩", "d8": "🍱", "d9": "🍜", "d10": "🚹", "d11": "🚺", "d12": "🌤️"};
+const REMO={"a1": "✏️", "a2": "🍢", "a3": "⬆️", "a4": "🥨", "a5": "🎀", "a6": "🪖", "a7": "🏪", "a8": "🚹", "a9": "🚺", "a10": "🛗", "a11": "🍜", "a12": "🍔", "b1": "🪜", "b2": "🥐", "b3": "🍰", "b4": "🪜", "b5": "🪜", "c1": "🚆", "c2": "🚆", "c3": "🚆", "c4": "🚆", "c5": "🚆", "c6": "🍶", "c7": "💐", "c8": "🚺", "c9": "🚹", "c10": "🍙", "c11": "📱", "c12": "🍼", "c13": "🎫", "c14": "🍞", "c15": "🧇", "c16": "🧁", "c17": "ℹ️", "c34": "🪜", "c18": "🎁", "c19": "🏪", "c20": "🌭", "c21": "👮", "c22": "🚺", "c23": "🚹", "c24": "💍", "c25": "🍢", "c26": "↕️", "c27": "🏪", "c28": "🥚", "c29": "☕", "c30": "💊", "c31": "🧸", "c32": "💼", "c33": "ℹ️", "c35": "🛗", "c36": "🛗", "c37": "↕️", "d1": "☕", "d2": "🍜", "d3": "🍲", "d4": "🥟", "d5": "🛗", "d6": "↕️", "d7": "🍩", "d8": "🍱", "d9": "🍜", "d10": "🚹", "d11": "🚺", "d12": "🌤️"};
 const KEMO={wc:'🚻',food:'🍴',shop:'🛍️',help:'ℹ️',move:'↕️',ticket:'🎫',plat:'🚆',open:'🌤️',exit:'🚪',gate:'⬆️'};
 const remo=r=>REMO[r.id]||KEMO[r.k]||'';
-const tw=t=>[...t].reduce((a,c)=>a+(/[ㄱ-힝]/.test(c)?1:/\s/.test(c)?.32:/[\x21-\x7e·]/.test(c)?.6:1.15),0);
+const tw=t=>[...t].reduce((a,c)=>a+(/[\u3131-\uD79D]/.test(c)?1:/\s/.test(c)?.32:/[\x21-\x7e·]/.test(c)?.6:1.15),0);
 const BASE_FS=18;
 function fitLab(r,cx,cy){const lines=r.n.split('\n'),e=remo(r);if(r.p)return lab(e+'\n'+r.n,cx,cy,BASE_FS+4);
  const w=r.r[2]-14,h=r.r[3]-8,opt=[];
@@ -744,7 +777,11 @@ let evOnly=false;try{evOnly=localStorage.getItem('dj-ev')==='1'}catch(e){}
 const isEv=L=>/엘리베이터/.test(L.k)&&!/계단|에스컬/.test(L.k);
 function floorChain(a,b){if(a===b)return[];return chainBy(a,b,evOnly?isEv:L=>!isEv(L))||(evOnly?null:chainBy(a,b,()=>true))}
 function chainBy(a,b,ok){const q=[[a,[]]],seen=new Set([a]);while(q.length){const[f,ch]=q.shift();for(const L of LINKS.filter(ok))for(const[x,y]of[[L.a,L.b],[L.b,L.a]])if(x[0]===f&&!seen.has(y[0])){const n=[...ch,{from:x,to:y,k:L.k}];if(y[0]===b)return n;seen.add(y[0]);q.push([y[0],n])}}return null}
-function plan(here,f,id){const dest=findRoom(f,id);if(!dest)return null;const chain=floorChain(here.fl,f);if(!chain)return null;
+function allChains(a,b,ok){const out=[];const dfs=(f,ch,seen)=>{if(f===b){out.push(ch);return}if(ch.length>=3)return;for(const L of LINKS.filter(ok))for(const[x,y]of[[L.a,L.b],[L.b,L.a]])if(x[0]===f&&!seen.has(y[0]))dfs(y[0],[...ch,{from:x,to:y,k:L.k}],new Set([...seen,y[0]]))};dfs(a,[],new Set([a]));return out}
+function plan(here,f,id){if(here.fl===f)return plan1(here,f,id,[]);
+ let cands=allChains(here.fl,f,evOnly?isEv:L=>!isEv(L));if(!cands.length&&!evOnly)cands=allChains(here.fl,f,()=>true);
+ let best=null;for(const ch of cands){const p=plan1(here,f,id,ch);if(p&&(!best||p.cost<best.cost))best=p}return best}
+function plan1(here,f,id,chain){const dest=findRoom(f,id);if(!dest)return null;
  const legs=[];let cur={fl:here.fl,pt:[here.x,here.y],n:here.n};
  for(const c of chain){const room=findRoom(c.from[0],c.from[1]),door=doorOf(c.from[0],room),w=walk(cur.fl,cur.pt,door);
   legs.push({fl:cur.fl,w,from:cur.n,to:room.n,via:c.from[1],link:c});const r2=findRoom(c.to[0],c.to[1]);cur={fl:c.to[0],pt:doorOf(c.to[0],r2),n:r2.n,via:c.to[1]}}
@@ -792,12 +829,14 @@ function renderRoute(){const el=$('#homebody'),P=goal.plan;
  el.innerHTML=`<button type="button" class="back" data-back>‹ 다른 곳 고르기</button>
  <div class="rsum"><div class="ends"><span><i class="hdot"></i>${esc(here.n)}</span><span><i class="pdot"></i>${esc(P.dest.n)}</span></div>
   <div class="eta"><b>약 ${mins}분</b><span>${meters(P.len)}m${P.legs.length>1?` · 층 이동 ${P.legs.length-1}번`:' · 같은 층'}</span></div></div>
- ${P.legs.map((l,i)=>({l,i})).filter(({l,i})=>i===0||i===P.legs.length-1||l.w.len>60).map(({l,i},k,arr)=>{const last=i===P.legs.length-1;return `<section class="leg">${arr.length>1?`<h3><span class="lno">${k+1}</span>${esc(FLN(l.fl))}${last?'':` · ${esc(l.link.k)}까지`}</h3>`:''}<div class="plan crop" data-leg="${i}">${planSVG(l.fl,{path:l.w.pts,startHere:i===0,dest:l.dest,via:l.via,crop:l.w.pts,mid:!last})}</div></section>`}).join('')}
+ <div id="livebox"><button type="button" class="livebtn" data-live>${ic('pin',22)} 실시간 안내 시작</button></div>
+ ${P.legs.map((l,i)=>({l,i})).filter(({l,i})=>i===0||i===P.legs.length-1||l.w.len>60).map(({l,i},k,arr)=>{const last=i===P.legs.length-1;return `<section class="leg">${arr.length>1?`<h3><span class="lno">${k+1}</span>${esc(FLN(l.fl))}${last?'':` · ${esc(l.link.k)}까지`}</h3>`:''}<div class="plan crop" data-leg="${i}">${planSVG(l.fl,{path:l.w.pts,startHere:i===0,dest:l.dest,via:l.via,crop:l.w.pts,mid:!last,extra:`<g class="me" id="ld-${i}" style="display:none"><circle r="40" class="pulse"/><circle r="19"/></g>`})}</div></section>`}).join('')}
  <ol class="rsteps">${steps.map(s=>`<li class="${s.move?'mv':''}${s.end?' end':''}">${s.t}</li>`).join('')}</ol>
  ${goal.d&&goal.d.out?`<button type="button" class="outbtn" data-out="${goal.d.out}">${ic('pin',20)} 밖으로 나가서 주변 지도에서 보기</button>`:''}
  <small class="note">거리·시간은 추정값이에요. 현장 표지도 함께 보세요.</small>`;
+ if(live)requestAnimationFrame(liveRender);
  el.querySelectorAll('.plan.wide').forEach(pl=>{const i=+pl.dataset.leg,pts=P.legs[i].w.pts,cx=pts.reduce((a,p)=>a+p[0],0)/pts.length;requestAnimationFrame(()=>{pl.scrollLeft=Math.max(0,(cx+120)/1240*pl.scrollWidth-pl.clientWidth/2)})})}
-function go(f,id,d){goal={plan:plan(here,f,id),d};follow=null;pickOpen=null;pushApp('route');renderHome();$('#v-home').scrollTop=0}
+function go(f,id,d){liveStop();goal={plan:plan(here,f,id),d};follow=null;pickOpen=null;pushApp('route');renderHome();$('#v-home').scrollTop=0}
 $('#homebody').addEventListener('click',e=>{const t=e.target.closest('button,[data-back]');if(!t)return;
  if(t.dataset.q){location.hash=t.dataset.q;return}
  if(t.id==='evt'){evOnly=!evOnly;try{localStorage.setItem('dj-ev',evOnly?'1':'0')}catch(e){}renderHome();return}
@@ -828,6 +867,75 @@ function landmark(f,pt,skip){let best=null;const F=FLOORS[f];
  for(const r of F.rooms){if(!r.r||!r.n||r.k==='open'||r.id===skip)continue;const[x,y,w,h]=r.r,c=[Math.max(x,Math.min(x+w,pt[0])),Math.max(y,Math.min(y+h,pt[1]))],d=D(c,pt);if(!best||d<best.d)best={d,n:r.n.replace(/\n/g,' ')}}
  F.exits.forEach(e=>{const d=D([Math.max(0,Math.min(1000,e.x)),Math.max(0,Math.min(F.h,e.y))],pt);if(!best||d<best.d)best={d,n:e.n}});
  return best&&best.d<90?best.n:null}
+/* ===== 실시간 안내 (걸음 추적) =====
+   QR 위치에서 출발해 걸음 수(가속도 센서)만큼 경로를 따라 내 위치 점을 옮겨요.
+   한 걸음 = 0.65m = 지도 5칸. 층 이동은 '도착' 버튼, 갈림길에서는 '여기 도착' 버튼으로 위치를 맞춰요. */
+const STEP_U=5;let live=null;
+/* 걸음 + 나침반으로 내 위치를 계속 계산하고, 그 위치에서 목적지까지 점선을 매번 다시 그려요.
+   처음 몇 걸음은 경로 방향으로 걷는다고 보고 나침반과 안내도 방향을 자동으로 맞춰요(보정). */
+const EDGES={};for(const f in GRAPH){const G=GRAPH[f],seen=new Set(),E=[];for(const a in G.adj)for(const b of G.adj[a]){const k=[a,b].sort().join('-');if(!seen.has(k)){seen.add(k);E.push([G.p[a],G.p[b],a,b])}}EDGES[f]=E}
+function onEdge(f,p){let best=null;for(const[a,b,ka,kb]of EDGES[f]){const vx=b[0]-a[0],vy=b[1]-a[1],L=vx*vx+vy*vy||1;let t=((p[0]-a[0])*vx+(p[1]-a[1])*vy)/L;t=Math.max(0,Math.min(1,t));const d=D([a[0]+vx*t,a[1]+vy*t],p);if(!best||d<best.d)best={a:ka,b:kb,t,d}}return best}
+function edgePos(f,e){const G=GRAPH[f],A=G.p[e.a],B=G.p[e.b];return[A[0]+(B[0]-A[0])*e.t,A[1]+(B[1]-A[1])*e.t]}
+function unit(a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return[dx/L,dy/L,L]}
+/* 걸음 한 번: 바라보는 방향(v)으로 통로 선을 따라 이동. 갈림길에서는 방향이 가장 잘 맞는 통로로 갈아타요. */
+function moveOnGraph(f,e,v,dist){const G=GRAPH[f];let guard=0;
+ while(dist>0.01&&guard++<6){const A=G.p[e.a],B=G.p[e.b],[ux,uy,L]=unit(A,B),along=v[0]*ux+v[1]*uy;
+  const atA=e.t*L<14,atB=(1-e.t)*L<14;
+  if(Math.abs(along)<0.45){const node=atA?e.a:atB?e.b:null;
+   if(node){const nx=bestNext(f,node,v,null);if(!nx)return e;e={a:node,b:nx,t:0};continue}
+   /* 옆으로 꺾었는데 아직 갈림길 전이면: 그 방향 통로가 있는 쪽 끝으로 당겨요(걸음 수가 덜 잡힌 경우) */
+   const ca=bestNext(f,e.a,v,null)?e.t*L:1e9,cb=bestNext(f,e.b,v,null)?(1-e.t)*L:1e9;if(ca>=1e9&&cb>=1e9)return e;
+   if(cb<=ca){const mv=Math.min(dist,cb);e.t+=mv/L;dist-=mv}else{const mv=Math.min(dist,ca);e.t-=mv/L;dist-=mv}continue}
+  if(along>0){const room=(1-e.t)*L;if(dist<=room){e.t+=dist/L;return e}dist-=room;const nx=bestNext(f,e.b,v,e.a);if(!nx){e.t=1;return e}e={a:e.b,b:nx,t:0}}
+  else{const room=e.t*L;if(dist<=room){e.t-=dist/L;return e}dist-=room;const nx=bestNext(f,e.a,v,e.b);if(!nx){e.t=0;return e}e={a:e.a,b:nx,t:0}}}
+ return e}
+function bestNext(f,node,v,from){const G=GRAPH[f];let best=null,bd=.35;for(const n of G.adj[node]){const[ux,uy]=unit(G.p[node],G.p[n]),d=v[0]*ux+v[1]*uy;if(d>bd){bd=d;best=n}}return best}
+function pathFrom(f,e,pos,end){const G=GRAPH[f];let best=null;for(const k of[e.a,e.b]){const w=walk(f,G.p[k],end),L=D(pos,G.p[k])+w.len;if(!best||L<best.L)best={L,pts:[pos,...w.pts]}}return best.pts}
+function snap(f,p){let best=p,bd=1e9;for(const[a,b]of EDGES[f]){const vx=b[0]-a[0],vy=b[1]-a[1],L=vx*vx+vy*vy||1;let t=((p[0]-a[0])*vx+(p[1]-a[1])*vy)/L;t=Math.max(0,Math.min(1,t));const q=[a[0]+vx*t,a[1]+vy*t],d=D(q,p);if(d<bd){bd=d;best=q}}return best}
+const angOf=(a,b)=>Math.atan2(b[0]-a[0],-(b[1]-a[1]))*180/Math.PI;
+function segLen(pts){let a=[0];for(let i=1;i<pts.length;i++)a.push(a[i-1]+D(pts[i-1],pts[i]));return a}
+function pointAt(pts,cum,d){d=Math.max(0,Math.min(d,cum[cum.length-1]));for(let i=1;i<pts.length;i++)if(d<=cum[i]){const t=(d-cum[i-1])/((cum[i]-cum[i-1])||1);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t]}return pts[pts.length-1]}
+function legEnd(i){const l=goal.plan.legs[i];return l.w.pts[l.w.pts.length-1]}
+function liveSetup(){const P=goal.plan,l=P.legs[0];live={leg:0,pos:l.w.pts[0],steps:0,cal:[],off:null,head:null,path:l.w.pts,wait:false,lastStep:Date.now(),acc:{lp:9.8,hi:false,t:0},done:false}}
+async function liveStart(){let ok=true,okO=true;
+ try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission)ok=(await DeviceMotionEvent.requestPermission())==='granted'}catch(e){ok=false}
+ try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)okO=(await DeviceOrientationEvent.requestPermission())==='granted'}catch(e){okO=false}
+ liveSetup();live.sensor=ok;if(ok)addEventListener('devicemotion',onMotion);
+ if(okO){addEventListener('deviceorientationabsolute',onOrient);addEventListener('deviceorientation',onOrient)}
+ live.timer=setInterval(liveTick,1000);liveRender()}
+function liveStop(){if(live){removeEventListener('devicemotion',onMotion);removeEventListener('deviceorientationabsolute',onOrient);removeEventListener('deviceorientation',onOrient);clearInterval(live.timer);live=null}}
+function onOrient(e){if(!live)return;let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=(360-e.alpha)%360;if(h!=null)live.head=h}
+function onMotion(e){if(!live)return;const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;const m=Math.hypot(a.x,a.y,a.z),S=live.acc;S.lp=S.lp*.8+m*.2;const now=Date.now();
+ if(!S.hi&&S.lp>10.8&&now-S.t>320){S.hi=true;S.t=now;liveStep()}else if(S.hi&&S.lp<9.9)S.hi=false}
+function cmean(arr){let x=0,y=0;for(const d of arr){x+=Math.cos(d*Math.PI/180);y+=Math.sin(d*Math.PI/180)}return Math.atan2(y,x)*180/Math.PI}
+function liveStep(){if(!live||live.done)return;const P=goal.plan,l=P.legs[live.leg],f=l.fl;live.steps++;live.lastStep=Date.now();
+ if(live.wait){/* 층 이동 뒤 다시 걷기 시작 → 다음 층으로 자동 전환 */if(Date.now()-live.waitAt>5000&&live.leg<P.legs.length-1){live.leg++;live.wait=false;const nl=P.legs[live.leg];live.pos=nl.w.pts[0];live.path=nl.w.pts;live.e=null}else{liveRender();return}}
+ const path=live.path;
+ if(live.off===null||live.head===null){/* 보정 중: 경로를 따라 앞으로 */const cum=segLen(path),p=pointAt(path,cum,STEP_U),dir=angOf(path[0],path[Math.min(1,path.length-1)]);
+  if(live.head!==null){live.cal.push(((live.head-dir)+540)%360-180);if(live.cal.length>=5)live.off=cmean(live.cal)}live.pos=p}
+ else{if(!live.e)live.e=onEdge(f,live.pos);const th=(live.head-live.off)*Math.PI/180;live.e=moveOnGraph(f,live.e,[Math.sin(th),-Math.cos(th)],STEP_U);live.pos=edgePos(f,live.e)}
+ const end=legEnd(live.leg);if(live.off===null||live.head===null){const cum=segLen(path);live.path=[live.pos,...path.filter((q,k)=>cum[k]>STEP_U)];if(live.path.length<2)live.path=[live.pos,end]}else{if(!live.e)live.e=onEdge(f,live.pos);live.path=pathFrom(f,live.e,live.pos,end)}liveRender()}
+function liveTick(){if(!live||live.done)return;const P=goal.plan,end=legEnd(live.leg);
+ if(!live.wait&&D(live.pos,end)<45){if(live.leg===P.legs.length-1){live.done=true}else{live.wait=true;live.waitAt=Date.now()}liveRender()}}
+function liveRender(){const box=$('#livebox');if(!box||!live)return;const P=goal.plan,leg=P.legs[live.leg],last=live.leg===P.legs.length-1;
+ const pts=simplify(live.path),cum=segLen(pts),left=cum[cum.length-1];let next=null;for(let j=1;j<pts.length-1;j++){if(cum[j]>8){next={at:cum[j],dir:turnDir(pts[j-1],pts[j],pts[j+1]),lm:landmark(leg.fl,pts[j],leg.via)};break}}
+ let t,s;
+ if(live.done){t=`<b>${esc(P.dest.n)}</b>에 도착했어요`;s='안내를 마칠게요.'}
+ else if(live.wait){t=`<b>${esc(leg.link.k)}</b> 타고 ${FLN(leg.link.to[0])}${fnum(leg.link.to[0])>fnum(leg.fl)?'에 올라가세요':'로 내려가세요'}`;s=`${FLN(leg.link.to[0])}에서 다시 걷기 시작하면 이어서 안내해요`}
+ else if(next){t=`약 ${meters(next.at)}m 가서 <b>${jRo(next.dir)}</b>`;s=next.lm?`${next.lm.replace('\u0001','')} 근처에서 돌아요`:'갈림길에서 돌아요'}
+ else{t=`<b>${esc(last?P.dest.n:leg.link.k)}</b>까지 약 ${meters(left)}m`;s='곧장 가세요'}
+ const cal=live.off===null&&live.head!==null&&live.sensor;
+ box.innerHTML=`<div class="live"><p class="lt">${t}</p><p class="ls">${s} · ${FLN(leg.fl)}${!live.sensor?' · 동작 센서 권한이 없어요':live.head===null?' · 나침반 없이 경로를 따라 안내해요':cal?' · 방향 맞추는 중(경로대로 몇 걸음 걸어 주세요)':''}</p>
+  <div class="lbtns"><button type="button" class="q" data-lend>${live.done?'안내 마치기':'안내 끄기'}</button></div></div>`;
+ const pl=document.querySelector(`.plan[data-leg="${live.leg}"]`);
+ document.querySelectorAll('.plan[data-leg]').forEach(x=>{if(x!==pl&&x.dataset.live){x.innerHTML=x.dataset.orig;delete x.dataset.live}});
+ if(pl){if(!pl.dataset.live){pl.dataset.orig=pl.innerHTML;pl.dataset.live=1;pl.scrollIntoView({block:'center',behavior:'smooth'})}
+  const th=live.off!==null&&live.head!==null?live.head-live.off:null,p=live.pos;
+  const me=`<g class="me" style="transform:translate(${p[0]}px,${p[1]}px)">${th!==null?`<path d="M0 -58 L18 -22 L-18 -22Z" fill="#1e3a8a" opacity=".55" transform="rotate(${th})"/>`:''}<circle r="40" class="pulse"/><circle r="19"/><text y="-36" text-anchor="middle" font-size="26">내 위치</text></g>`;
+  pl.innerHTML=planSVG(leg.fl,{path:live.path,dest:leg.dest,via:leg.via,noStart:1,crop:leg.w.pts,mid:!last,extra:me})}}
+$('#homebody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.hasAttribute('data-live')){liveStart();return}
+ if(t.hasAttribute('data-lend')){liveStop();renderHome();return}});
 function buildFollow(P){const steps=[];
  P.legs.forEach((l,li)=>{const pts=simplify(l.w.pts),last=li===P.legs.length-1;
   for(let j=0;j<pts.length-1;j++){const a=pts[j],b=pts[j+1],m=meters(D(a,b)),endSeg=j===pts.length-2;let t;
@@ -861,12 +969,12 @@ let depth=0,popping=false,lastHash=location.hash;
 function pushApp(k){try{history.pushState({k},'');depth++}catch(e){}}
 function atRoot(){const v=curView();return v==='home'&&!goal&&!follow&&!sub}
 function curView(){const h=location.hash.slice(1);return QR.some(q=>q.id===h)?'home':VIEWS.includes(h)?h:'home'}
-function softBack(){if(follow){follow=null;mePrev=null}else if(goal)goal=null;else if(sub)sub=null;renderHome();syncBack()}
+function softBack(){liveStop();if(follow){follow=null;mePrev=null}else if(goal)goal=null;else if(sub)sub=null;renderHome();syncBack()}
 function syncBack(){const b=$('#hback');b.hidden=atRoot();const v=curView();$('#vtitle').textContent=v==='home'&&follow?'길 안내 중':VT[v]}
 $('#hback').addEventListener('click',()=>{if(depth>0){history.back();return}
  if(curView()==='home'&&(goal||follow||sub)){softBack();return}
  const par=PARENT[curView()];location.hash=par?par:(here?here.id:'home')});
-addEventListener('popstate',()=>{depth=Math.max(0,depth-1);popping=true;if(location.hash===lastHash&&curView()==='home'){if(follow){follow=null;mePrev=null}else if(goal)goal=null;else if(sub)sub=null;renderHome();syncBack();popping=false}lastHash=location.hash});
+addEventListener('popstate',()=>{depth=Math.max(0,depth-1);popping=true;liveStop();if(location.hash===lastHash&&curView()==='home'){if(follow){follow=null;mePrev=null}else if(goal)goal=null;else if(sub)sub=null;renderHome();syncBack();popping=false}lastHash=location.hash});
 /* ===== QR 모음 ===== */
 let qrLib=null;
 function loadQR(){if(qrLib)return qrLib;qrLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';s.onload=()=>ok(window.qrcode);s.onerror=no;document.head.appendChild(s)});return qrLib}

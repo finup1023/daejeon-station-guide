@@ -28,8 +28,16 @@ body{margin:0;background:var(--desk);color:var(--ink);font:19px/1.55 "Noto Sans 
 button,a,input{font:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* 상단 앱바 */
-header{display:flex;align-items:center;gap:10px;height:58px;padding:0 16px;background:var(--navy);color:#fff;z-index:8}header .hback{color:#fff}
-.brand{display:flex;align-items:center;gap:9px;margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+header{display:flex;align-items:center;gap:10px;height:58px;padding:0 12px 0 16px;background:var(--navy);color:#fff;z-index:8;position:relative}
+.hctl{margin-left:auto;display:flex;align-items:center;gap:4px}
+.hctl>button,.lang>button{min-width:38px;height:36px;padding:0 8px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.hctl sub,.hctl sup{font-size:11px}
+.lang{position:relative}.langmenu{position:absolute;right:0;top:42px;z-index:20;min-width:140px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);overflow:hidden}
+.langmenu button{display:block;width:100%;text-align:left;padding:12px 14px;border:0;background:#fff;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}.langmenu button+button{border-top:1px solid #eef1f5}
+.langmenu button[aria-current=true]{color:var(--acc);background:var(--acc2)}
+.goog-te-banner-frame,.skiptranslate>iframe,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}
+.page .wrap{zoom:var(--fz,1)}header .hback{color:#fff}
+.brand{display:flex;align-items:center;gap:8px;margin:0;font-size:20px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
 #vtitle{display:none}
 /* 하단 탭바 */
 .tabbar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom);z-index:8}
@@ -312,6 +320,15 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .tr-tx{flex:1}.tr-steps em{font-style:normal;font-size:14px;color:var(--sub);font-weight:700}
 .tr-foot{display:flex;gap:8px;margin-top:4px}.tr-foot a,.tr-foot button{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
 .tr-foot a{background:var(--acc);color:#fff}.tr-foot button{background:#fff;border:1px solid #d7deea;color:var(--ink)}
+.txcard{background:#fff;border:1px solid #e1e6ef;border-radius:16px;padding:16px;margin-bottom:12px}.txcard.soon{background:#f7f8fa}
+.txhead{display:flex;align-items:center;gap:12px}.txic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--acc2);display:grid;place-items:center;font-size:26px}
+.txhead small{display:block;font-size:14px;color:var(--sub);font-weight:700}.txhead b{font-size:21px}
+.txwhere{margin:12px 0 8px;font-size:17px}
+.txsteps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}.txsteps li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.45}
+.txsteps li span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.txbtns{display:flex;gap:8px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:50;max-width:340px;padding:12px 16px;border-radius:12px;background:#1b1f24;color:#fff;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.hctl #fsBig[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
 .pkdemo{padding:10px 12px;border-radius:12px;background:#fff6d6;border:1px solid #f1d36b;font-size:15px;margin-bottom:10px}
 .pkhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px;color:var(--sub)}
 .pkref{min-height:40px;padding:0 14px;border:1px solid #d7deea;border-radius:10px;background:#fff;font-weight:700;color:var(--acc);cursor:pointer}
@@ -325,7 +342,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .pkfee{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #e1e6ef;font-size:15px;line-height:1.6}.pkfee b{display:block;font-size:16px;margin-bottom:2px}
 .pklinks{display:flex;flex-direction:column;gap:6px;margin-top:12px}.pklinks b{font-size:16px}.pklinks .mini{justify-content:flex-start}
 .rsdet{background:#fff;border:1px solid #e1e6ef;border-radius:14px;margin:0 0 14px;overflow:hidden}
-.rsdet summary{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 16px;font-size:18px;font-weight:700;cursor:pointer;list-style:none}
+.rsdet summary{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;font-size:16px;font-weight:700;cursor:pointer;list-style:none}
 .rsdet summary::-webkit-details-marker{display:none}
 .rsdet summary span{margin-left:auto;font-size:15px;color:var(--sub);font-weight:500}
 .rsdet summary::after{content:'';width:10px;height:10px;border-right:3px solid var(--sub);border-bottom:3px solid var(--sub);transform:rotate(45deg);margin:0 4px 4px 4px;transition:transform .2s}
@@ -342,8 +359,8 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .legnav-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.legnav-h b{flex:1;font-size:18px}.legcnt{font-size:14px;font-weight:700;color:var(--sub)}
 .legdots{display:flex;gap:6px;margin:0 0 8px}.legdots i{flex:1;height:5px;border-radius:3px;background:#dfe4ec}.legdots i.done{background:#9fb5dc}.legdots i.on{background:var(--acc)}
 .legbtns{display:flex;gap:8px;margin-top:10px}
-.legnext{flex:1;min-height:56px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:17px;font-weight:900;cursor:pointer}
-.legprev{flex:none;min-height:56px;padding:0 16px;border:1px solid #d7deea;border-radius:14px;background:#fff;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.legnext{flex:1;min-height:44px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.legprev{flex:none;min-height:44px;padding:0 14px;border:1px solid #d7deea;border-radius:14px;background:#fff;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
 .leg h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:18px}
 .lno{flex:none;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;display:grid;place-items:center}
 .rm.dim rect,.rm.dim polygon{opacity:.35}.routing .gate text,.routing .blkt{display:none}.rm text.emo{font-weight:400}.routing .gate{opacity:.5}
@@ -354,7 +371,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .here text{fill:#1e3a8a;font-weight:900;paint-order:stroke;stroke:var(--bg);stroke-width:6}
 .via-dot{fill:#7a4fd6;stroke:#fff;stroke-width:5}
 .dest-pin path{fill:#e5484d;stroke:#fff;stroke-width:4}
-.outbtn,.gohere{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;margin:4px 0 6px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:900;font-size:18px;cursor:pointer}
+.outbtn,.gohere{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;margin:4px 0 6px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
 .gohere{margin-top:12px;min-height:48px}
 .warn{padding:12px 14px;border-radius:14px;background:#fff6d6;border:1px solid #f1d36b;font-size:17px;margin-bottom:14px}
 .warn b{display:block;margin-bottom:2px}
@@ -389,7 +406,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .r-done{fill:none;stroke:#9aa1aa;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
 .r-cur{fill:none;stroke:var(--acc);stroke-width:16;stroke-linecap:round}
 .me{transition:transform .5s ease}
-.livebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;margin:0 0 12px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:19px;font-weight:900;cursor:pointer}
+.livebtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:0 0 12px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
 .live{position:sticky;top:-18px;z-index:4;margin:0 -4px 12px;padding:14px;border-radius:16px;background:var(--acc);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.3)}
 .live .lt{margin:0;font-size:22px;font-weight:900;line-height:1.35}.live .ls{margin:6px 0 0;font-size:16px;opacity:.9}
 .live .lb{height:8px;border-radius:4px;background:rgba(255,255,255,.3);margin-top:10px;overflow:hidden}.live .lb i{display:block;height:100%;background:#fff;transition:width .4s}
@@ -429,9 +446,15 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 <div class="shell">
 <header>
  <button type="button" class="hback" id="hback" aria-label="이전 화면" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
- <h1 class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#fff"/><path d="M8 19h12M10 8h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 13h12M11 22l2-3m4 3-2-3" stroke="#0a2f6b" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>역이지</h1>
+ <h1 class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#fff"/><path d="M4 19.5V13a3 3 0 0 1 3-3h9.5c4.8 0 8.6 3 9.5 7.2.2.9-.5 1.7-1.4 1.7H5.5" fill="#0a2f6b"/><path d="M8 12.6h3.4v2.6H8zM13 12.6h3.4v2.6H13z" fill="#fff"/><path d="M18 12.6h1.2c2 0 3.8.9 4.8 2.6H18z" fill="#7fb2ff"/><path d="M4 21.5h22" stroke="#0a2f6b" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="21.5" r="1.4" fill="#0a2f6b"/><circle cx="20" cy="21.5" r="1.4" fill="#0a2f6b"/><path d="M3 24.5h24" stroke="#f2b233" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 2"/></svg>역이지</h1>
  <span id="vtitle"></span>
+ <div class="hctl notranslate" translate="no">
+  <button type="button" id="fsBig" aria-pressed="false">큰글씨</button>
+  <div class="lang"><button type="button" id="langBtn" aria-haspopup="true" aria-expanded="false">🌐 <span id="langCur">KO</span></button>
+   <div class="langmenu" id="langMenu" hidden><button type="button" data-lang="ko">🇰🇷 한국어</button><button type="button" data-lang="en">🇺🇸 English</button><button type="button" data-lang="zh-CN">🇨🇳 中文</button><button type="button" data-lang="ja">🇯🇵 日本語</button></div></div>
+ </div>
 </header>
+
 
 <main style="position:relative;min-height:0;overflow:hidden">
 <section class="view page" id="v-home"><div class="wrap" id="homebody"></div></section>
@@ -485,7 +508,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 <section class="view page" id="v-transit"><div class="wrap">
  <h2 class="t">연계 교통</h2>
  <p class="lead">기차에서 내린 뒤 지하철, 버스, 택시, 주차장으로.</p>
- <nav class="menus"><a class="menu" href="#subway"><span class="ai" style="background:var(--acc)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="14" rx="4"/><path d="M6 10h12M9 21l1-4m5 4-1-4"/></svg></span><span class="at"><b>대중교통 길찾기</b><small>가고 싶은 곳 입력 · 지하철·버스·도보 최적 경로</small></span></a><a class="menu" href="#taxi"><span class="ai" style="background:#7a4fd6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M9 7V4h6v3"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg></span><span class="at"><b>택시 · 짐 보관 · 문의</b><small>택시 승강장, 짐 맡기는 곳, 전화번호</small></span></a><a class="menu" href="#parking"><span class="ai" style="background:#1f9a6b"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg></span><span class="at"><b>주차장</b><small>대전역 주차장 빈자리 · 요금</small></span></a></nav>
+ <nav class="menus"><a class="menu" href="#subway"><span class="ai" style="background:var(--acc)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="14" rx="4"/><path d="M6 10h12M9 21l1-4m5 4-1-4"/></svg></span><span class="at"><b>대중교통 길찾기</b><small>가고 싶은 곳 입력 · 지하철·버스·도보 최적 경로</small></span></a><a class="menu" href="#taxi"><span class="ai" style="background:#7a4fd6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M9 7V4h6v3"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg></span><span class="at"><b>택시 · 짐 보관</b><small>택시 승강장 위치 · 짐 보관(준비 중)</small></span></a><a class="menu" href="#parking"><span class="ai" style="background:#1f9a6b"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg></span><span class="at"><b>주차장</b><small>대전역 주차장 빈자리 · 요금</small></span></a></nav>
 </div></section>
 <section class="view page" id="v-subway"><div class="wrap">
  <a class="back" href="#transit">‹ 연계 교통</a>
@@ -500,9 +523,19 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 </div></section>
 <section class="view page" id="v-taxi"><div class="wrap">
  <a class="back" href="#transit">‹ 연계 교통</a>
- <h2 class="t">택시 · 짐 보관 · 문의</h2>
- <p class="lead">택시 승강장, 짐 맡기는 곳, 전화번호</p>
- <dl class="kv" id="etc"></dl>
+ <h2 class="t">택시 · 짐 보관</h2>
+ <p class="lead">택시 타는 곳과 짐 맡기는 곳</p>
+ <div class="txcard">
+  <div class="txhead"><span class="txic">🚕</span><div><small>택시 승강장</small><b>서광장 택시 승강장</b></div></div>
+  <p class="txwhere">1층 <b>서광장 출구</b>로 나가면 바로 앞이에요.</p>
+  <ol class="txsteps">
+   <li><span>1</span><div>3층 맞이방에서 왼쪽 <b>1층행 에스컬레이터</b>로 내려가요.</div></li>
+   <li><span>2</span><div>1층에서 <b>서광장 출구</b>로 나가요.</div></li>
+   <li><span>3</span><div>출구 앞 광장에 <b>택시 승강장</b>이 있어요.</div></li>
+  </ol>
+  <div class="txbtns"><button type="button" class="legnext" id="txroute">🧭 역 안에서 길찾기</button><button type="button" class="legprev" id="txmap">🗺️ 지도</button></div>
+ </div>
+ <div class="txcard soon"><div class="txhead"><span class="txic">🧳</span><div><small>짐 보관</small><b>준비 중이에요</b></div></div><p class="txwhere">짐 보관 안내는 정보를 확인한 뒤에 추가할게요.</p></div>
 </div></section>
 <section class="view page" id="v-parking"><div class="wrap">
  <a class="back" href="#transit">‹ 연계 교통</a>
@@ -1196,6 +1229,29 @@ function renderQR(){const el=$('#qrbody');
  el.innerHTML=QR.map(q=>{const url=BASE_URL+'#'+q.id;return `<div class="qrc"><div class="qimg" data-u="${esc(url)}"><span>QR 만드는 중…</span></div><div class="qtx"><small>${esc(FLN(q.fl))} · 붙일 곳</small><b>${esc(q.n)}</b><code>#${esc(q.id)}</code><div class="qbtn"><button type="button" class="mini" data-copy="${esc(url)}">주소 복사</button><a class="mini go" href="#${esc(q.id)}">여기서 출발</a></div></div></div>`}).join('');
  loadQR().then(qr=>{el.querySelectorAll('.qimg').forEach(b=>{const c=qr(0,'M');c.addData(b.dataset.u);c.make();const img=new Image();img.src=c.createDataURL(5,2);img.alt='QR 코드';b.replaceChildren(img)})}).catch(()=>{el.querySelectorAll('.qimg span').forEach(s=>s.textContent='QR을 불러오지 못했어요. 아래 주소로 QR을 만들어 주세요.')})}
 $('#qrbody').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='복사됨'}catch{b.textContent='복사 안 됨'}setTimeout(()=>b.textContent='주소 복사',1500)});
+/* ===== 글씨 크기 · 번역 ===== */
+{let big=false;try{big=localStorage.getItem('dj-big')==='1'}catch(e){}
+ const setBig=v=>{big=v;document.documentElement.style.setProperty('--fz',big?1.3:1);$('#fsBig').setAttribute('aria-pressed',big);try{localStorage.setItem('dj-big',big?'1':'0')}catch(e){}};
+ setBig(big);$('#fsBig').onclick=()=>setBig(!big);
+ const LBL={ko:'KO',en:'EN','zh-CN':'中文',ja:'日本'},LI={en:0,'zh-CN':1,ja:2};
+ const DICT={"역이지": ["Station Easy", "站易", "駅イージー"], "QR 길찾기": ["QR Route", "QR导航", "QR案内"], "주변 지도": ["Nearby Map", "周边地图", "周辺地図"], "역사 안내": ["Station Guide", "车站导览", "駅構内案内"], "연계 교통": ["Transfers", "换乘交通", "乗り換え"], "관광 코스": ["Tours", "旅游路线", "観光コース"], "어디로 갈까요?": ["Where to?", "去哪里？", "どこへ行きますか？"], "자주 찾는 곳": ["Popular places", "常去地点", "よく行く場所"], "타는 곳": ["Platforms", "站台", "乗り場"], "화장실": ["Restroom", "洗手间", "トイレ"], "매표창구": ["Ticket office", "售票处", "きっぷ売り場"], "성심당": ["Sungsimdang Bakery", "圣心堂面包店", "聖心堂ベーカリー"], "4층 식당가": ["4F Food court", "4楼美食街", "4階レストラン街"], "편의점": ["Convenience store", "便利店", "コンビニ"], "수유실": ["Nursing room", "哺乳室", "授乳室"], "약국": ["Pharmacy", "药店", "薬局"], "역무실": ["Station office", "站务室", "駅事務室"], "밖으로 나가기": ["Exit the station", "出站", "駅の外へ"], "출구 · 지하철 · 택시·버스": ["Exits · Subway · Taxi·Bus", "出口 · 地铁 · 出租车·公交", "出口 · 地下鉄 · タクシー·バス"], "층별 안내도": ["Floor maps", "楼层导览图", "フロアマップ"], "1층~4층 전체 보기": ["View floors 1–4", "查看1–4楼", "1〜4階を見る"], "주변 QR 찾기": ["Find nearby QR", "查找附近QR码", "近くのQRを探す"], "역 안 QR 위치 · 여기서 출발": ["QR spots · Start here", "站内QR位置 · 从这里出发", "駅内QRの場所 · ここから出発"], "밥": ["Meals", "餐饭", "ごはん"], "커피": ["Coffee", "咖啡", "コーヒー"], "빵": ["Bread", "面包", "パン"], "디저트": ["Dessert", "甜点", "デザート"], "간식": ["Snacks", "小吃", "軽食"], "술": ["Drinks", "酒类", "お酒"], "기념품": ["Souvenirs", "纪念品", "お土産"], "약": ["Medicine", "药品", "薬"], "몇 번 홈으로 가세요?": ["Which platform?", "去几号站台？", "何番乗り場ですか？"], "승차권이나 전광판에 적힌 타는 곳 번호를 고르세요.": ["Choose the platform number on your ticket or the board.", "请选择车票或显示屏上的站台号。", "乗車券か案内表示の乗り場番号を選んでください。"], "‹ 처음으로": ["‹ Home", "‹ 返回首页", "‹ 最初へ"], "‹ 다른 곳 고르기": ["‹ Choose another place", "‹ 选择其他地点", "‹ 別の場所を選ぶ"], "‹ 연계 교통": ["‹ Transfers", "‹ 换乘交通", "‹ 乗り換え"], "‹ 길찾기로": ["‹ Back to route", "‹ 返回导航", "‹ 案内に戻る"], "‹ 층별 안내도": ["‹ Floor maps", "‹ 楼层导览图", "‹ フロアマップ"], "‹ 여행 노선 목록": ["‹ All routes", "‹ 路线列表", "‹ ルート一覧"], "실시간 안내 시작": ["Start live guidance", "开始实时导航", "リアルタイム案内開始"], "📝 글로 된 길 안내 보기": ["📝 Text directions", "📝 文字导航", "📝 文字で案内"], "‹ 이전": ["‹ Back", "‹ 上一步", "‹ 前へ"], "밖으로 나가서 주변 지도에서 보기": ["Go outside and view on map", "出站后在地图上查看", "外に出て地図で見る"], "층을 고르고 칸을 누르면 설명이 나와요.": ["Pick a floor and tap a spot for details.", "选择楼层并点击区域查看说明。", "階を選んで場所をタップすると説明が出ます。"], "이 층 시설 목록": ["Facilities on this floor", "本层设施列表", "この階の施設一覧"], "이름으로 찾아보기": ["Search by name", "按名称查找", "名前で探す"], "ℹ️ 안내도 출처": ["ℹ️ Map source", "ℹ️ 地图来源", "ℹ️ 案内図の出典"], "서광장 · 매장": ["West Plaza · Shops", "西广场 · 商店", "西広場 · 店舗"], "맞이방 · 타는 곳": ["Concourse · Platforms", "候车厅 · 站台", "コンコース · 乗り場"], "식당가": ["Food court", "美食街", "レストラン街"], "다닐 수 있는 길": ["Walkable area", "可通行区域", "通行できる道"], "🚶 다닐 수 있는 길": ["🚶 Walkable area", "🚶 可通行区域", "🚶 通行できる道"], "통행 불가": ["No entry", "禁止通行", "通行不可"], "서광장 출구": ["West Plaza exit", "西广场出口", "西広場出口"], "동광장 출구": ["East Plaza exit", "东广场出口", "東広場出口"], "서광장": ["West Plaza", "西广场", "西広場"], "동광장": ["East Plaza", "东广场", "東広場"], "타는 곳 가는 길 ①": ["To platforms ①", "前往站台 ①", "乗り場への道 ①"], "타는 곳 가는 길 ②": ["To platforms ②", "前往站台 ②", "乗り場への道 ②"], "기차에서 내린 뒤 지하철, 버스, 택시, 주차장으로.": ["After your train: subway, bus, taxi and parking.", "下车后：地铁、公交、出租车、停车场。", "列車を降りたら地下鉄・バス・タクシー・駐車場へ。"], "대중교통 길찾기": ["Public transit route", "公共交通导航", "公共交通ルート"], "가고 싶은 곳 입력 · 지하철·버스·도보 최적 경로": ["Enter a place · best subway/bus/walk route", "输入目的地 · 地铁/公交/步行最佳路线", "行き先を入力 · 地下鉄/バス/徒歩の最適ルート"], "택시 · 짐 보관": ["Taxi · Luggage", "出租车 · 行李寄存", "タクシー · 荷物預かり"], "택시 승강장 위치 · 짐 보관(준비 중)": ["Taxi stand · Luggage (coming soon)", "出租车站 · 行李寄存（准备中）", "タクシー乗り場 · 荷物預かり（準備中）"], "주차장": ["Parking", "停车场", "駐車場"], "대전역 주차장 빈자리 · 요금": ["Daejeon Station parking · fees", "大田站停车位 · 收费", "大田駅駐車場の空き · 料金"], "출발": ["From", "出发", "出発"], "도착": ["To", "到达", "到着"], "대전역": ["Daejeon Station", "大田站", "大田駅"], "많이 찾는 곳": ["Popular destinations", "热门目的地", "人気の行き先"], "다른 곳 찾기": ["Search again", "重新搜索", "別の場所を探す"], "카카오맵으로 보기 ›": ["Open in Kakao Map ›", "在Kakao地图打开 ›", "カカオマップで見る ›"], "🚇 도시철도 1호선 노선도": ["🚇 Line 1 map", "🚇 地铁1号线线路图", "🚇 地下鉄1号線路線図"], "🚌 대전역 주요 버스 노선": ["🚌 Main bus routes", "🚌 主要公交线路", "🚌 主なバス路線"], "택시 승강장": ["Taxi stand", "出租车站", "タクシー乗り場"], "서광장 택시 승강장": ["West Plaza taxi stand", "西广场出租车站", "西広場タクシー乗り場"], "🧭 역 안에서 길찾기": ["🧭 Route inside station", "🧭 站内导航", "🧭 駅内ルート"], "🗺️ 지도": ["🗺️ Map", "🗺️ 地图", "🗺️ 地図"], "짐 보관": ["Luggage", "行李寄存", "荷物預かり"], "준비 중이에요": ["Coming soon", "准备中", "準備中です"], "대전역 주차장 빈자리": ["Daejeon Station parking spaces", "大田站停车空位", "大田駅駐車場の空き"], "↻ 새로고침": ["↻ Refresh", "↻ 刷新", "↻ 更新"], "여유": ["Available", "空闲", "空き"], "보통": ["Moderate", "一般", "普通"], "혼잡": ["Busy", "拥挤", "混雑"], "🗺️ 위치": ["🗺️ Location", "🗺️ 位置", "🗺️ 場所"], "대전 여행 노선": ["Daejeon travel routes", "大田旅行路线", "大田旅行ルート"], "전체": ["All", "全部", "すべて"], "🗺️ 노선도": ["🗺️ Route map", "🗺️ 线路图", "🗺️ 路線図"], "🗺️ 지도에서 보기": ["🗺️ View on map", "🗺️ 在地图上查看", "🗺️ 地図で見る"], "🔗 카카오맵": ["🔗 Kakao Map", "🔗 Kakao地图", "🔗 カカオマップ"], "역사·문화": ["History·Culture", "历史·文化", "歴史·文化"], "야경": ["Night view", "夜景", "夜景"], "가족": ["Family", "亲子", "家族"], "힐링": ["Relax", "休闲", "癒し"], "예술": ["Art", "艺术", "アート"], "맛집·야구": ["Food·Baseball", "美食·棒球", "グルメ·野球"], "원도심 역사·문화": ["Old town history & culture", "旧城历史文化", "旧市街の歴史·文化"], "노을·야경": ["Sunset & night view", "晚霞·夜景", "夕焼け·夜景"], "아이와 과학": ["Science with kids", "亲子科学", "子どもと科学"], "수목원·온천 힐링": ["Arboretum & hot spring", "植物园·温泉", "植物園·温泉"], "미술관 투어": ["Art museum tour", "美术馆之旅", "美術館ツアー"], "야구 & 빵": ["Baseball & bread", "棒球与面包", "野球とパン"], "장소, 주차, 지하철 검색": ["Search places, parking, subway", "搜索地点、停车、地铁", "場所・駐車場・地下鉄を検索"], "기차·지하철": ["Train·Subway", "火车·地铁", "鉄道·地下鉄"], "먹거리": ["Food", "美食", "グルメ"], "주차": ["Parking", "停车", "駐車"], "교통": ["Transport", "交通", "交通"], "관광": ["Sights", "景点", "観光"], "편의": ["Services", "便民", "便利"], "카카오맵 길찾기": ["Kakao Map directions", "Kakao地图导航", "カカオマップで経路"], "네이버지도 길찾기": ["Naver Map directions", "Naver地图导航", "NAVER地図で経路"], "엘리베이터": ["Elevator", "电梯", "エレベーター"], "에스컬레이터": ["Escalator", "自动扶梯", "エスカレーター"], "계단": ["Stairs", "楼梯", "階段"], "남자 화장실": ["Men's restroom", "男洗手间", "男性トイレ"], "여자 화장실": ["Women's restroom", "女洗手间", "女性トイレ"], "대전역에서 출발해요. 가고 싶은 곳을 입력하면 지하철·버스·도보로 가는 가장 빠른 길을 알려드려요.": ["Starting from Daejeon Station. Enter a destination to get the fastest subway, bus or walking route.", "从大田站出发。输入目的地，即可查看地铁、公交或步行的最快路线。", "大田駅から出発します。行き先を入力すると、地下鉄・バス・徒歩の最速ルートをご案内します。"], "어디로 갈까요? (예: 한밭수목원)": ["Where to? (e.g. Hanbat Arboretum)", "去哪里？（例：韩巴植物园）", "どこへ？（例：ハンバッ樹木園）"], "역이지 길안내": ["Station Easy route", "站易导航", "駅イージー案内"], "매표창구 앞": ["Ticket office", "售票处前", "きっぷ売り場前"], "역무실 앞": ["Station office", "站务室前", "駅事務室前"], "서쪽 에스컬레이터 앞": ["West escalator", "西侧扶梯前", "西エスカレーター前"], "동광장 출구 앞": ["East Plaza exit", "东广场出口前", "東広場出口前"], "서광장 입구 에스컬레이터 앞": ["West Plaza escalator", "西广场入口扶梯前", "西広場入口エスカレーター前"], "엘리베이터 앞": ["Elevator", "电梯前", "エレベーター前"], "계단 앞": ["Stairs", "楼梯前", "階段前"], "식당가 입구": ["Food court entrance", "美食街入口", "レストラン街入口"], "한밭수목원": ["Hanbat Arboretum", "韩巴植物园", "ハンバッ樹木園"], "성심당 본점": ["Sungsimdang (main store)", "圣心堂本店", "聖心堂本店"], "엑스포과학공원 한빛탑": ["Expo Science Park Hanbit Tower", "世博科学公园韩光塔", "エキスポ科学公園ハンビッ塔"], "유성온천 족욕체험장": ["Yuseong Spa foot bath", "儒城温泉足浴场", "儒城温泉足湯"], "한화생명볼파크": ["Hanwha Life Ballpark", "韩华生命球场", "ハンファ生命ボールパーク"], "대전시청": ["Daejeon City Hall", "大田市政府", "大田市庁"], "국립중앙과학관": ["National Science Museum", "国立中央科学馆", "国立中央科学館"], "대동하늘공원": ["Daedong Sky Park", "大东天空公园", "大東スカイパーク"], "가장 빨라요": ["fastest", "最快", "最速"], "도보만": ["Walk only", "仅步行", "徒歩のみ"], "지하철+버스": ["Subway+Bus", "地铁+公交", "地下鉄+バス"]},TOK=[["에스컬레이터", ["escalator", "自动扶梯", "エスカレーター"]], ["정부청사역", ["Government Complex Stn", "政府厅舍站", "政府庁舎駅"]], ["유성온천역", ["Yuseong Spa Stn", "儒城温泉站", "儒城温泉駅"]], ["반석 방면", ["toward Banseok", "往盘石方向", "盤石方面"]], ["판암 방면", ["toward Panam", "往板岩方向", "板岩方面"]], ["엘리베이터", ["elevator", "电梯", "エレベーター"]], ["중앙로역", ["Jungang-ro Stn", "中央路站", "中央路駅"]], ["시내버스", ["City bus", "市内公交", "市内バス"]], ["1호선", ["Line 1", "1号线", "1号線"]], ["정거장", [" stops", "站", " 駅"]], ["서광장", ["West Plaza", "西广场", "西広場"]], ["동광장", ["East Plaza", "东广场", "東広場"]], ["화장실", ["restroom", "洗手间", "トイレ"]], ["번 홈", [" Platform", "号站台", "番乗り場"]], ["걸어서", ["on foot", "步行", "徒歩"]], ["지하철", ["Subway", "地铁", "地下鉄"]], ["출구", ["exit", "出口", "出口"]], ["상행", ["Up", "上行", "上り"]], ["하행", ["Down", "下行", "下り"]], ["도보", ["Walk", "步行", "徒歩"]], ["버스", ["Bus", "公交", "バス"]], ["약 ", ["About ", "约", "約"]], ["분", [" min", "分钟", "分"]], ["층", ["F", "层", "階"]]],PAT=[["^도착했어요 · (.+) 타고 (\\d+)층(?:으로|로) ›$", ["Arrived · Take the $1 to $2F ›", "已到达 · 乘坐$1去$2层 ›", "到着 · $1で$2階へ ›"]], ["^(\\d+)층 · (.+)까지$", ["$1F · to $2", "$1层 · 前往$2", "$1階 · $2まで"]], ["^약 (\\d+)분$", ["About $1 min", "约$1分钟", "約$1分"]], ["^(\\d+)분$", ["$1 min", "$1分钟", "$1分"]], ["^(\\d+:\\d+) 도착$", ["Arrive $1", "$1 到达", "$1 着"]], ["^(\\d+)·(\\d+)번 홈$", ["Platforms $1·$2", "$1·$2号站台", "$1·$2番乗り場"]], ["^(.+)까지$", ["To $1", "前往$1", "$1まで"]], ["^(\\d+)층$", ["$1F", "$1层", "$1階"]]].map(p=>[new RegExp(p[0]),p[1]]);
+ let LANG='ko';try{LANG=localStorage.getItem('dj-lang')||'ko'}catch(e){}
+ const tw=k=>{const i=LI[LANG];if(DICT[k])return DICT[k][i];const m=k.match(/^([^가-힣0-9A-Za-z‹(]*\s*)(.+)$/u);if(m&&m[1]&&DICT[m[2]])return m[1]+DICT[m[2]][i];
+  for(const[re,tp]of PAT){const g=k.match(re);if(g)return tp[i].replace(/\$(\d)/g,(_,n)=>tw(g[+n]))}
+  let o=k;for(const[a,b]of TOK)o=o.split(a).join(b[i]);return o};
+ const tr=t=>{const k=t.trim();if(!k||!/[가-힣]/.test(k))return t;return t.replace(k,tw(k))};
+ const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA']);
+ const run=root=>{if(LANG==='ko')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];
+  while(n=w.nextNode()){const p=n.parentElement;if(!p||SKIP.has(p.tagName)||p.closest('.notranslate'))continue;L.push(n)}
+  for(const t of L){if(t._tr===t.nodeValue)continue;const v=tr(t.nodeValue);t.nodeValue=v;t._tr=v}
+  (root.querySelectorAll?root:document).querySelectorAll('input[placeholder]').forEach(e=>{if(!e._ph){e._ph=1;e.placeholder=tr(e.placeholder)}})};
+ const mark=()=>{$('#langCur').textContent=LBL[LANG]||'KO';document.querySelectorAll('#langMenu button').forEach(b=>b.setAttribute('aria-current',b.dataset.lang===LANG));document.documentElement.lang=LANG==='zh-CN'?'zh':LANG};
+ const setLang=l=>{try{localStorage.setItem('dj-lang',l)}catch(e){}if(l==='ko'||LANG!=='ko'){location.reload();return}LANG=l;mark();run(document.body)};
+ $('#langBtn').onclick=()=>{const m=$('#langMenu');m.hidden=!m.hidden;$('#langBtn').setAttribute('aria-expanded',!m.hidden)};
+ $('#langMenu').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;$('#langMenu').hidden=true;setLang(b.dataset.lang)});
+ document.addEventListener('click',e=>{if(!e.target.closest('.lang'))$('#langMenu').hidden=true});
+ mark();let q=false;new MutationObserver(()=>{if(LANG==='ko'||q)return;q=true;requestAnimationFrame(()=>{q=false;run(document.body)})}).observe(document.body,{childList:true,subtree:true});
+ setTimeout(()=>run(document.body),0)}
 /* ===== 대중교통 길찾기 =====
    TPL: [이름, 이모지, 가까운 1호선역(없으면 null), 역에서 걷는 분, 대전역에서 걸어가는 분(없으면 null), 시내버스 분(없으면 null), 지하철+버스 {st,bus}] */
 const TPL=[['성심당 본점','🥐','중앙로',5,15],['으능정이 문화의거리','✨','중앙로',4,15],['대전 중앙시장','🛒','중앙로',6,7],['목척교 · 대전천','🌉','중앙로',5,12],
@@ -1245,7 +1301,8 @@ function renderPark(){const free=pkData(),n=new Date();
   return `<div class="pkc"><div class="pkt"><b>🅿️ ${esc(p[0])}</b><span class="pkst ${st[1]}">${st[0]}</span></div><div class="pkn"><strong>${f}</strong><span>/ ${p[1]}면 빈자리</span></div><div class="pkbar"><i class="${st[1]}" style="width:${Math.round((1-r)*100)}%"></i></div><div class="pkd"><span>${esc(p[2])}</span><button type="button" class="mini" data-pkmap="${p[3]}">🗺️ 위치</button></div></div>`}).join('')}
 renderPark();$('#pkref').onclick=renderPark;
 $('#park').addEventListener('click',e=>{const b=e.target.closest('[data-pkmap]');if(!b)return;cat='all';term='';$('#q').value='';location.hash='map';route();fitted=true;requestAnimationFrame(()=>{fit();open(b.dataset.pkmap)})});
-$('#etc').innerHTML=ETC.map(e=>`<dt>${esc(e[0])}</dt><dd>${esc(e[1])}</dd>`).join('');
+$('#txmap').onclick=()=>{cat='all';term='';$('#q').value='';location.hash='map';route();fitted=true;requestAnimationFrame(()=>{fit();open('tx')})};
+$('#txroute').onclick=()=>{const i=DEST.findIndex(d=>d.i==='taxi');if(!here)here=QR[0];location.hash=here.id;route();go(DEST[i].to[0],DEST[i].to[1],DEST[i])};
 /* ===== 관광 코스: 여행 노선 ===== */
 let tsel=null,tfil='전체';
 function renderTour(){const el=$('#tourbody');

@@ -123,7 +123,7 @@ dl.kv dt{color:var(--sub)}dl.kv dd{margin:0}
 .pzbtn{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:2}
 .pzbtn button{width:46px;height:44px;border:0;border-bottom:1px solid var(--line);background:#fff;color:var(--ink);font-size:24px;cursor:pointer}
 .pzbtn button:last-child{border:0;font-size:14px;font-weight:900;color:var(--acc)}
-.plan.zplan{touch-action:pan-y}.plan.zplan.zoomed{touch-action:none}
+.plan.zplan{touch-action:pan-y}.plan.zplan.hscroll{overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;margin:0 -16px;border-radius:0;border-left:0;border-right:0}.plan.zplan.hscroll svg{width:auto;height:68vh;min-height:420px;max-height:none;max-width:none}.plan.zplan.zoomed{touch-action:none}
 .plan.zplan{overflow:hidden;padding:6px}.plan.zplan svg{min-width:0;max-height:62vh;margin:0 auto}
 #v-station .floors{top:-18px}
 .rm{cursor:pointer;outline:none}.rm rect,.rm polygon{stroke:#ffffff;stroke-width:4;stroke-linejoin:round}
@@ -889,7 +889,9 @@ function pzFocus(id){const r=findRoom(fl,id);if(!r)return;const c=r.r?[r.r[0]+r.
 function renderStation(){const F=FLOORS[fl];
  $('#floors').innerHTML=Object.entries(FLOORS).map(([k,f])=>`<button type="button" data-f="${k}" aria-pressed="${k===fl}"><b>${f.n}</b> <span>${esc(f.s)}</span></button>`).join('');
  $('#facgot').textContent=F.n+' 시설 목록';$('#factitle').textContent=F.n+' 시설 목록';
+ const HS=fl==='f3';$('#plan').classList.toggle('hscroll',HS);$('.pzbtn').style.display=HS?'none':'';if(HS)pz=null;
  $('#plan').innerHTML=planSVG(fl,{sel:fsel,here:here&&here.fl===fl?here:null});pzApply();
+ if(HS){const pl=$('#plan');$('#phint').textContent='← 옆으로 밀어서 3층 전체를 보세요 →';requestAnimationFrame(()=>{const sv=pl.querySelector('svg');if(!sv)return;let cx=.45;const r=fsel&&findRoom(fl,fsel),vb=fullVB(fl);if(r){const x=r.r?r.r[0]+r.r[2]/2:r.lx||r.pt?.[0]||500;cx=(x-vb.x)/vb.w}pl.scrollLeft=Math.max(0,cx*sv.clientWidth-pl.clientWidth/2)})}
  const items=[...(F.gates||[]).map(q=>({id:q.id,n:q.n,k:'exit',d:q.d})),...F.rooms.map(r=>({id:r.id,n:r.n.replace(/\n/g,' '),k:r.k,d:r.d,dir:r.dir,nomap:!(r.r||r.p)})),...F.exits.map((e,i)=>({id:fl+'x'+i,n:e.n,k:'exit',d:e.d}))];
  const groups=[['ticket','표·안내'],['help','표·안내'],['plat','타는 곳·이동'],['move','타는 곳·이동'],['exit','타는 곳·이동'],['food','먹거리'],['shop','매장'],['wc','화장실'],['open','기타']];
  const order=['표·안내','타는 곳·이동','먹거리','매장','화장실','기타'];
@@ -901,7 +903,7 @@ $('#floors').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#pzin').onclick=()=>pzZoom(.6);$('#pzout').onclick=()=>pzZoom(1/.6);$('#pzall').onclick=()=>{pz=null;pzApply()};
 {const pl=$('#plan'),pts=new Map();let st=null,moved=false,lastTap=0;
  const vbNow=()=>pz?{...pz}:fullVB(fl);
- pl.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
+ pl.addEventListener('pointerdown',e=>{if(pl.classList.contains('hscroll'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
   if(pts.size===2){const[a,b]=[...pts.values()];st={pinch:Math.hypot(a.x-b.x,a.y-b.y),v:vbNow()}}else st={x:e.clientX,y:e.clientY,v:vbNow()}});
  pl.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!st)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const R=pl.getBoundingClientRect(),k=st.v.w/R.width;
   if(pts.size===2&&st.pinch){const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y),f=st.pinch/d,cx=((a.x+b.x)/2-R.left)/R.width,cy=((a.y+b.y)/2-R.top)/R.height,nw=st.v.w*f,nh=st.v.h*f;
@@ -911,7 +913,7 @@ $('#pzin').onclick=()=>pzZoom(.6);$('#pzout').onclick=()=>pzZoom(1/.6);$('#pzall
  pl.addEventListener('pointerup',e=>{const now=Date.now();if(!moved&&pts.size===1&&now-lastTap<320){const R=pl.getBoundingClientRect();pzZoom(pz?.6:.45,(e.clientX-R.left)/R.width,(e.clientY-R.top)/R.height);lastTap=0;moved=true}else lastTap=moved?0:now;up(e)});
  pl.addEventListener('pointercancel',up);
  pl.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
- pl.addEventListener('wheel',e=>{e.preventDefault();const R=pl.getBoundingClientRect();pzZoom(e.deltaY>0?1.15:.87,(e.clientX-R.left)/R.width,(e.clientY-R.top)/R.height)},{passive:false})}
+ pl.addEventListener('wheel',e=>{if(pl.classList.contains('hscroll'))return;e.preventDefault();const R=pl.getBoundingClientRect();pzZoom(e.deltaY>0?1.15:.87,(e.clientX-R.left)/R.width,(e.clientY-R.top)/R.height)},{passive:false})}
 for(const s of ['#plan','#fac']){$(s).addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){fsel=b.dataset.r;if(s==='#fac'){pzFocus(fsel);location.hash='station'}else renderStation()}});
  $(s).addEventListener('keydown',e=>{const b=e.target.closest('g[data-r]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fsel=b.dataset.r;renderStation();$(`#plan [data-r="${fsel}"]`)?.focus()}})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-route]');if(!a)return;e.preventDefault();fl=a.dataset.route;fsel=null;renderStation()});

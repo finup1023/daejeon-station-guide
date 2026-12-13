@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#0a2f6b">
 <title>역이지</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 --bg:#ffffff;--ink:#1b1f24;--sub:#3f4650;
 --line:#e3e6ea;--land:#f1efe9;--block:#e6e2d8;
 --road:#ffffff;--road2:#fbe3a8;--water:#bfdcf2;
---park:#cfe6c4;--rail:#4a4f57;--acc:#2563eb;--acc2:#eaf1ff;
+--park:#cfe6c4;--rail:#4a4f57;--acc:#0b56c4;--acc2:#e9f1fc;--navy:#0a2f6b;
 --chip:#f3f4f6;--soft:#f6f6f4;--desk:#eef3fb}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -28,14 +28,14 @@ body{margin:0;background:var(--desk);color:var(--ink);font:19px/1.55 "Noto Sans 
 button,a,input{font:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* 상단 앱바 */
-header{display:flex;align-items:center;gap:10px;height:62px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--bg);z-index:8}
+header{display:flex;align-items:center;gap:10px;height:58px;padding:0 16px;background:var(--navy);color:#fff;z-index:8}header .hback{color:#fff}
 .brand{display:flex;align-items:center;gap:9px;margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
 #vtitle{display:none}
 /* 하단 탭바 */
 .tabbar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom);z-index:8}
 .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:72px;color:var(--sub);text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
 .tabbar svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tabbar a[aria-current=page]{color:var(--acc)}
+.tabbar a{position:relative}.tabbar a[aria-current=page]{color:var(--acc)}.tabbar a[aria-current=page]::before{content:'';position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--acc)}
 .view{display:none;min-height:0;position:relative}.view.on{display:block}
 /* 지도 */
 #v-map.on{display:block;height:100%}
@@ -89,12 +89,12 @@ dl.kv dt{color:var(--sub)}dl.kv dd{margin:0}
 .btns a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:4px 8px;text-align:center;border-radius:12px;text-decoration:none;font-size:17px;font-weight:700;border:1px solid var(--line);color:var(--ink)}
 .btns a:first-child{background:var(--acc);color:#fff;border-color:var(--acc)}
 /* 스크롤 페이지 공통 */
-.page.on{overflow-y:auto;height:100%;background:var(--bg)}
+.page.on{overflow-y:auto;height:100%;background:#f3f5f9}
 .wrap{padding:18px 16px 32px}
 .page h2.t{margin:0 0 4px;font-size:30px;line-height:1.15;letter-spacing:-.02em}
 .lead{margin:0 0 16px;color:var(--sub);font-size:18px}
 .note{display:block;margin-top:10px;font-size:15px;color:var(--sub)}
-.box{background:var(--chip);border:0;border-radius:16px;padding:16px;margin-bottom:12px}
+.box{background:#fff;border:1px solid #e1e6ef!important;border:0;border-radius:16px;padding:16px;margin-bottom:12px}
 .box h3{margin:0 0 10px;font-size:20px}
 /* 역사 안내 */
 .flow{display:grid;gap:6px;margin:0 0 14px;padding:0;list-style:none;counter-reset:f}
@@ -210,14 +210,19 @@ td.n{text-align:right;white-space:nowrap}
 .dres{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
 .dres button,.qlist button{width:100%;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;font-size:18px}
 .evt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0 0 14px;padding:8px 14px;border:0;border-radius:0 0 16px 16px;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer}
-.evt{background:var(--chip);border-radius:16px}.evt>svg{flex:none;color:var(--sub)}.evt span{flex:1}.evt b{display:block;font-size:17px}.evt small{display:none}
+.evt{background:#fff;border:1px solid #e1e6ef;border-radius:14px}.evt>svg{flex:none;color:var(--sub)}.evt span{flex:1}.evt b{display:block;font-size:17px}.evt small{display:none}
 .evt i{flex:none;width:52px;height:30px;border-radius:15px;background:var(--line);position:relative}.evt i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
 .evt[aria-pressed=true]{background:var(--acc2)}.evt[aria-pressed=true]>svg{color:var(--acc)}.evt[aria-pressed=true] i{background:var(--acc)}.evt[aria-pressed=true] i::after{left:25px}
 .fl{flex:none;min-width:34px;padding:1px 6px;border-radius:6px;background:var(--chip);font-size:15px;font-weight:900;text-align:center}
+.dchips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.dchips button{flex:none;height:40px;padding:0 14px;border-radius:20px;border:1px solid #d7deea;background:#fff;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.dchips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.dhead{padding:8px 4px 2px;font-size:16px;font-weight:900;color:var(--navy)}
+.dres .dn{display:flex;flex-direction:column;line-height:1.25}.dres .dn small{font-size:14px;color:var(--sub);font-weight:500}
 .dres .none{padding:10px;color:var(--sub);font-size:17px}
 .sec{margin:22px 0 10px;font-size:16px;color:var(--sub);font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;padding:10px 4px;border:0;border-radius:16px;background:var(--chip);color:var(--ink);cursor:pointer;font-size:16px;font-weight:700;line-height:1.2;text-align:center}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;padding:10px 4px;border:1px solid #e1e6ef;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(10,47,107,.06);color:var(--ink);cursor:pointer;font-size:16px;font-weight:700;line-height:1.2;text-align:center}
 .tile svg{color:var(--acc)}.tile small{font-size:15px;font-weight:500;color:var(--sub);margin-top:-4px}
 .tile.open{background:var(--acc2);box-shadow:inset 0 0 0 2px var(--acc)}
 .picks{margin-top:10px;padding:14px;border-radius:16px;background:var(--acc2);border:0}
@@ -231,9 +236,22 @@ td.n{text-align:right;white-space:nowrap}
 .qrbig{width:64px;height:64px;margin:0 auto;border-radius:20px;background:var(--acc);color:#fff;display:grid;place-items:center}
 .qlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .qlist b{display:block;font-size:19px}.qlist small{display:block;font-size:15px;color:var(--sub)}.oi{flex:none;width:44px;height:44px;border-radius:12px;background:var(--acc2);color:var(--acc);display:grid;place-items:center}
-.bigpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bigpick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:100px;border:0;border-radius:16px;background:var(--chip);color:var(--ink);cursor:pointer}.bigpick button svg{color:var(--acc)}.bigpick b{font-size:21px}.bigpick .pdir{font-size:14px;color:var(--sub);text-align:center;line-height:1.3;padding:0 6px}
+.bigpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bigpick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:100px;border:1px solid #e1e6ef;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer}.bigpick button svg{color:var(--acc)}.bigpick b{font-size:21px}
+.bigpick:has(.trow){grid-template-columns:1fr;gap:8px}
+.bigpick .trow{flex-direction:row;justify-content:flex-start;gap:12px;min-height:72px;padding:0 16px;text-align:left}
+.bigpick .trow b{font-size:21px;flex:none}.bigpick .trow .pdir{text-align:left;padding:0;flex:1}
+.tbadge{flex:none;padding:3px 9px;border-radius:6px;font-size:14px;font-weight:900;color:#fff;background:var(--navy)}.tbadge.dn{background:#c8372d}
+.tgo{font-size:26px;color:var(--sub)}.bigpick .pdir{font-size:14px;color:var(--sub);text-align:center;line-height:1.3;padding:0 6px}
 button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.menu>svg{flex:none;color:var(--acc)}
 .back{display:inline-flex;align-items:center;min-height:40px;padding:0 4px;margin-bottom:8px;border:0;background:none;color:var(--sub);font-weight:700;font-size:18px;cursor:pointer;text-decoration:none}
+.tkt{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(10,47,107,.12);margin-bottom:14px}
+.tkt-h{display:flex;justify-content:space-between;padding:10px 16px;background:var(--navy);color:#fff;font-size:15px;font-weight:700}
+.tkt-b{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:16px;position:relative}
+.tkt-b::before,.tkt-b::after{content:'';position:absolute;bottom:-10px;width:20px;height:20px;border-radius:50%;background:#f3f5f9}
+.tkt-b::before{left:-10px}.tkt-b::after{right:-10px}
+.tkt-s small{display:block;font-size:14px;color:var(--sub)}.tkt-s b{display:block;font-size:19px;line-height:1.3;word-break:keep-all}.tkt-s em{display:block;font-style:normal;font-size:26px;font-weight:900;color:var(--acc);margin-top:2px}
+.tkt-s.r{text-align:right}
+.tkt-m{text-align:center;min-width:86px}.tkt-m span{display:block;font-size:16px;font-weight:900;color:var(--navy)}.tkt-m i{display:block;height:2px;margin:6px 0;background:linear-gradient(90deg,var(--acc) 50%,transparent 0) 0/10px 2px}.tkt-m small{display:block;font-size:12px;color:var(--sub)}
 .rsum{display:flex;gap:12px;align-items:stretch;padding:14px;border-radius:16px;background:var(--acc);color:#fff;margin-bottom:12px}
 .ends{flex:1;display:grid;gap:8px;font-size:17px}
 .ends span{display:flex;align-items:center;gap:10px;line-height:1.3}
@@ -241,6 +259,14 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .ends .pdot{flex:none;width:12px;height:12px}
 .eta{flex:none;text-align:right;display:flex;flex-direction:column;justify-content:center}
 .eta b{font-size:28px;line-height:1.1;color:#fff;white-space:nowrap}.eta span{font-size:15px;opacity:.8;white-space:nowrap}
+.rsdet{background:#fff;border:1px solid #e1e6ef;border-radius:14px;margin:0 0 14px;overflow:hidden}
+.rsdet summary{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 16px;font-size:18px;font-weight:700;cursor:pointer;list-style:none}
+.rsdet summary::-webkit-details-marker{display:none}
+.rsdet summary span{margin-left:auto;font-size:15px;color:var(--sub);font-weight:500}
+.rsdet summary::after{content:'';width:10px;height:10px;border-right:3px solid var(--sub);border-bottom:3px solid var(--sub);transform:rotate(45deg);margin:0 4px 4px 4px;transition:transform .2s}
+.rsdet[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.rsdet[open] summary{border-bottom:1px solid #e1e6ef}
+.rsdet .rsteps{margin:12px 16px 6px}
 .rsteps{margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
 .rsteps li{position:relative;padding:10px 0 12px 38px;line-height:1.5;font-size:18px;border-left:2px solid var(--line);margin-left:13px;padding-left:24px;counter-increment:s}
 .rsteps li::before{content:counter(s);position:absolute;left:-16px;top:9px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);color:var(--acc);font-size:16px;font-weight:900;display:grid;place-items:center}
@@ -267,7 +293,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .qimg img{width:100%;height:100%;image-rendering:pixelated}
 .qtx small{color:var(--sub);font-size:15px}.qtx b{display:block;font-size:19px;line-height:1.3;margin:2px 0}
 .qtx code{font-size:15px;color:var(--sub);overflow-wrap:anywhere}
-.qbtn{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.qbtn{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.qbtn .mini.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
 /* 뒤로·따라가기 */
 .hback{flex:none;display:grid;place-items:center;width:48px;height:48px;margin-left:-10px;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}
 .hback[hidden]{display:none}
@@ -305,7 +331,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .me circle{fill:#2f7bff;stroke:#fff;stroke-width:6}.me .pulse{fill:rgba(47,123,255,.3);stroke:none}
 .me text{fill:#2f7bff;font-weight:900;paint-order:stroke;stroke:var(--bg);stroke-width:7}
 @media(prefers-reduced-motion:reduce){.me,.fbar i{transition:none}}
-.blk{fill:url(#hatch)}.walkway{fill:#fff;stroke:#b9cdf0;stroke-width:3}.walkt{fill:#5b7bb5;font-weight:700}.routing .walkt{display:none}.blkt{fill:#8a929c;font-weight:700}
+.blk{fill:url(#hatch)}.walkS{fill:#fff;stroke:#1b1f24;stroke-width:10;stroke-linejoin:round}.walkF{fill:#fff;stroke:none}.walkt{fill:#5b7bb5;font-weight:700}.routing .walkt{display:none}.blkt{fill:#8a929c;font-weight:700}
 .wall{fill:none;stroke:#8a929c;stroke-width:5;stroke-linecap:square}
 .gate{cursor:pointer;outline:none}.gate rect{fill:#1f9a6b;stroke:#fff;stroke-width:3}.gate path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .gate text{fill:#13724e;font-weight:900;paint-order:stroke;stroke:var(--soft);stroke-width:7}
@@ -314,7 +340,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .kk.blkk{background:repeating-linear-gradient(45deg,#eceef1 0 5px,#d5d9de 5px 8px);color:#5b6470}
 .kk.wallk{background:var(--bg);border:3px solid var(--ink)}
 .hint2{margin:-6px 0 12px;font-size:17px;color:var(--sub)}
-.menus{display:grid;gap:10px}.menu{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;border-radius:18px;background:var(--chip);color:var(--ink);text-decoration:none}
+.menus{display:grid;gap:10px}.menu{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #e1e6ef;color:var(--ink);text-decoration:none}
 .menu::after{content:'›';margin-left:auto;font-size:26px;color:var(--sub)}
 .acc{background:var(--chip);border:0;border-radius:18px;margin-bottom:10px;overflow:hidden}
 .acc summary{display:flex;align-items:center;gap:14px;min-height:84px;padding:14px 16px;cursor:pointer;list-style:none}
@@ -333,7 +359,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 <div class="shell">
 <header>
  <button type="button" class="hback" id="hback" aria-label="이전 화면" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
- <h1 class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2563eb"/><path d="M8 19h12M10 8h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 13h12M11 22l2-3m4 3-2-3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>역이지</h1>
+ <h1 class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#fff"/><path d="M8 19h12M10 8h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 13h12M11 22l2-3m4 3-2-3" stroke="#0a2f6b" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>역이지</h1>
  <span id="vtitle"></span>
 </header>
 
@@ -341,9 +367,10 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 <section class="view page" id="v-home"><div class="wrap" id="homebody"></div></section>
 
 <section class="view page" id="v-qrcodes"><div class="wrap">
- <h2 class="t">QR 코드 모음</h2>
- <p class="lead">위치마다 다른 QR이에요. 인쇄해서 해당 위치에 붙이면, 찍은 사람의 '현재 위치'가 그곳으로 정해져요. 이미지를 길게 누르거나 오른쪽 클릭하면 저장할 수 있어요.</p>
- <div class="warn"><b>붙이기 전에 꼭 확인하세요</b>인쇄하기 전에 휴대폰 카메라로 QR을 한 번씩 찍어서, 해당 위치가 '현재 위치'로 맞게 나오는지 확인하세요.</div>
+ <a class="back" href="#home" id="qrback">‹ 길찾기로</a>
+ <h2 class="t">주변 QR 찾기</h2>
+ <p class="lead">역 안 기둥·안내판에 붙은 QR이에요. 가까운 QR을 휴대폰 카메라로 찍거나, '여기서 출발'을 누르면 그 자리에서 길찾기를 시작해요.</p>
+ <details class="keyswrap"><summary>🖨️ QR 붙이는 분께</summary><div class="warn" style="margin-top:6px"><b>붙이기 전에 꼭 확인하세요</b>인쇄하기 전에 휴대폰 카메라로 QR을 한 번씩 찍어서, 해당 위치가 '현재 위치'로 맞게 나오는지 확인하세요. 이미지를 길게 누르면 저장할 수 있어요.</div></details>
  <div id="qrbody"></div>
 </div></section>
 
@@ -471,28 +498,28 @@ const P=[
 /* 역사 시설: 받은 자료(3층 평면도·층별 피난안내도·3층 매장 위치도) 기준.
    r=[x,y,가로,세로] (도면 1000 단위), p=다각형 좌표. 이름의 \n은 줄바꿈. r 없이 적으면 목록에만 나와요. */
 const FLOORS={
- f1:{n:'1층',s:'서광장 · 매장',h:560,top:'서광장',rooms:[
-  {id:'a1',n:'아트박스',k:'shop',r:[0,0,108,390],d:'문구·생활용품 매장.'},
-  {id:'a2',n:'벌꿀\n분식',k:'food',r:[150,142,70,220],d:'분식 매장. 에스컬레이터 왼쪽.'},
-  {id:'a3',n:'에스컬레이터\n(3층 맞이방)',k:'move',r:[222,142,272,220],d:'3층 맞이방으로 바로 올라가는 에스컬레이터 2대. 4번 출구로 들어와 바로 앞이에요.'},
-  {id:'a4',n:'앤티앤스',k:'food',r:[496,142,124,220],d:'프레첼 매장.'},
-  {id:'a5',n:'섬섬\n옥수',k:'shop',r:[622,0,62,76],d:'4번 출구 옆 매장.'},
-  {id:'a6',n:'TMO 라운지',k:'help',r:[686,0,314,76],d:'군 장병 이용 시설(TMO).'},
-  {id:'a7',n:'편의점',k:'shop',r:[706,148,102,214],d:'1층 편의점.'},
-  {id:'a8',n:'남자\n화장실',k:'wc',r:[810,148,94,214],d:'1층 남자 화장실.'},
-  {id:'a9',n:'여자\n화장실',k:'wc',r:[906,148,94,214],d:'1층 여자 화장실.'},
-  {id:'a10',n:'엘리베이터',k:'move',r:[10,440,130,80],d:'층간 이동 엘리베이터. 휠체어·유모차·큰 짐은 이쪽을 이용하세요.'},
-  {id:'a11',n:'예산국수',k:'food',r:[160,462,330,98],d:'국수 전문점.'},
-  {id:'a12',n:'롯데리아',k:'food',r:[492,462,430,98],d:'패스트푸드.'}],
-  exits:[{n:'4번 출구 · 서광장',x:300,y:-8,d:'서광장으로 나가는 1층 출입구. 택시·버스·지하철 대전역 방면.'}]},
- f2:{n:'2층',s:'성심당',h:560,rooms:[
-  {id:'b1',n:'계단\n(1층 5번 출구)',k:'move',r:[0,0,168,560],door:[168,60],d:'1층 5번 출구로 내려가는 계단. 3층 맞이방 5번 출구에서 2층을 거쳐 내려와요.'},
-  {id:'b2',n:'성심당',k:'food',p:'172,60 546,60 546,350 372,350 372,550 172,550',lx:330,ly:220,door:[546,200],d:'성심당 대전역점. 튀김소보로·부추빵 등을 바로 포장해 가요. 주말엔 줄이 길어요.'},
-  {id:'b3',n:'디저트39',k:'food',r:[376,354,196,196],d:'디저트 카페.'},
-  {id:'b4',n:'계단\n(3층)',k:'move',r:[556,0,96,96],d:'3층 맞이방으로 이어지는 계단.'},
-  {id:'b5',n:'계단',k:'move',r:[640,260,72,166],d:'2층 비상 계단.'}],
-  exits:[{n:'1층 5번 출구 방향',x:84,y:578,to:'b1',d:'왼쪽 계단으로 내려가면 1층 5번 출구예요.'}]},
- f3:{n:'3층',s:'맞이방 · 타는 곳',h:700,top:'타는 곳 (승강장으로 내려가는 계단)',
+ f1:{n:'1층',s:'서광장 · 매장',h:560,walk:[[40,212,227,288,0],[162,0,115,224,0],[200,476,592,24,0],[619,0,160,500,0],[200,165,480,48,0]],walkLab:[266,330],pad:150,rooms:[
+  {id:'a1',n:'아트박스',k:'shop',r:[40,500,624,60],d:'문구·생활용품 매장.'},
+  {id:'a2',n:'벌꿀\n분식',k:'food',r:[267,437,352,39],d:'분식 매장. 에스컬레이터 왼쪽.'},
+  {id:'a3',n:'에스컬레이터\n(3층 맞이방)',k:'move',r:[267,283,352,152],d:'3층 맞이방으로 바로 올라가는 에스컬레이터 2대. 서광장 출구로 들어와 바로 앞이에요.'},
+  {id:'a4',n:'앤티앤스',k:'food',r:[267,213,352,69],d:'프레첼 매장.'},
+  {id:'a5',n:'섬섬\n옥수',k:'shop',r:[40,177,122,35],d:'서광장 출구 옆 매장.'},
+  {id:'a6',n:'TMO 라운지',k:'help',r:[40,0,122,176],d:'군 장병 이용 시설(TMO).'},
+  {id:'a7',n:'편의점',k:'shop',r:[277,108,342,57],d:'1층 편의점.'},
+  {id:'a8',n:'남자\n화장실',k:'wc',r:[277,54,342,53],d:'1층 남자 화장실.'},
+  {id:'a9',n:'여자\n화장실',k:'wc',r:[277,0,342,53],d:'1층 여자 화장실.'},
+  {id:'a10',n:'엘리베이터',k:'move',r:[744,482,128,73],d:'층간 이동 엘리베이터. 휠체어·유모차·큰 짐은 이쪽을 이용하세요.'},
+  {id:'a11',n:'예산국수',k:'food',r:[779,286,157,185],d:'국수 전문점.'},
+  {id:'a12',n:'롯데리아',k:'food',r:[779,44,157,241],d:'패스트푸드.'}],
+  exits:[{n:'서광장 출구',x:-6,y:392,side:'l',d:'서광장으로 나가는 1층 출입구. 택시·버스·지하철 대전역 방면.'}]},
+ f2:{n:'2층',s:'성심당',h:430,walk:[[843,94,93,217,0],[728,280,208,31,0],[56,306,720,53,0]],walkLab:[640,333],blockLab:[700,400],pad:200,rooms:[
+  {id:'b1',n:'계단\n(서광장 출구)',k:'move',r:[40,0,896,94],door:[840,94],d:'서광장 출구로 내려가는 계단. 3층 맞이방 왼쪽 위 에스컬레이터에서 2층을 거쳐 내려와요.'},
+  {id:'b2',n:'성심당',k:'food',p:'840,96 840,306 376,306 376,208 56,208 56,96',lx:584,ly:185,door:[616,306],d:'성심당 대전역점. 튀김소보로·부추빵 등을 바로 포장해 가요. 주말엔 줄이 길어요.'},
+  {id:'b3',n:'디저트39',k:'food',r:[56,211,314,110],d:'디저트 카페.'},
+  {id:'b4',n:'계단\n(3층)',k:'move',r:[782,311,154,54],d:'3층 맞이방으로 이어지는 계단.'},
+  {id:'b5',n:'계단',k:'move',r:[254,358,266,40],d:'2층 비상 계단.'}],
+  exits:[{n:'서광장 출구 방향',x:-6,y:47,side:'l',to:'b1',d:'왼쪽 계단으로 내려가면 서광장 출구예요.'}]},
+ f3:{n:'3층',s:'맞이방 · 타는 곳',h:700,walkBg:[0,175,1000,525],walk:[[0,175,1000,87,0],[0,262,128,364,0],[360,262,60,152,0],[744,262,56,152,0],[128,414,872,212,0]],walkLab:[880,604],top:'타는 곳 (승강장으로 내려가는 계단)',
   blocks:[[0,90,150,85],[260,90,30,85],[400,90,30,85],[540,90,80,85],[740,90,60,85],[930,90,70,85]],
   walls:'M0 175H150 M260 175H290 M400 175H430 M540 175H620 M740 175H800 M930 175H1000 M150 90V175 M260 90V175 M290 90V175 M400 90V175 M430 90V175 M540 90V175 M620 90V175 M740 90V175 M800 90V175 M930 90V175 M0 292H128 M128 292V446 M128 262H360V414H128Z M420 262H744V414H420Z M800 230H1000 M800 230V414H1000',
   gates:[{id:'g1',n:'타는 곳 가는 길 ①',x:390,y:338,d:'맞이방에서 홈 입구가 있는 위쪽 통로로 올라가는 길(왼쪽). 매표창구 묶음과 역무실 묶음 사이예요. 3·4번~7·8번 홈은 이쪽이 가까워요.'},
@@ -525,10 +552,10 @@ const FLOORS={
   {id:'c21',n:'철도\n사법\n경찰대',k:'help',r:[872,230,62,184],door:[903,414],d:'철도사법경찰대. 열차·역 안 사건·분실 신고.'},
   {id:'c22',n:'여자\n화장실',k:'wc',r:[938,262,62,70],door:[940,414],d:'3층 오른쪽 여자 화장실.'},
   {id:'c23',n:'남자\n화장실',k:'wc',r:[938,336,62,70],door:[940,414],d:'3층 오른쪽 남자 화장실.'},
-  {id:'c24',n:'레드아이',k:'shop',r:[900,440,100,50],d:'액세서리 매장. 1번 출구 쪽.'},
-  {id:'c25',n:'삼진어묵',k:'food',r:[900,494,100,50],d:'어묵 매장. 1번 출구 쪽.'},
-  {id:'c26',n:'1층행 에스컬레이터\n· 2층행 계단',k:'move',r:[0,470,170,70],d:'왼쪽 끝. 에스컬레이터로 1층(4번 출구·서광장), 계단으로 2층(성심당)에 가요.'},
-  {id:'c37',n:'5번 출구\n에스컬레이터',k:'move',r:[8,184,112,44],door:[64,228],d:'3층 5번 출구 쪽 에스컬레이터. 2층(성심당)을 거쳐 1층 5번 출구로 내려가요. 연결 층은 현장 확인이 필요해요.'},
+  {id:'c24',n:'레드아이',k:'shop',r:[900,440,100,50],d:'액세서리 매장. 동광장 출구 쪽.'},
+  {id:'c25',n:'삼진어묵',k:'food',r:[900,494,100,50],d:'어묵 매장. 동광장 출구 쪽.'},
+  {id:'c26',n:'1층행 에스컬레이터\n· 2층행 계단',k:'move',r:[0,470,170,70],d:'왼쪽 끝. 에스컬레이터로 1층(서광장 출구), 계단으로 2층(성심당)에 가요.'},
+  {id:'c37',n:'서광장 출구\n에스컬레이터',k:'move',r:[8,184,112,44],door:[64,228],d:'3층 왼쪽 위 에스컬레이터. 2층(성심당)을 거쳐 내려가면 서광장 출구로 나가요.'},
   {id:'c35',n:'엘리베이터',k:'move',r:[30,548,60,32],door:[90,564],d:'1층·4층과 이어지는 엘리베이터. 피난안내도의 엘리베이터 표시를 보고 넣은 위치라 현장 확인이 필요해요. 2층(성심당)에 서는지는 확인되지 않았어요.'},
   {id:'c27',n:'직영편의점',k:'shop',r:[0,626,110,50],d:'3층 왼쪽 아래 편의점.'},
   {id:'c28',n:'에그박스',k:'food',r:[228,626,96,50],d:'에그 샌드위치 매장.'},
@@ -537,23 +564,21 @@ const FLOORS={
   {id:'c31',n:'꿈돌이와\n대전여행',k:'shop',r:[554,626,120,50],d:'대전 캐릭터 꿈돌이 기념품 매장.'},
   {id:'c32',n:'KR스타트업 라운지',k:'help',r:[760,626,200,50],d:'국가철도공단이 운영하는 스타트업 라운지.'},
   {id:'c33',n:'관광안내소',k:'help',d:'대전 여행 지도·관광 정보 안내(042-221-1905). 3층 평면도에 표시돼 있어요. 정확한 자리는 현장에서 확인하세요.'}],
-  exits:[{n:'5번 출구',x:-6,y:250,side:'l',d:'3층 맞이방 왼쪽 위. 2층(성심당)을 거쳐 1층 5번 출구로 나가요.'},
-   {n:'4번 출구',x:-6,y:580,side:'l',d:'3층 맞이방 왼쪽 아래. 에스컬레이터로 1층에 내려가 서광장으로 나가요.'},
-   {n:'3번 출구',x:380,y:708,d:'맞이방 아래쪽 3번 출구.'},
-   {n:'2번 출구',x:720,y:708,d:'맞이방 아래쪽 2번 출구.'},
-   {n:'1번 출구',x:1006,y:600,side:'r',d:'맞이방 오른쪽 끝 1번 출구.'}]},
- f4:{n:'4층',s:'식당가',h:390,walk:[[186,250,814,70]],rooms:[
-  {id:'d1',n:'탐앤탐스',k:'food',r:[837,164,143,80],d:'카페.'},
-  {id:'d2',n:'미미짬뽕',k:'food',r:[690,164,143,80],d:'중식.'},
-  {id:'d3',n:'수순두부',k:'food',r:[837,80,143,80],d:'순두부 전문점.'},
-  {id:'d4',n:'육거리\n소문난 만두',k:'food',r:[690,80,143,80],d:'만두 전문점.'},
-  {id:'d5',n:'엘리베이터',k:'move',r:[540,326,96,44],door:[588,326],d:'층간 이동 엘리베이터. 통로 아래쪽에 있어요.'},
-  {id:'d6',n:'에스컬레이터',lab:'에스컬\n레이터',k:'move',r:[540,150,96,96],door:[588,246],d:'3층 맞이방과 이어지는 에스컬레이터.'},
-  {id:'d7',n:'던킨\n도넛',k:'food',r:[424,56,96,190],d:'도넛·커피.'},
-  {id:'d8',n:'정동\n하나미',k:'food',r:[324,56,96,190],d:'식당.'},
-  {id:'d9',n:'틈새\n라면',k:'food',r:[224,56,96,190],d:'라면 전문점.'},
-  {id:'d10',n:'남자 화장실',k:'wc',r:[0,236,186,44],d:'4층 남자 화장실.'},
-  {id:'d11',n:'여자 화장실',k:'wc',r:[0,284,186,44],d:'4층 여자 화장실.'}],
+  exits:[{n:'서광장 출구',x:-6,y:580,side:'l',d:'3층 맞이방 왼쪽 아래. 에스컬레이터로 1층에 내려가 서광장으로 나가요. 택시·버스·지하철이 가까워요.'},
+   {n:'동광장 출구',x:1006,y:600,side:'r',d:'3층 맞이방 오른쪽 끝. 동광장(호국철도광장)으로 나가요. 소제동 카페거리가 가까워요.'},
+   {n:'서광장 출구',x:-6,y:206,side:'l',to:'c37',d:'3층 맞이방 왼쪽 위. 에스컬레이터로 2층(성심당)을 거쳐 내려가면 서광장이에요.'}]},
+ f4:{n:'4층',s:'식당가',h:520,walk:[[240,20,760,400,28]],walkLab:[975,402],blockLab:[120,150],rooms:[
+  {id:'d9',n:'틈새\n라면',k:'food',r:[290,90,80,240],door:[330,330],d:'라면 전문점.'},
+  {id:'d8',n:'정동\n하나미',k:'food',r:[374,90,80,240],door:[414,330],d:'식당.'},
+  {id:'d7',n:'던킨\n도넛',k:'food',r:[458,90,80,240],door:[498,330],d:'도넛·커피.'},
+  {id:'d6',n:'에스컬레이터',lab:'에스컬\n레이터',k:'move',r:[556,150,70,180],door:[591,330],d:'3층 맞이방과 이어지는 에스컬레이터. 가게들 사이 가운데에 있어요.'},
+  {id:'d4',n:'육거리\n소문난 만두',k:'food',r:[644,90,156,118],door:[722,90],d:'만두 전문점.'},
+  {id:'d3',n:'수순두부',k:'food',r:[804,90,156,118],door:[882,90],d:'순두부 전문점.'},
+  {id:'d2',n:'미미짬뽕',k:'food',r:[644,212,156,118],door:[722,330],d:'중식.'},
+  {id:'d1',n:'탐앤탐스',k:'food',r:[804,212,156,118],door:[882,330],d:'카페.'},
+  {id:'d5',n:'엘리베이터',k:'move',r:[530,424,122,70],door:[591,420],d:'층간 이동 엘리베이터. 식당가 통로 아래쪽 가운데에 있어요.'},
+  {id:'d10',n:'남자 화장실',k:'wc',r:[0,300,236,56],door:[240,328],d:'4층 남자 화장실.'},
+  {id:'d11',n:'여자 화장실',k:'wc',r:[0,360,236,56],door:[240,388],d:'4층 여자 화장실.'}],
   exits:[]}
 };
 /* ===== QR 길찾기 데이터 =====
@@ -565,17 +590,18 @@ const QR=[
  {id:'qr-3f-ticket',fl:'f3',x:375,y:460,n:'3층 매표창구 앞'},
  {id:'qr-3f-office',fl:'f3',x:560,y:460,n:'3층 역무실 앞'},
  {id:'qr-3f-west',fl:'f3',x:135,y:460,n:'3층 서쪽 에스컬레이터 앞'},
- {id:'qr-3f-exit1',fl:'f3',x:880,y:600,n:'3층 1번 출구 앞'},
- {id:'qr-1f-es',fl:'f1',x:360,y:110,n:'1층 서광장 입구 에스컬레이터 앞'},
- {id:'qr-1f-ev',fl:'f1',x:130,y:410,n:'1층 엘리베이터 앞'},
- {id:'qr-2f',fl:'f2',x:600,y:120,n:'2층 계단 앞'},
- {id:'qr-4f',fl:'f4',x:665,y:285,n:'4층 식당가 입구'}];
+ {id:'qr-3f-exit1',fl:'f3',x:880,y:600,n:'3층 동광장 출구 앞'},
+ {id:'qr-1f-es',fl:'f1',x:216,y:358,n:'1층 서광장 입구 에스컬레이터 앞'},
+ {id:'qr-1f-ev',fl:'f1',x:696,y:487,n:'1층 엘리베이터 앞'},
+ {id:'qr-2f',fl:'f2',x:744,y:336,n:'2층 계단 앞'},
+ {id:'qr-4f',fl:'f4',x:591,y:375,n:'4층 식당가 입구'}];
 const NODES={
- f1:{p:{a:[130,110],b:[360,110],c:[660,110],d:[130,410],e:[360,410],f:[660,410],g:[960,410]},e:'a-b b-c a-d c-f d-e e-f f-g'},
- f2:{p:{q:[170,30],r:[540,30],r2:[540,120],t:[600,120],s:[560,200],u:[600,300],v:[600,470]},e:'q-r r-r2 r2-t t-s t-u u-v'},
+ f1:{p:{a:[216,487],b:[216,358],c:[216,190],d:[696,487],e:[696,358],f:[696,190],g:[696,22]},e:'a-b b-c a-d c-f d-e e-f f-g'},
+ f2:{p:{q:[888,95],r:[888,302],r2:[744,302],t:[744,336],s:[616,314],u:[456,336],v:[184,336]},e:'q-r r-r2 r2-t t-s t-u u-v'},
  f3:{p:{A:[135,240],B:[390,240],C:[560,240],D:[770,240],E:[865,205],e0:[780,205],p1:[175,240],p2:[313,240],p3:[523,240],p4:[680,240],Y:[20,240],X:[20,600],T:[890,425],F:[135,460],G:[390,460],H:[560,460],I:[770,460],P:[840,460],J:[880,460],M:[880,600],K:[960,600],L:[40,460],Z:[18,330],N:[380,600],O:[720,600],Q:[135,600],m1:[182,460],m2:[250,460],m3:[323,460],n0:[522,460],n1:[582,460],n2:[632,460],n3:[676,460],n4:[722,460]},
   e:'A-p1 p1-p2 p2-B B-p3 p3-C C-p4 p4-D D-e0 e0-E F-m1 m1-m2 m2-m3 m3-G G-n0 n0-H H-n1 n1-n2 n2-n3 n3-n4 n4-I I-P P-J J-M M-K B-G D-I L-F G-N I-O Q-N N-O O-M L-Z A-Y Q-X J-T'},
- f4:{p:{m0:[190,285],m1:[200,285],m2:[440,285],m3:[588,285],m4:[665,285],m5:[840,285]},e:'m0-m1 m1-m2 m2-m3 m3-m4 m4-m5'}};
+ f4:{p:{tl:[265,55],t1:[330,55],t2:[414,55],t3:[498,55],t4:[591,55],t5:[722,55],t6:[882,55],tr:[980,55],l1:[265,328],l2:[265,388],bl:[265,375],b1:[330,375],b2:[414,375],b3:[498,375],b4:[591,375],b5:[722,375],b6:[882,375],br:[980,375]},
+  e:'tl-t1 t1-t2 t2-t3 t3-t4 t4-t5 t5-t6 t6-tr tr-br tl-l1 l1-bl bl-l2 bl-b1 b1-b2 b2-b3 b3-b4 b4-b5 b5-b6 b6-br'}};
 const LINKS=[
  {a:['f1','a3'],b:['f3','c26'],k:'에스컬레이터'},
  {a:['f3','c26'],b:['f2','b4'],k:'계단'},
@@ -597,12 +623,11 @@ const DEST=[
  {n:'약국',i:'pill',to:['f3','c30']},
  {n:'역무실',i:'info',to:['f3','c17']},
  /* g:'out' = '밖으로 나가기' 묶음 */
- {n:'4번 출구',s:'서광장',g:'out',i:'door',to:['f1','f1x0'],out:'wsq',note:'1층 4번 출구로 나가면 서광장이에요. 택시·버스·지하철이 가까워요.'},
- {n:'5번 출구',s:'2층 계단',g:'out',i:'door',to:['f2','b1'],note:'이 계단으로 내려가면 1층 5번 출구예요. 5번 출구 밖이 어느 쪽인지는 현장 확인이 필요해요.'},
- {n:'1번 출구',s:'3층 동쪽',g:'out',i:'door',to:['f3','f3x4'],note:'맞이방 동쪽 끝 출구예요. 어느 광장으로 이어지는지는 현장 확인이 필요해요.'},
- {n:'지하철',s:'1호선',g:'out',i:'subway',to:['f1','f1x0'],out:'mt',note:'4번 출구로 나가 서광장 지하로 내려가면 도시철도 1호선 대전역이에요.'},
- {n:'택시·버스',s:'서광장',g:'out',i:'taxi',to:['f1','f1x0'],out:'tx',note:'4번 출구로 나가면 서광장 앞에 택시 승강장, 중앙로 쪽에 버스 정류소가 있어요.'}];
-const ICON={elev:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 10l3-3 3 3M9 14l3 3 3-3"/>',train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4m6 4-2-4"/>',wc:'<circle cx="8" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><path d="M6 21v-6H5l1-7h4l1 7h-1v6M14 21V9h4v6h-1v6"/>',ticket:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z" transform="translate(0 2)"/><path d="M14 6v12" stroke-dasharray="2 2"/>',bread:'<path d="M4 11a8 5 0 0 1 16 0v7H4z"/><path d="M9 9l1 3M13 8l1 3"/>',subway:'<rect x="6" y="3" width="12" height="14" rx="4"/><path d="M6 10h12M9 21l1-4m5 4-1-4"/><circle cx="12" cy="14" r=".8"/>',taxi:'<path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M9 7V4h6v3"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/>',food:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2 6 0 8v10"/>',baby:'<circle cx="12" cy="7" r="4"/><path d="M6 21a6 6 0 0 1 12 0"/>',pill:'<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M10 8l5 7"/>',store:'<path d="M4 9l1-5h14l1 5M4 9h16v11H4zM10 20v-6h4v6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',door:'<path d="M14 3H6v18h8M10 12h11M18 9l3 3-3 3"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'};
+ {n:'서광장',s:'1층 서광장 출구',g:'out',i:'door',to:['f1','f1x0'],out:'wsq',note:'1층 서광장 출구로 나가면 서광장이에요. 택시·버스·지하철이 가까워요.'},
+ {n:'동광장',s:'3층 동광장 출구',g:'out',i:'door',to:['f3','f3x1'],out:'esq',note:'3층 맞이방 동쪽 끝 출구로 나가면 동광장이에요. 소제동 카페거리가 가까워요.'},
+ {n:'지하철',s:'1호선',g:'out',i:'subway',to:['f1','f1x0'],out:'mt',note:'1층 서광장 출구로 나가 서광장 지하로 내려가면 도시철도 1호선 대전역이에요.'},
+ {n:'택시·버스',s:'서광장',g:'out',i:'taxi',to:['f1','f1x0'],out:'tx',note:'1층 서광장 출구로 나가면 서광장 앞에 택시 승강장, 중앙로 쪽에 버스 정류소가 있어요.'}];
+const ICON={elev:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 10l3-3 3 3M9 14l3 3 3-3"/>',train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4m6 4-2-4"/>',wc:'<circle cx="8" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><path d="M6 21v-6H5l1-7h4l1 7h-1v6M14 21V9h4v6h-1v6"/>',ticket:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z" transform="translate(0 2)"/><path d="M14 6v12" stroke-dasharray="2 2"/>',bread:'<path d="M4 11a8 5 0 0 1 16 0v7H4z"/><path d="M9 9l1 3M13 8l1 3"/>',subway:'<rect x="6" y="3" width="12" height="14" rx="4"/><path d="M6 10h12M9 21l1-4m5 4-1-4"/><circle cx="12" cy="14" r=".8"/>',taxi:'<path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M9 7V4h6v3"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/>',food:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2 6 0 8v10"/>',baby:'<circle cx="12" cy="7" r="4"/><path d="M6 21a6 6 0 0 1 12 0"/>',pill:'<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M10 8l5 7"/>',store:'<path d="M4 9l1-5h14l1 5M4 9h16v11H4zM10 20v-6h4v6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',door:'<path d="M14 3H6v18h8M10 12h11M18 9l3 3-3 3"/>',qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7h-6"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'};
 const ic=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]||''}</svg>`;
 const LINE1=[['판암'],['신흥'],['대동'],['대전역','me'],['중앙로','으능정이·성심당 본점'],['중구청'],['서대전네거리'],['오룡'],['용문'],['탄방'],['시청'],['정부청사','한밭수목원·엑스포'],['갈마'],['월평'],['갑천'],['유성온천','유성온천 지구'],['구암'],['현충원','국립대전현충원'],['월드컵경기장'],['노은'],['지족'],['반석']];
 const BUS=[
@@ -644,7 +669,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const VIEWS=['home','map','station','transit','tour','qrcodes','facilities','subway','bus','taxi','parking'];
 const PARENT={facilities:'station',subway:'transit',bus:'transit',taxi:'transit',parking:'transit',qrcodes:'home'};
-const VT={home:'QR 길찾기',map:'주변 지도',station:'역사 안내',transit:'연계 교통',tour:'관광 코스',qrcodes:'QR 코드 모음',facilities:'시설 목록',subway:'도시철도',bus:'시내버스',taxi:'택시',parking:'주차장'};
+const VT={home:'QR 길찾기',map:'주변 지도',station:'역사 안내',transit:'연계 교통',tour:'관광 코스',qrcodes:'주변 QR 찾기',facilities:'시설 목록',subway:'도시철도',bus:'시내버스',taxi:'택시',parking:'주차장'};
 function route(){const h=location.hash.slice(1);let v=VIEWS.includes(h)?h:'home';
  const q=QR.find(x=>x.id===h);if(q){if(!here||here.id!==q.id){here=q;goal=null;pickOpen=null;sub=null;follow=null}v='home'}
  if(v==='home'&&!here)v='qrcodes';
@@ -652,7 +677,7 @@ function route(){const h=location.hash.slice(1);let v=VIEWS.includes(h)?h:'home'
  for(const k of VIEWS)$('#v-'+k).classList.toggle('on',k===v);
  $('#tabHome').setAttribute('href',here?'#'+here.id:'#home');
  const tv=PARENT[v]||v;document.querySelectorAll('.tabbar a').forEach(a=>{if(a.dataset.v===tv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(v==='home')renderHome();if(v==='station'||v==='facilities')renderStation();if(v==='qrcodes')renderQR();
+ if(v==='home')renderHome();if(v==='station'||v==='facilities')renderStation();if(v==='qrcodes'){renderQR();$('#qrback').hidden=!here}
  if(v==='map')requestAnimationFrame(()=>{if(!fitted){fitted=true;fit()}else apply()});syncBack()}
 let fitted=false;
 addEventListener('hashchange',()=>{if(!popping)depth++;popping=false;lastHash=location.hash;route()});
@@ -742,7 +767,7 @@ $('#zme').onclick=()=>{if(!navigator.geolocation){gpsMsg('이 기기는 위치 �
 /* ===== 역사 안내 ===== */
 let fl='f3',fsel=null,pz=null;
 /* 도면 확대: pz={x,y,w,h} (null이면 전체) */
-function fullVB(f){const H=FLOORS[f].h,pad=f==='f3'?150:50;return{x:-pad,y:-60,w:1000+pad*2,h:H+130}}
+function fullVB(f){const H=FLOORS[f].h,pad=FLOORS[f].pad||(f==='f3'?150:50);return{x:-pad,y:-60,w:1000+pad*2,h:H+130}}
 function pzApply(){const sv=$('#plan svg');if(!sv)return;const v=pz||fullVB(fl);sv.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);$('#plan').classList.toggle('zoomed',!!pz);$('#phint').textContent=pz?'끌어서 옮기고, 「전체」를 누르면 처음 크기로 돌아가요.':'두 손가락으로 벌리거나 두 번 톡톡, 또는 + 버튼으로 크게 볼 수 있어요.'}
 function pzClamp(v){const F=fullVB(fl);v.w=Math.min(F.w,Math.max(F.w/6,v.w));v.h=v.w*F.h/F.w;v.x=Math.max(F.x,Math.min(F.x+F.w-v.w,v.x));v.y=Math.max(F.y,Math.min(F.y+F.h-v.h,v.y));return v.w>=F.w-1?null:v}
 function pzZoom(k,fx=.5,fy=.5){const v=pz?{...pz}:fullVB(fl),nw=v.w*k,nh=v.h*k;pz=pzClamp({x:v.x+(v.w-nw)*fx,y:v.y+(v.h-nh)*fy,w:nw,h:nh});pzApply()}
@@ -792,7 +817,10 @@ function lab(n,x,y,fs){const L=n.split('\n');return `<text x="${x}" y="${y-(L.le
 function planSVG(f,o={}){const F=FLOORS[f],H=F.h;let g='';
  if(f==='f3')g+=`<rect x="0" y="0" width="1000" height="90" fill="url(#trk)"/>`;
  if(F.blocks)g+=F.blocks.map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" class="blk"/>`).join('')+(f==='f3'?`<text x="75" y="138" text-anchor="middle" font-size="20" class="blkt">통행 불가</text>`:'');
- if(F.walk){g+=`<rect x="0" y="0" width="1000" height="${H}" class="blk"/>`+F.walk.map(w=>`<rect x="${w[0]}" y="${w[1]}" width="${w[2]}" height="${w[3]}" class="walkway"/>`).join('');const w=F.walk[0];g+=`<text x="${w[0]+w[2]-20}" y="${w[1]+w[3]/2}" text-anchor="end" dominant-baseline="middle" font-size="17" class="walkt">🚶 다닐 수 있는 길</text><text x="95" y="130" text-anchor="middle" font-size="20" class="blkt">통행 불가</text>`}
+ if(F.walk){const bg=F.walkBg||[0,0,1000,H],rr=w=>`x="${w[0]}" y="${w[1]}" width="${w[2]}" height="${w[3]}" rx="${w[4]??24}"`;
+  g+=`<rect x="${bg[0]}" y="${bg[1]}" width="${bg[2]}" height="${bg[3]}" class="blk"/>`+F.walk.map(w=>`<rect ${rr(w)} class="walkS"/>`).join('')+F.walk.map(w=>`<rect ${rr(w)} class="walkF"/>`).join('');
+  if(F.walkLab)g+=`<text x="${F.walkLab[0]}" y="${F.walkLab[1]}" text-anchor="end" dominant-baseline="middle" font-size="17" class="walkt">🚶 다닐 수 있는 길</text>`;
+  if(F.blockLab)g+=`<text x="${F.blockLab[0]}" y="${F.blockLab[1]}" text-anchor="middle" font-size="24" class="blkt">통행 불가</text>`}
  if(F.walls)g+=`<path d="${F.walls}" class="wall"/>`;
  if(F.top)g+=`<text x="${o.zx?(o.zx[0]+o.zx[1])/2:500}" y="-22" text-anchor="middle" font-size="19" font-weight="700" fill="var(--sub)">${esc(F.top)} ↑</text>`;
  g+=F.rooms.filter(r=>r.r||r.p).map(r=>{const on=(r.id===o.sel||r.id===o.dest)?' on':'',dim=o.path&&r.id!==o.dest&&r.id!==o.via?' dim':'';
@@ -809,13 +837,13 @@ function planSVG(f,o={}){const F=FLOORS[f],H=F.h;let g='';
   g+=o.mid?`<circle cx="${e[0]}" cy="${e[1]}" r="15" class="via-dot"/>`:`<g class="dest-pin" transform="translate(${e[0]} ${e[1]})"><path d="M0 0c-14-18-22-28-22-40a22 22 0 0 1 44 0c0 12-8 22-22 40z"/><circle cy="-40" r="8" fill="#fff"/></g>`}
  if(o.extra)g+=o.extra;
  if(!o.path&&o.here){const q=o.here;g+=`<g class="here"><circle cx="${q.x}" cy="${q.y}" r="34" class="pulse"/><circle cx="${q.x}" cy="${q.y}" r="16"/><text x="${q.x}" y="${q.y-34}" text-anchor="middle" font-size="26">현재 위치</text></g>`}
- const pad=f==='f3'?150:50;let vbx=o.zx?`${o.zx[0]} -60 ${o.zx[1]-o.zx[0]} ${H+130}`:`${-pad} -60 ${1000+pad*2} ${H+130}`;
+ const pad=FLOORS[f].pad||(f==='f3'?150:50);let vbx=o.zx?`${o.zx[0]} -60 ${o.zx[1]-o.zx[0]} ${H+130}`:`${-pad} -60 ${1000+pad*2} ${H+130}`;
  if(o.crop){const xs=o.crop.map(p=>p[0]),ys=o.crop.map(p=>p[1]);let x0=Math.min(...xs)-150,x1=Math.max(...xs)+150,y0=Math.min(...ys)-170,y1=Math.max(...ys)+130;if(x1-x0<620){const c=(x0+x1)/2;x0=c-310;x1=c+310}if(y1-y0<420){const c=(y0+y1)/2;y0=c-210;y1=c+210}vbx=`${x0} ${y0} ${x1-x0} ${y1-y0}`}
  return `<svg viewBox="${vbx}" role="img" aria-label="${F.n} 평면 안내도"${o.path?' class="routing"':''}><defs><pattern id="trk" width="1000" height="18" patternUnits="userSpaceOnUse"><line x1="0" y1="9" x2="1000" y2="9" stroke="var(--rail)" stroke-width="2"/></pattern><pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#eceef1"/><line x1="0" y1="0" x2="0" y2="16" stroke="#d5d9de" stroke-width="5"/></pattern></defs><rect x="-10" y="-10" width="1020" height="${H+20}" rx="14" fill="var(--soft)" stroke="var(--line)" stroke-width="3"/>${g}</svg>`}
 /* ===== 경로 계산 ===== */
 const GRAPH={};for(const[f,N]of Object.entries(NODES)){const adj={};for(const k in N.p)adj[k]=[];for(const e of N.e.split(' ')){const[a,b]=e.split('-');adj[a].push(b);adj[b].push(a)}GRAPH[f]={p:N.p,adj}}
 const D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-function findRoom(f,id){const F=FLOORS[f];if(id==='d12x')return{id,n:'4층 식당가',k:'food',pt:[665,285]};
+function findRoom(f,id){const F=FLOORS[f];if(id==='d12x')return{id,n:'4층 식당가',k:'food',pt:[591,375]};
  const m=id.match(/^(f\d)x(\d+)$/);if(m){const e=F.exits[+m[2]],H=F.h;if(e.to){const t=findRoom(f,e.to);return{...t,id,n:e.n,d:e.d,pt:doorOf(f,t)}}return{id,n:e.n,k:'exit',d:e.d,pt:[Math.max(0,Math.min(1000,e.x)),Math.max(0,Math.min(H,e.y))]}}
  const gt=(F.gates||[]).find(x=>x.id===id);if(gt)return{id,n:gt.n,k:'gate',d:gt.d,pt:[gt.x,gt.y]};
  const r=F.rooms.find(x=>x.id===id);return r?{...r,n:r.n.replace(/\n/g,' ')}:null}
@@ -849,7 +877,7 @@ function evBox(){return here?`<button type="button" class="evt" id="evt" aria-pr
 function hereBox(){return here?`<div class="herecard"><span class="hdot"></span><div><small>현재 위치 · QR</small><b>${esc(here.n)}</b></div><button type="button" class="chg" id="chg">바꾸기</button></div>`:''}
 function tileGrid(list){return `<div class="tiles">${list.map(([d,i])=>`<button type="button" class="tile" data-d="${i}">${ic(d.i,26)}<span>${esc(d.n)}</span>${d.s?`<small>${esc(d.s)}</small>`:''}</button>`).join('')}</div>`}
 function renderSub(){const el=$('#homebody');
- if(sub==='plat'){const d=DEST.find(x=>x.pick);el.innerHTML=`<button type="button" class="back" data-back>‹ 처음으로</button><h2 class="t">몇 번 홈으로 가세요?</h2><p class="lead">승차권이나 전광판에 적힌 타는 곳 번호를 고르세요.</p><div class="bigpick">${d.pick.map(id=>`<button type="button" data-go="f3|${id}">${ic('train',24)}<b>${esc(findRoom('f3',id).n)}</b><small class="pdir">${esc(findRoom('f3',id).dir||'')}</small></button>`).join('')}</div>`;return}
+ if(sub==='plat'){const d=DEST.find(x=>x.pick);el.innerHTML=`<button type="button" class="back" data-back>‹ 처음으로</button><h2 class="t">몇 번 홈으로 가세요?</h2><p class="lead">승차권이나 전광판에 적힌 타는 곳 번호를 고르세요.</p><div class="bigpick">${d.pick.map(id=>`<button type="button" class="trow" data-go="f3|${id}"><span class="tbadge ${/상행/.test(findRoom('f3',id).dir||'')?'up':'dn'}">${/상행/.test(findRoom('f3',id).dir||'')?'상행':'하행'}</span><b>${esc(findRoom('f3',id).n)}</b><small class="pdir">${esc((findRoom('f3',id).dir||'').split(' · ')[1]||'')}</small><span class="tgo">›</span></button>`).join('')}</div>`;return}
  if(sub==='out'){el.innerHTML=`<button type="button" class="back" data-back>‹ 처음으로</button><h2 class="t">밖으로 나가기</h2><p class="lead">나갈 곳을 고르면 그 출구까지 길을 보여드려요.</p><ul class="qlist">${DEST.map((d,i)=>[d,i]).filter(([d])=>d.g==='out').map(([d,i])=>`<li><button type="button" data-d="${i}"><span class="oi">${ic(d.i,22)}</span><span><b>${esc(d.n)}</b><small>${esc(d.s||'')}</small></span></button></li>`).join('')}</ul>`}}
 const d0=i=>DEST[i];
 function renderHome(){const el=$('#homebody');
@@ -859,33 +887,48 @@ function renderHome(){const el=$('#homebody');
  if(sub){renderSub();syncBack();return}
  el.innerHTML=`${evBox()}
  <form class="search dsearch" id="dsf" role="search"><input id="dq" type="search" placeholder="어디로 갈까요?" aria-label="목적지 검색" autocomplete="off"><button type="submit" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+ <div class="dchips" id="dchips">${CATS2.slice(0,7).map(c=>`<button type="button" data-cat="${c[0]}">${c[1]} ${c[0]}</button>`).join('')}</div>
  <ul class="dres" id="dres"></ul>
  <h3 class="sec">자주 찾는 곳</h3>
  ${tileGrid(DEST.map((d,i)=>[d,i]).filter(([d])=>!d.g))}
- <nav class="menus" style="margin-top:16px"><button type="button" class="menu" data-sub="out">${ic('door',26)}<span class="at"><b>밖으로 나가기</b><small>출구 · 지하철 · 택시·버스</small></span></button><a class="menu" href="#station">${ic('info',26)}<span class="at"><b>층별 안내도</b><small>1층~4층 전체 보기</small></span></a></nav>`;
+ <nav class="menus" style="margin-top:16px"><button type="button" class="menu" data-sub="out">${ic('door',26)}<span class="at"><b>밖으로 나가기</b><small>출구 · 지하철 · 택시·버스</small></span></button><a class="menu" href="#station">${ic('info',26)}<span class="at"><b>층별 안내도</b><small>1층~4층 전체 보기</small></span></a><a class="menu" href="#qrcodes">${ic('qr',26)}<span class="at"><b>주변 QR 찾기</b><small>역 안 QR 위치 · 여기서 출발</small></span></a></nav>`;
  $('#dq').addEventListener('input',e=>searchDest(e.target.value));
+ $('#dchips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;$('#dq').value=b.dataset.cat;searchDest(b.dataset.cat);document.querySelectorAll('#dchips button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  $('#dsf').addEventListener('submit',e=>{e.preventDefault();const b=$('#dres button');if(b)b.click()});
  syncBack()}
-function allDest(){const out=[];for(const f in FLOORS){for(const r of FLOORS[f].rooms)if(r.r||r.p)out.push({f,id:r.id,n:r.n.replace(/\n/g,' ')});FLOORS[f].exits.forEach((e,i)=>out.push({f,id:f+'x'+i,n:e.n}))}return out}
+/* ===== 카테고리 검색 =====
+   TAGS: 시설마다 붙이는 분류. 여기 단어를 고치면 검색 결과가 바뀌어요.
+   CATS2: 검색어 → 분류. 예) '점심'을 치면 '밥' 분류가 나와요. */
+const TAGS={a2:'간식 분식',a4:'간식 빵',a7:'편의점',a11:'밥 국수',a12:'밥 햄버거 패스트푸드',
+ b2:'빵 디저트',b3:'디저트 커피',
+ c6:'술 기념품',c10:'밥 김밥 분식',c14:'빵 간식',c15:'디저트 간식',c16:'빵 디저트',c19:'편의점',c20:'간식',c25:'간식 어묵',c27:'편의점',c28:'밥 샌드위치 간식',c29:'커피 디저트',c30:'약',c18:'기념품',c31:'기념품',c38:'유실물',c12:'수유실',
+ d1:'커피 디저트',d2:'밥 중식',d3:'밥 한식',d4:'밥 만두 분식',d7:'커피 디저트 빵',d8:'밥',d9:'밥 라면 분식'};
+const CATS2=[['밥','🍚',/밥|식사|한끼|점심|저녁|아침|식당|먹을|배고|국수|라면|짬뽕|순두부|한식|중식/],['커피','☕',/커피|카페|음료|아메리카노|라떼|차/],['빵','🥐',/빵|베이커리|제과|도넛/],['디저트','🍰',/디저트|후식|케이크|와플|아이스크림|달달/],['간식','🍢',/간식|분식|떡볶이|어묵|핫도그|김밥/],['편의점','🏪',/편의점|생수|음료수|우산|충전/],['술','🍶',/술|막걸리|전통주/],['기념품','🎁',/기념품|선물|특산품|굿즈/],['약','💊',/약|두통|감기|밴드|소화제/]];
+function allDest(){const out=[];for(const f in FLOORS){for(const r of FLOORS[f].rooms)if(r.r||r.p)out.push({f,id:r.id,n:r.n.replace(/\n/g,' '),tags:TAGS[r.id]||''});FLOORS[f].exits.forEach((e,i)=>out.push({f,id:f+'x'+i,n:e.n,tags:''}))}return out}
 function searchDest(t){t=t.trim().replace(/\s/g,'');const el=$('#dres');if(!t){el.innerHTML='';return}
- const num=t.match(/^(\d+)(번)?(홈)?$/);let r=allDest().filter(d=>d.n.replace(/\s/g,'').includes(t));
+ const num=t.match(/^(\d+)(번)?(홈)?$/);const cat=CATS2.find(c=>c[0]===t||c[2].test(t));
+ let r=allDest().filter(d=>d.n.replace(/\s/g,'').includes(t)||(cat&&d.tags.split(' ').includes(cat[0]))||d.tags.split(' ').includes(t));
  if(num)r=allDest().filter(d=>new RegExp('(^|·)'+num[1]+'(·|번)').test(d.n.replace(/\s/g,'')));
- if(here)r.sort((x,y)=>(x.f===here.fl?0:1)-(y.f===here.fl?0:1));
- el.innerHTML=r.slice(0,8).map(d=>`<li><button type="button" data-go="${d.f}|${d.id}"><span class="fl">${esc(FLN(d.f))}</span>${esc(d.n)}</button></li>`).join('')||'<li class="none">찾는 곳이 없어요. 다른 이름으로 검색해 보세요.</li>'}
+ const seen=new Set();r=r.filter(d=>{if(!/x\d+$/.test(d.id))return true;const k=d.f+d.n;if(seen.has(k))return false;seen.add(k);return true});
+ if(here)r.sort((x,y)=>(x.f===here.fl?0:1)-(y.f===here.fl?0:1)||fnum(x.f)-fnum(y.f));
+ const head=cat&&r.length?`<li class="dhead">${cat[1]} '${esc(cat[0])}' 파는 곳 ${r.length}곳</li>`:'';
+ el.innerHTML=head+(r.slice(0,cat?20:8).map(d=>`<li><button type="button" data-go="${d.f}|${d.id}"><span class="fl">${esc(FLN(d.f))}</span><span class="dn">${esc(d.n)}${d.tags&&cat?`<small>${esc(d.tags.split(' ').join(' · '))}</small>`:''}</span></button></li>`).join('')||'<li class="none">찾는 곳이 없어요. 다른 이름으로 검색해 보세요.</li>')}
 function renderRoute(){const el=$('#homebody'),P=goal.plan;
  if(!P){el.innerHTML=`${hereBox()}<div class="box"><p>${evOnly?'엘리베이터만으로는 갈 수 없는 곳이에요. (2층 성심당 등) 엘리베이터 안내를 끄거나 역 직원에게 도움을 요청하세요.':'경로를 찾지 못했어요.'}</p><button class="mini" data-back>다시 고르기</button></div>`;return}
  /* 경찰청 횡단보행속도 기준(평균 성인): 1m/s. 층 이동은 1번에 약 40초 */
  const spd=1.0,secs=meters(P.len)/spd+(P.legs.length-1)*40,mins=Math.max(1,Math.round(secs/60));
- const arr=new Date(Date.now()+secs*1000),hh=arr.getHours(),arrTxt=`${hh<12?'오전':'오후'} ${hh%12||12}:${String(arr.getMinutes()).padStart(2,'0')} 도착`;
+ const arr=new Date(Date.now()+secs*1000),hh=arr.getHours(),arrTxt=`${String(hh).padStart(2,'0')}:${String(arr.getMinutes()).padStart(2,'0')} 도착`,nw=new Date(),nowTxt=`${String(nw.getHours()).padStart(2,'0')}:${String(nw.getMinutes()).padStart(2,'0')}`;
  const steps=[];P.legs.forEach((l,i)=>{steps.push({t:`${FLN(l.fl)}에서 <b>${esc(l.to)}</b> 쪽으로 약 ${meters(l.w.len)}m 걸어가세요.`,leg:i});
   if(l.link){const up=fnum(l.link.to[0])>fnum(l.fl);steps.push({t:`<b>${esc(jRo(l.link.k))}</b> ${up?FLN(l.link.to[0])+'에 올라가세요':jRo(FLN(l.link.to[0]))+' 내려가세요'}.`,move:1})}});
  steps.push({t:`<b>${esc(P.dest.n)}</b> 도착${goal.d&&goal.d.note?` · ${esc(goal.d.note)}`:''}`,end:1});
  el.innerHTML=`<button type="button" class="back" data-back>‹ 다른 곳 고르기</button>
- <div class="rsum"><div class="ends"><span><i class="hdot"></i>${esc(here.n)}</span><span><i class="pdot"></i>${esc(P.dest.n)}</span></div>
-  <div class="eta"><b>약 ${mins}분</b><span>${arrTxt}</span><span>${meters(P.len)}m${P.legs.length>1?` · 층 이동 ${P.legs.length-1}번`:''}</span></div></div>
+ <div class="tkt"><div class="tkt-h"><span>역이지 길안내</span><span>${FLN(here.fl)} → ${FLN(P.legs[P.legs.length-1].fl)}</span></div>
+  <div class="tkt-b"><div class="tkt-s"><small>출발</small><b>${esc(here.n.replace(/^\d층 /,''))}</b><em>${nowTxt}</em></div>
+   <div class="tkt-m"><span>약 ${mins}분</span><i></i><small>${meters(P.len)}m${P.legs.length>1?` · 층 이동 ${P.legs.length-1}번`:''}</small></div>
+   <div class="tkt-s r"><small>도착</small><b>${esc(P.dest.n)}</b><em>${arrTxt.replace(' 도착','')}</em></div></div></div>
  <div id="livebox"><button type="button" class="livebtn" data-live>${ic('pin',22)} 실시간 안내 시작</button></div>
  ${P.legs.map((l,i)=>({l,i})).filter(({l,i})=>i===0||i===P.legs.length-1||l.w.len>60).map(({l,i},k,arr)=>{const last=i===P.legs.length-1;return `<section class="leg">${arr.length>1?`<h3><span class="lno">${k+1}</span>${esc(FLN(l.fl))}${last?'':` · ${esc(l.link.k)}까지`}</h3>`:''}<div class="plan crop" data-leg="${i}">${planSVG(l.fl,{path:l.w.pts,startHere:i===0,dest:l.dest,via:l.via,crop:l.w.pts,mid:!last,extra:`<g class="me" id="ld-${i}" style="display:none"><circle r="40" class="pulse"/><circle r="19"/></g>`})}</div></section>`}).join('')}
- <ol class="rsteps">${steps.map(s=>`<li class="${s.move?'mv':''}${s.end?' end':''}">${s.t}</li>`).join('')}</ol>
+ <details class="rsdet"><summary>📝 글로 된 길 안내 보기 <span>${steps.length}단계</span></summary><ol class="rsteps">${steps.map(s=>`<li class="${s.move?'mv':''}${s.end?' end':''}">${s.t}</li>`).join('')}</ol></details>
  ${goal.d&&goal.d.out?`<button type="button" class="outbtn" data-out="${goal.d.out}">${ic('pin',20)} 밖으로 나가서 주변 지도에서 보기</button>`:''}
  <small class="note">걸리는 시간은 경찰청 보행속도 기준(성인 평균, 1초에 1m)으로 계산한 추정값이에요. 층 이동은 1번에 약 40초로 잡았어요.</small>`;
  if(live)requestAnimationFrame(liveRender);
@@ -1048,7 +1091,7 @@ addEventListener('popstate',()=>{depth=Math.max(0,depth-1);popping=true;liveStop
 let qrLib=null;
 function loadQR(){if(qrLib)return qrLib;qrLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';s.onload=()=>ok(window.qrcode);s.onerror=no;document.head.appendChild(s)});return qrLib}
 function renderQR(){const el=$('#qrbody');
- el.innerHTML=QR.map(q=>{const url=BASE_URL+'#'+q.id;return `<div class="qrc"><div class="qimg" data-u="${esc(url)}"><span>QR 만드는 중…</span></div><div class="qtx"><small>${esc(FLN(q.fl))} · 붙일 곳</small><b>${esc(q.n)}</b><code>#${esc(q.id)}</code><div class="qbtn"><button type="button" class="mini" data-copy="${esc(url)}">주소 복사</button><a class="mini" href="#${esc(q.id)}">미리 보기</a></div></div></div>`}).join('');
+ el.innerHTML=QR.map(q=>{const url=BASE_URL+'#'+q.id;return `<div class="qrc"><div class="qimg" data-u="${esc(url)}"><span>QR 만드는 중…</span></div><div class="qtx"><small>${esc(FLN(q.fl))} · 붙일 곳</small><b>${esc(q.n)}</b><code>#${esc(q.id)}</code><div class="qbtn"><button type="button" class="mini" data-copy="${esc(url)}">주소 복사</button><a class="mini go" href="#${esc(q.id)}">여기서 출발</a></div></div></div>`}).join('');
  loadQR().then(qr=>{el.querySelectorAll('.qimg').forEach(b=>{const c=qr(0,'M');c.addData(b.dataset.u);c.make();const img=new Image();img.src=c.createDataURL(5,2);img.alt='QR 코드';b.replaceChildren(img)})}).catch(()=>{el.querySelectorAll('.qimg span').forEach(s=>s.textContent='QR을 불러오지 못했어요. 아래 주소로 QR을 만들어 주세요.')})}
 $('#qrbody').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='복사됨'}catch{b.textContent='복사 안 됨'}setTimeout(()=>b.textContent='주소 복사',1500)});
 /* ===== 연계 교통 ===== */

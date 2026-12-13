@@ -672,7 +672,7 @@ const PARENT={facilities:'station',subway:'transit',bus:'transit',taxi:'transit'
 const VT={home:'QR 길찾기',map:'주변 지도',station:'역사 안내',transit:'연계 교통',tour:'관광 코스',qrcodes:'주변 QR 찾기',facilities:'시설 목록',subway:'도시철도',bus:'시내버스',taxi:'택시',parking:'주차장'};
 function route(){const h=location.hash.slice(1);let v=VIEWS.includes(h)?h:'home';
  const q=QR.find(x=>x.id===h);if(q){if(!here||here.id!==q.id){here=q;goal=null;pickOpen=null;sub=null;follow=null}v='home'}
- if(v==='home'&&!here)v='qrcodes';
+ if(v==='home'&&!here)here=QR[0];/* QR 없이 열면 3층 맞이방(매표창구 앞)에서 출발 */
  $('#vtitle').textContent=VT[v];$('.shell').scrollTop=0;document.querySelector('main').scrollTop=0;if(v!=='station')$('#fdetail').classList.remove('show');
  for(const k of VIEWS)$('#v-'+k).classList.toggle('on',k===v);
  $('#tabHome').setAttribute('href',here?'#'+here.id:'#home');
@@ -1079,8 +1079,8 @@ function renderFollow(){const el=$('#homebody'),S=follow.steps,s=S[follow.i],P=g
 /* ===== 뒤로 가기 ===== */
 let depth=0,popping=false,lastHash=location.hash;
 function pushApp(k){try{history.pushState({k},'');depth++}catch(e){}}
-function atRoot(){const v=curView();return (v==='home'&&!goal&&!follow&&!sub)||(v==='qrcodes'&&!here)}
-function curView(){const h=location.hash.slice(1);const v=QR.some(q=>q.id===h)?'home':VIEWS.includes(h)?h:'home';return v==='home'&&!here?'qrcodes':v}
+function atRoot(){const v=curView();return v==='home'&&!goal&&!follow&&!sub}
+function curView(){const h=location.hash.slice(1);return QR.some(q=>q.id===h)?'home':VIEWS.includes(h)?h:'home'}
 function softBack(){liveStop();if(follow){follow=null;mePrev=null}else if(goal)goal=null;else if(sub)sub=null;renderHome();syncBack()}
 function syncBack(){const b=$('#hback');b.hidden=atRoot();const v=curView();$('#vtitle').textContent=v==='home'&&follow?'길 안내 중':VT[v]}
 $('#hback').addEventListener('click',()=>{if(depth>0){history.back();return}

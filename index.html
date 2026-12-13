@@ -128,7 +128,7 @@ dl.kv dt{color:var(--sub)}dl.kv dd{margin:0}
 .plan.zplan{overflow:hidden;padding:6px}.plan.zplan svg{min-width:0;max-height:62vh;margin:0 auto}
 #v-station .floors{top:-18px}
 .rm{cursor:pointer;outline:none}.rm rect,.rm polygon{stroke:#ffffff;stroke-width:4;stroke-linejoin:round}
-.rm text{fill:#111;font-weight:900;pointer-events:none}.rmb{fill:none;stroke:#3a4452;stroke-width:3;stroke-linecap:round}.rm.dim .rmb{opacity:.35}
+.rm text{fill:#111;font-weight:900;pointer-events:none}.rmb{fill:none;stroke:#3a4452;stroke-width:3;stroke-linecap:round}.rm.dim .rmb{opacity:1}
 .rm:focus-visible rect,.rm:focus-visible polygon{stroke:var(--acc);stroke-width:4}
 .rm.on rect,.rm.on polygon{stroke:var(--acc);stroke-width:6}
 .k-shop rect,.k-shop polygon,.kk.k-shop{fill:#efe9dc;background:#efe9dc}
@@ -364,7 +364,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .legprev{flex:none;min-height:44px;padding:0 14px;border:1px solid #d7deea;border-radius:14px;background:#fff;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
 .leg h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:18px}
 .lno{flex:none;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;display:grid;place-items:center}
-.rm.dim rect,.rm.dim polygon{opacity:.35}.routing .gate text,.routing .blkt{display:none}.rm text.emo{font-weight:400}.routing .gate{opacity:.5}
+.rm.dim rect,.rm.dim polygon{opacity:1}.routing .gate text,.routing .blkt{display:none}.rm text.emo{font-weight:400}.routing .gate{opacity:1}
 .route-bg{fill:none;stroke:var(--bg);stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
 .route{fill:none;stroke:var(--acc);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 18}
 @media(prefers-reduced-motion:no-preference){.route{animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-20}}.pulse{animation:pl 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.3);opacity:0}}}
@@ -983,7 +983,7 @@ function walk(f,from,to){const G=GRAPH[f],s=nearestNode(f,from),t=nearestNode(f,
  while(Q.size){let u=null;for(const k of Q)if(u===null||dist[k]<dist[u])u=k;Q.delete(u);if(u===t)break;for(const v of G.adj[u]){const nd=dist[u]+D(G.p[u],G.p[v]);if(nd<dist[v]){dist[v]=nd;prev[v]=u}}}
  const seq=[];for(let k=t;k;k=prev[k]){seq.unshift(G.p[k]);if(k===s)break}
  const pts=[from,...seq,to].filter((p,i,a)=>!i||D(p,a[i-1])>1);let len=0;for(let i=1;i<pts.length;i++)len+=D(pts[i-1],pts[i]);return{pts,len}}
-let evOnly=false;/* '엘리베이터로만 안내' 기능은 뺐어요 */
+let evOnly=false;try{evOnly=localStorage.getItem('dj-ev')==='1'}catch(e){}
 const isEv=L=>/엘리베이터/.test(L.k)&&!/계단|에스컬/.test(L.k);
 function floorChain(a,b){if(a===b)return[];return chainBy(a,b,evOnly?isEv:L=>!isEv(L))||(evOnly?null:chainBy(a,b,()=>true))}
 function chainBy(a,b,ok){const q=[[a,[]]],seen=new Set([a]);while(q.length){const[f,ch]=q.shift();for(const L of LINKS.filter(ok))for(const[x,y]of[[L.a,L.b],[L.b,L.a]])if(x[0]===f&&!seen.has(y[0])){const n=[...ch,{from:x,to:y,k:L.k}];if(y[0]===b)return n;seen.add(y[0]);q.push([y[0],n])}}return null}
@@ -1014,7 +1014,7 @@ function renderHome(){const el=$('#homebody');
  if(goal&&follow){renderFollow();syncBack();return}
  if(goal){renderRoute();syncBack();return}
  if(sub){renderSub();syncBack();return}
- el.innerHTML=`
+ el.innerHTML=`${evBox()}
  <form class="search dsearch" id="dsf" role="search"><input id="dq" type="search" placeholder="어디로 갈까요?" aria-label="목적지 검색" autocomplete="off"><button type="submit" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
  <div class="dchips" id="dchips">${CATS2.slice(0,7).map(c=>`<button type="button" data-cat="${c[0]}">${c[1]} ${c[0]}</button>`).join('')}</div>
  <ul class="dres" id="dres"></ul>

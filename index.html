@@ -123,6 +123,7 @@ dl.kv dt{color:var(--sub)}dl.kv dd{margin:0}
 .pzbtn{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:2}
 .pzbtn button{width:46px;height:44px;border:0;border-bottom:1px solid var(--line);background:#fff;color:var(--ink);font-size:24px;cursor:pointer}
 .pzbtn button:last-child{border:0;font-size:14px;font-weight:900;color:var(--acc)}
+.f3mode{display:flex;gap:6px;margin:0 0 8px}.f3mode[hidden]{display:none}.f3mode button{flex:1;min-height:42px;border:1px solid #d7deea;border-radius:12px;background:#fff;color:var(--ink);font-size:15px;font-weight:800;cursor:pointer}.f3mode button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .plan.zplan{touch-action:pan-y}.plan.zplan.hscroll{overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;margin:0 -16px;border-radius:0;border-left:0;border-right:0}.plan.zplan.hscroll svg{width:auto;height:68vh;min-height:420px;max-height:none;max-width:none}.plan.zplan.zoomed{touch-action:none}
 .plan.zplan{overflow:hidden;padding:6px}.plan.zplan svg{min-width:0;max-height:62vh;margin:0 auto}
 #v-station .floors{top:-18px}
@@ -490,6 +491,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
  <h2 class="t">역사 안내</h2>
  <p class="lead">층을 고르고 칸을 누르면 설명이 나와요.</p>
  <div class="floors" id="floors" role="group" aria-label="층 선택"></div>
+ <div class="f3mode" id="f3mode" role="group" aria-label="3층 보기 방식"><button type="button" data-f3="big">🔍 확대</button><button type="button" data-f3="fit">🗺️ 축소 (전체)</button></div>
  <div class="pzwrap"><div class="plan zplan" id="plan"></div>
   <div class="pzbtn"><button type="button" id="pzin" aria-label="확대">+</button><button type="button" id="pzout" aria-label="축소">−</button><button type="button" id="pzall" aria-label="전체 보기">전체</button></div></div>
  <p class="hint" id="phint"></p>
@@ -879,7 +881,7 @@ $('#zme').onclick=()=>{if(!navigator.geolocation){gpsMsg('이 기기는 위치 �
   if(!out&&!gpsW.centered){gpsW.centered=1;centerOn({x:xy[0],y:xy[1]})}gpsShow()},
   e=>{gpsW=null;gpsMsg(e.code===1?'위치 권한이 꺼져 있어요. 브라우저 설정에서 위치를 허용해 주세요.':'위치를 찾지 못했어요. 건물 밖에서 다시 시도해 주세요.')},{enableHighAccuracy:true,maximumAge:3000,timeout:20000});if(typeof gpsW==='number')gpsW=new Number(gpsW)}catch(e){gpsMsg('이 화면에서는 위치 기능을 쓸 수 없어요. GitHub Pages 주소로 열어 주세요.')}};
 /* ===== 역사 안내 ===== */
-let fl='f3',fsel=null,pz=null;
+let fl='f3',fsel=null,pz=null,f3big=true;
 /* 도면 확대: pz={x,y,w,h} (null이면 전체) */
 function fullVB(f){const H=FLOORS[f].h,pad=FLOORS[f].pad||(f==='f3'?150:50);return{x:-pad,y:-60,w:1000+pad*2,h:H+130}}
 function pzApply(){const sv=$('#plan svg');if(!sv)return;const v=pz||fullVB(fl);sv.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);$('#plan').classList.toggle('zoomed',!!pz);$('#phint').textContent=pz?'끌어서 옮기고, 「전체」를 누르면 처음 크기로 돌아가요.':'두 손가락으로 벌리거나 두 번 톡톡, 또는 + 버튼으로 크게 볼 수 있어요.'}
@@ -889,7 +891,7 @@ function pzFocus(id){const r=findRoom(fl,id);if(!r)return;const c=r.r?[r.r[0]+r.
 function renderStation(){const F=FLOORS[fl];
  $('#floors').innerHTML=Object.entries(FLOORS).map(([k,f])=>`<button type="button" data-f="${k}" aria-pressed="${k===fl}"><b>${f.n}</b> <span>${esc(f.s)}</span></button>`).join('');
  $('#facgot').textContent=F.n+' 시설 목록';$('#factitle').textContent=F.n+' 시설 목록';
- const HS=fl==='f3';$('#plan').classList.toggle('hscroll',HS);$('.pzbtn').style.display=HS?'none':'';if(HS)pz=null;
+ const HS=fl==='f3'&&f3big;$('#f3mode').hidden=fl!=='f3';document.querySelectorAll('#f3mode button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.f3==='big')===f3big));$('#plan').classList.toggle('hscroll',HS);$('.pzbtn').style.display=HS?'none':'';if(HS)pz=null;
  $('#plan').innerHTML=planSVG(fl,{sel:fsel,here:here&&here.fl===fl?here:null});pzApply();
  if(HS){const pl=$('#plan');$('#phint').textContent='← 옆으로 밀어서 3층 전체를 보세요 →';requestAnimationFrame(()=>{const sv=pl.querySelector('svg');if(!sv)return;let cx=.45;const r=fsel&&findRoom(fl,fsel),vb=fullVB(fl);if(r){const x=r.r?r.r[0]+r.r[2]/2:r.lx||r.pt?.[0]||500;cx=(x-vb.x)/vb.w}pl.scrollLeft=Math.max(0,cx*sv.clientWidth-pl.clientWidth/2)})}
  const items=[...(F.gates||[]).map(q=>({id:q.id,n:q.n,k:'exit',d:q.d})),...F.rooms.map(r=>({id:r.id,n:r.n.replace(/\n/g,' '),k:r.k,d:r.d,dir:r.dir,nomap:!(r.r||r.p)})),...F.exits.map((e,i)=>({id:fl+'x'+i,n:e.n,k:'exit',d:e.d}))];
@@ -900,6 +902,7 @@ function renderStation(){const F=FLOORS[fl];
  const it=items.find(x=>x.id===fsel);
  const fd=$('#fdetail');if(it){fd.innerHTML=`<button class="x" id="fx" aria-label="닫기">✕</button><div class="cat">${F.n} · ${esc(F.s)}</div><h3>${esc(it.n)}</h3>${it.dir?`<p class="pdirbig">${esc(it.dir)}</p>`:''}<p>${esc(it.d)}</p>${here&&!it.nomap?`<button type="button" class="gohere" id="fgo">${ic('pin',18)} 현재 위치에서 길찾기</button>`:''}`;fd.classList.add('show');$('#fx').onclick=()=>{fsel=null;renderStation()};const g=$('#fgo');if(g)g.onclick=()=>{const id=fsel;fsel=null;fd.classList.remove('show');location.hash=here.id;route();go(fl,id,null)}}else fd.classList.remove('show')}
 $('#floors').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fl=b.dataset.f;fsel=null;pz=null;renderStation()}});
+$('#f3mode').addEventListener('click',e=>{const b=e.target.closest('[data-f3]');if(!b)return;f3big=b.dataset.f3==='big';pz=null;renderStation()});
 $('#pzin').onclick=()=>pzZoom(.6);$('#pzout').onclick=()=>pzZoom(1/.6);$('#pzall').onclick=()=>{pz=null;pzApply()};
 {const pl=$('#plan'),pts=new Map();let st=null,moved=false,lastTap=0;
  const vbNow=()=>pz?{...pz}:fullVB(fl);

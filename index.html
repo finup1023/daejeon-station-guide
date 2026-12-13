@@ -117,7 +117,7 @@ dl.kv dt{color:var(--sub)}dl.kv dd{margin:0}
 .plan.zplan{touch-action:pan-y}.plan.zplan.zoomed{touch-action:none}
 .plan.zplan{overflow:hidden;padding:6px}.plan.zplan svg{min-width:0;max-height:62vh;margin:0 auto}
 #v-station .floors{top:-18px}
-.rm{cursor:pointer;outline:none}.rm rect,.rm polygon{stroke:#ffffff;stroke-width:3}
+.rm{cursor:pointer;outline:none}.rm rect,.rm polygon{stroke:#ffffff;stroke-width:4;stroke-linejoin:round}
 .rm text{fill:var(--ink);font-weight:700;pointer-events:none}
 .rm:focus-visible rect,.rm:focus-visible polygon{stroke:var(--acc);stroke-width:4}
 .rm.on rect,.rm.on polygon{stroke:var(--acc);stroke-width:6}
@@ -331,7 +331,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .me circle{fill:#2f7bff;stroke:#fff;stroke-width:6}.me .pulse{fill:rgba(47,123,255,.3);stroke:none}
 .me text{fill:#2f7bff;font-weight:900;paint-order:stroke;stroke:var(--bg);stroke-width:7}
 @media(prefers-reduced-motion:reduce){.me,.fbar i{transition:none}}
-.blk{fill:url(#hatch)}.walkS{fill:#fff;stroke:#1b1f24;stroke-width:10;stroke-linejoin:round}.walkF{fill:#fff;stroke:none}.walkt{fill:#5b7bb5;font-weight:700}.routing .walkt{display:none}.blkt{fill:#8a929c;font-weight:700}
+.blk{fill:url(#hatch)}.walkS{fill:#fff;stroke:#27303d;stroke-width:8;stroke-linejoin:round}.walkF{fill:#fff;stroke:none}.walkt{fill:#5b7bb5;font-weight:700}.routing .walkt{display:none}.blkt{fill:#8a929c;font-weight:700}
 .wall{fill:none;stroke:#8a929c;stroke-width:5;stroke-linecap:square}
 .gate{cursor:pointer;outline:none}.gate rect{fill:#1f9a6b;stroke:#fff;stroke-width:3}.gate path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .gate text{fill:#13724e;font-weight:900;paint-order:stroke;stroke:var(--soft);stroke-width:7}
@@ -498,7 +498,7 @@ const P=[
 /* 역사 시설: 받은 자료(3층 평면도·층별 피난안내도·3층 매장 위치도) 기준.
    r=[x,y,가로,세로] (도면 1000 단위), p=다각형 좌표. 이름의 \n은 줄바꿈. r 없이 적으면 목록에만 나와요. */
 const FLOORS={
- f1:{n:'1층',s:'서광장 · 매장',h:560,walk:[[40,212,227,288,0],[162,0,115,224,0],[200,476,592,24,0],[619,0,160,500,0],[200,165,480,48,0]],walkLab:[266,330],pad:150,rooms:[
+ f1:{n:'1층',s:'서광장 · 매장',h:560,walk:[[40,212,227,288,18],[162,0,115,250,18],[200,470,500,30,0],[619,0,160,500,18],[200,165,480,48,0]],walkLab:[266,330],pad:150,rooms:[
   {id:'a1',n:'아트박스',k:'shop',r:[40,500,624,60],d:'문구·생활용품 매장.'},
   {id:'a2',n:'벌꿀\n분식',k:'food',r:[267,437,352,39],d:'분식 매장. 에스컬레이터 왼쪽.'},
   {id:'a3',n:'에스컬레이터\n(3층 맞이방)',k:'move',r:[267,283,352,152],d:'3층 맞이방으로 바로 올라가는 에스컬레이터 2대. 서광장 출구로 들어와 바로 앞이에요.'},
@@ -512,14 +512,14 @@ const FLOORS={
   {id:'a11',n:'예산국수',k:'food',r:[779,286,157,185],d:'국수 전문점.'},
   {id:'a12',n:'롯데리아',k:'food',r:[779,44,157,241],d:'패스트푸드.'}],
   exits:[{n:'서광장 출구',x:-6,y:392,side:'l',d:'서광장으로 나가는 1층 출입구. 택시·버스·지하철 대전역 방면.'}]},
- f2:{n:'2층',s:'성심당',h:430,walk:[[843,94,93,217,0],[728,280,208,31,0],[56,306,720,53,0]],walkLab:[640,333],blockLab:[700,400],pad:200,rooms:[
+ f2:{n:'2층',s:'성심당',h:430,walk:[[843,94,93,246,18],[700,280,236,60,18],[56,306,720,53,18]],walkLab:[640,333],blockLab:[700,400],pad:200,rooms:[
   {id:'b1',n:'계단\n(서광장 출구)',k:'move',r:[40,0,896,94],door:[840,94],d:'서광장 출구로 내려가는 계단. 3층 맞이방 왼쪽 위 에스컬레이터에서 2층을 거쳐 내려와요.'},
   {id:'b2',n:'성심당',k:'food',p:'840,96 840,306 376,306 376,208 56,208 56,96',lx:584,ly:185,door:[616,306],d:'성심당 대전역점. 튀김소보로·부추빵 등을 바로 포장해 가요. 주말엔 줄이 길어요.'},
   {id:'b3',n:'디저트39',k:'food',r:[56,211,314,110],d:'디저트 카페.'},
   {id:'b4',n:'계단\n(3층)',k:'move',r:[782,311,154,54],d:'3층 맞이방으로 이어지는 계단.'},
   {id:'b5',n:'계단',k:'move',r:[254,358,266,40],d:'2층 비상 계단.'}],
   exits:[{n:'서광장 출구 방향',x:-6,y:47,side:'l',to:'b1',d:'왼쪽 계단으로 내려가면 서광장 출구예요.'}]},
- f3:{n:'3층',s:'맞이방 · 타는 곳',h:700,walkBg:[0,175,1000,525],walk:[[0,175,1000,87,0],[0,262,128,364,0],[360,262,60,152,0],[744,262,56,152,0],[128,414,872,212,0]],walkLab:[880,604],top:'타는 곳 (승강장으로 내려가는 계단)',
+ f3:{n:'3층',s:'맞이방 · 타는 곳',h:700,walkBg:[0,175,1000,525],walk:[[0,175,1000,87,18],[0,230,128,240,0],[360,240,60,200,0],[744,240,56,200,0],[0,400,1000,226,18]],walkLab:[880,604],top:'타는 곳 (승강장으로 내려가는 계단)',
   blocks:[[0,90,150,85],[260,90,30,85],[400,90,30,85],[540,90,80,85],[740,90,60,85],[930,90,70,85]],
   walls:'M0 175H150 M260 175H290 M400 175H430 M540 175H620 M740 175H800 M930 175H1000 M150 90V175 M260 90V175 M290 90V175 M400 90V175 M430 90V175 M540 90V175 M620 90V175 M740 90V175 M800 90V175 M930 90V175 M0 292H128 M128 292V446 M128 262H360V414H128Z M420 262H744V414H420Z M800 230H1000 M800 230V414H1000',
   gates:[{id:'g1',n:'타는 곳 가는 길 ①',x:390,y:338,d:'맞이방에서 홈 입구가 있는 위쪽 통로로 올라가는 길(왼쪽). 매표창구 묶음과 역무실 묶음 사이예요. 3·4번~7·8번 홈은 이쪽이 가까워요.'},
@@ -567,7 +567,7 @@ const FLOORS={
   exits:[{n:'서광장 출구',x:-6,y:580,side:'l',d:'3층 맞이방 왼쪽 아래. 에스컬레이터로 1층에 내려가 서광장으로 나가요. 택시·버스·지하철이 가까워요.'},
    {n:'동광장 출구',x:1006,y:600,side:'r',d:'3층 맞이방 오른쪽 끝. 동광장(호국철도광장)으로 나가요. 소제동 카페거리가 가까워요.'},
    {n:'서광장 출구',x:-6,y:206,side:'l',to:'c37',d:'3층 맞이방 왼쪽 위. 에스컬레이터로 2층(성심당)을 거쳐 내려가면 서광장이에요.'}]},
- f4:{n:'4층',s:'식당가',h:520,walk:[[240,20,760,400,28]],walkLab:[975,402],blockLab:[120,150],rooms:[
+ f4:{n:'4층',s:'식당가',h:520,walk:[[240,20,760,400,18]],walkLab:[975,402],blockLab:[120,150],rooms:[
   {id:'d9',n:'틈새\n라면',k:'food',r:[290,90,80,240],door:[330,330],d:'라면 전문점.'},
   {id:'d8',n:'정동\n하나미',k:'food',r:[374,90,80,240],door:[414,330],d:'식당.'},
   {id:'d7',n:'던킨\n도넛',k:'food',r:[458,90,80,240],door:[498,330],d:'도넛·커피.'},
@@ -821,10 +821,10 @@ function planSVG(f,o={}){const F=FLOORS[f],H=F.h;let g='';
   g+=`<rect x="${bg[0]}" y="${bg[1]}" width="${bg[2]}" height="${bg[3]}" class="blk"/>`+F.walk.map(w=>`<rect ${rr(w)} class="walkS"/>`).join('')+F.walk.map(w=>`<rect ${rr(w)} class="walkF"/>`).join('');
   if(F.walkLab)g+=`<text x="${F.walkLab[0]}" y="${F.walkLab[1]}" text-anchor="end" dominant-baseline="middle" font-size="17" class="walkt">🚶 다닐 수 있는 길</text>`;
   if(F.blockLab)g+=`<text x="${F.blockLab[0]}" y="${F.blockLab[1]}" text-anchor="middle" font-size="24" class="blkt">통행 불가</text>`}
- if(F.walls)g+=`<path d="${F.walls}" class="wall"/>`;
+ if(F.walls&&!F.walk)g+=`<path d="${F.walls}" class="wall"/>`;
  if(F.top)g+=`<text x="${o.zx?(o.zx[0]+o.zx[1])/2:500}" y="-22" text-anchor="middle" font-size="19" font-weight="700" fill="var(--sub)">${esc(F.top)} ↑</text>`;
  g+=F.rooms.filter(r=>r.r||r.p).map(r=>{const on=(r.id===o.sel||r.id===o.dest)?' on':'',dim=o.path&&r.id!==o.dest&&r.id!==o.via?' dim':'';
-  const shape=r.p?`<polygon points="${r.p}"/>`:`<rect x="${r.r[0]}" y="${r.r[1]}" width="${r.r[2]}" height="${r.r[3]}" rx="8"/>`;
+  const shape=r.p?`<polygon points="${r.p}"/>`:`<rect x="${r.r[0]}" y="${r.r[1]}" width="${r.r[2]}" height="${r.r[3]}" rx="10"/>`;
   const cx=r.p?r.lx:r.r[0]+r.r[2]/2,cy=r.p?r.ly:r.r[1]+r.r[3]/2;
   return `<g class="rm ${KC[r.k]}${on}${dim}" data-r="${r.id}"${o.path?'':' tabindex="0" role="button"'} aria-label="${esc(r.n.replace(/\n/g,' '))}">${shape}${fitLab(r,cx,cy)}</g>`}).join('');
  g+=F.exits.map((e,i)=>{const w=tw(e.n)*17+30,x=e.side==='l'?e.x-w:e.side==='r'?e.x:e.x-w/2,id=f+'x'+i,on=(o.sel===id||o.dest===id)?' on':'';
@@ -839,7 +839,7 @@ function planSVG(f,o={}){const F=FLOORS[f],H=F.h;let g='';
  if(!o.path&&o.here){const q=o.here;g+=`<g class="here"><circle cx="${q.x}" cy="${q.y}" r="34" class="pulse"/><circle cx="${q.x}" cy="${q.y}" r="16"/><text x="${q.x}" y="${q.y-34}" text-anchor="middle" font-size="26">현재 위치</text></g>`}
  const pad=FLOORS[f].pad||(f==='f3'?150:50);let vbx=o.zx?`${o.zx[0]} -60 ${o.zx[1]-o.zx[0]} ${H+130}`:`${-pad} -60 ${1000+pad*2} ${H+130}`;
  if(o.crop){const xs=o.crop.map(p=>p[0]),ys=o.crop.map(p=>p[1]);let x0=Math.min(...xs)-150,x1=Math.max(...xs)+150,y0=Math.min(...ys)-170,y1=Math.max(...ys)+130;if(x1-x0<620){const c=(x0+x1)/2;x0=c-310;x1=c+310}if(y1-y0<420){const c=(y0+y1)/2;y0=c-210;y1=c+210}vbx=`${x0} ${y0} ${x1-x0} ${y1-y0}`}
- return `<svg viewBox="${vbx}" role="img" aria-label="${F.n} 평면 안내도"${o.path?' class="routing"':''}><defs><pattern id="trk" width="1000" height="18" patternUnits="userSpaceOnUse"><line x1="0" y1="9" x2="1000" y2="9" stroke="var(--rail)" stroke-width="2"/></pattern><pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#eceef1"/><line x1="0" y1="0" x2="0" y2="16" stroke="#d5d9de" stroke-width="5"/></pattern></defs><rect x="-10" y="-10" width="1020" height="${H+20}" rx="14" fill="var(--soft)" stroke="var(--line)" stroke-width="3"/>${g}</svg>`}
+ return `<svg viewBox="${vbx}" role="img" aria-label="${F.n} 평면 안내도"${o.path?' class="routing"':''}><defs><pattern id="trk" width="1000" height="18" patternUnits="userSpaceOnUse"><line x1="0" y1="9" x2="1000" y2="9" stroke="var(--rail)" stroke-width="2"/></pattern><pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#f0f2f5"/><line x1="0" y1="0" x2="0" y2="16" stroke="#e1e5ea" stroke-width="4"/></pattern></defs><rect x="-10" y="-10" width="1020" height="${H+20}" rx="18" fill="#f7f8fa" stroke="#dfe3ea" stroke-width="2"/>${g}</svg>`}
 /* ===== 경로 계산 ===== */
 const GRAPH={};for(const[f,N]of Object.entries(NODES)){const adj={};for(const k in N.p)adj[k]=[];for(const e of N.e.split(' ')){const[a,b]=e.split('-');adj[a].push(b);adj[b].push(a)}GRAPH[f]={p:N.p,adj}}
 const D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);

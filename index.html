@@ -15,9 +15,9 @@
    LAYOUT: 최대 430px 앱 화면. PC에서는 가운데 휴대폰 틀 안에 보여 발표용으로 쓴다. */
 :root{color-scheme:light;
 --bg:#ffffff;--ink:#1b1f24;--sub:#3f4650;
---line:#e3e6ea;--land:#f1efe9;--block:#e6e2d8;
---road:#ffffff;--road2:#fbe3a8;--water:#bfdcf2;
---park:#cfe6c4;--rail:#4a4f57;--acc:#0b56c4;--acc2:#e9f1fc;--navy:#0a2f6b;
+--line:#e3e6ea;--land:#f4f3ef;--block:#e9e6df;
+--road:#ffffff;--road2:#fde9b0;--water:#a9d4f5;
+--park:#c9e7bd;--rail:#4a4f57;--acc:#0b56c4;--acc2:#e9f1fc;--navy:#0a2f6b;
 --chip:#f3f4f6;--soft:#f6f6f4;--desk:#eef3fb}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -43,12 +43,12 @@ header{display:flex;align-items:center;gap:10px;height:58px;padding:0 16px;backg
 .stage.drag{cursor:grabbing}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pins{position:absolute;inset:0;pointer-events:none}
-.pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center}
-.pin i{display:grid;place-items:center;width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.3);border:2px solid #fff}
-.pin i em{transform:rotate(45deg);font-style:normal;font-size:16px;line-height:1}
-.pin small{margin-top:3px;padding:2px 8px;border-radius:6px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.pin.on{z-index:2}.pin.on i{width:40px;height:40px;border-color:var(--acc)}
-.pin.on small{background:var(--acc);color:#fff}
+.pin{position:absolute;transform:translate(-50%,-14px);pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.pin i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.35);border:2px solid #fff}
+.pin i em{font-style:normal;font-size:14px;line-height:1}
+.pin small{margin-top:2px;padding:0;color:#222;font-size:14px;font-weight:800;white-space:nowrap;text-shadow:-2px 0 #fff,2px 0 #fff,0 -2px #fff,0 2px #fff,-1px -1px #fff,1px 1px #fff,-1px 1px #fff,1px -1px #fff}
+.pin.on{z-index:3}.pin.on i{width:42px;height:42px;border:3px solid #fff;box-shadow:0 0 0 3px var(--acc),0 3px 8px rgba(0,0,0,.35)}
+.pin.on small{color:var(--acc);font-size:16px}.pin.big i{width:38px;height:38px}.pin.big small{font-size:16px}
 .pin.hide small{display:none}
 .float{position:absolute;left:12px;right:12px;top:12px;z-index:4}
 .search{position:relative}
@@ -56,11 +56,11 @@ header{display:flex;align-items:center;gap:10px;height:58px;padding:0 16px;backg
 .search input:focus-visible{box-shadow:0 0 0 3px var(--acc)}
 .search button{position:absolute;right:6px;top:6px;width:46px;height:46px;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer;display:grid;place-items:center}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
-.chips button{flex:none;height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--bg);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.chips button{flex:none;height:38px;padding:0 13px;border-radius:19px;border:1px solid #dfe3ea;background:#fff;color:#333;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .chips button[aria-pressed=true]{background:var(--acc);color:#fff}
-.zoom{position:absolute;right:12px;top:148px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:3}
+.zoom{position:absolute;right:12px;top:140px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:3}
 .zoom button{width:52px;height:52px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:26px;cursor:pointer}
-.zoom button:last-child{border:0;font-size:17px;font-weight:700;color:var(--acc)}
+.zoom button{font-size:22px}.zoom button:last-child{border:0;font-size:24px;font-weight:700;color:var(--acc)}
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.16);height:46%;transition:height .25s ease}
 .sheet[data-s=peek]{height:128px}.sheet[data-s=full]{height:calc(100% - 120px)}
 .sheet[hidden]{display:none}
@@ -85,6 +85,7 @@ header{display:flex;align-items:center;gap:10px;height:58px;padding:0 16px;backg
 .card p{margin:8px 0;font-size:18px}
 dl.kv{margin:8px 0 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:17px}
 dl.kv dt{color:var(--sub)}dl.kv dd{margin:0}
+.photobtn{display:flex;align-items:center;justify-content:center;min-height:52px;margin:0 0 8px;border-radius:12px;background:#f1f4f9;border:1px solid #dfe5ef;color:var(--navy);font-size:17px;font-weight:800;text-decoration:none}
 .btns{display:grid;grid-template-columns:1fr;gap:8px}
 .btns a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:4px 8px;text-align:center;border-radius:12px;text-decoration:none;font-size:17px;font-weight:700;border:1px solid var(--line);color:var(--ink)}
 .btns a:first-child{background:var(--acc);color:#fff;border-color:var(--acc)}
@@ -118,7 +119,7 @@ dl.kv dt{color:var(--sub)}dl.kv dd{margin:0}
 .plan.zplan{overflow:hidden;padding:6px}.plan.zplan svg{min-width:0;max-height:62vh;margin:0 auto}
 #v-station .floors{top:-18px}
 .rm{cursor:pointer;outline:none}.rm rect,.rm polygon{stroke:#ffffff;stroke-width:4;stroke-linejoin:round}
-.rm text{fill:var(--ink);font-weight:700;pointer-events:none}
+.rm text{fill:var(--ink);font-weight:700;pointer-events:none}.rmb{fill:none;stroke:#3a4452;stroke-width:3;stroke-linecap:round}.rm.dim .rmb{opacity:.35}
 .rm:focus-visible rect,.rm:focus-visible polygon{stroke:var(--acc);stroke-width:4}
 .rm.on rect,.rm.on polygon{stroke:var(--acc);stroke-width:6}
 .k-shop rect,.k-shop polygon,.kk.k-shop{fill:#efe9dc;background:#efe9dc}
@@ -168,6 +169,39 @@ td.n{text-align:right;white-space:nowrap}
 .ctabs button b{display:block;font-size:18px}.ctabs button span{font-size:15px;color:var(--sub)}
 .ctabs button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
 .steps{margin:0;padding:0;list-style:none}
+.thero{padding:20px 18px;border-radius:18px;background:linear-gradient(135deg,var(--navy),#1d4fa8);color:#fff;margin-bottom:12px}
+.thero small{font-size:14px;opacity:.85}.thero h2{margin:4px 0 6px;font-size:28px;letter-spacing:-.02em}.thero p{margin:0;font-size:16px;opacity:.9}
+.tchips{margin-bottom:10px}
+.tcards{display:grid;gap:10px}
+.tcard{display:block;width:100%;text-align:left;padding:0;border:1px solid #e1e6ef;border-radius:16px;background:#fff;overflow:hidden;cursor:pointer;color:var(--ink);border-left:6px solid var(--lc)}
+.tctop{display:flex;align-items:center;gap:12px;padding:14px 14px 8px}
+.tce{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--lc) 12%,#fff)}
+.tct{flex:1}.tct small{display:block;font-size:13px;font-weight:700;color:var(--lc)}.tct b{display:block;font-size:20px;line-height:1.25}.tct em{display:block;font-style:normal;font-size:14px;color:var(--sub)}
+.tcline{display:flex;align-items:flex-start;padding:4px 14px 14px;position:relative;gap:0}
+.tcline::before{content:'';position:absolute;left:24px;right:24px;top:11px;height:4px;border-radius:2px;background:var(--lc)}
+.tcline span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--sub);text-align:center;line-height:1.2;position:relative;word-break:keep-all;overflow-wrap:anywhere;padding:0 3px}
+.tcline i{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--lc)}
+.tcline .tmore{flex:none;padding-left:4px;justify-content:center;color:var(--lc);font-size:13px}
+.tdhead{padding:18px;border-radius:18px;background:var(--lc);color:#fff;margin-bottom:6px}
+.tdtag{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.2);font-size:13px;font-weight:700}
+.tdtitle{display:flex;align-items:center;gap:10px;margin:8px 0 6px}.tdtitle span{font-size:32px}.tdtitle h2{margin:0;font-size:26px}
+.tdhead p{margin:0 0 10px;font-size:16px;opacity:.95}
+.tdstat{display:flex;gap:6px;flex-wrap:wrap}.tdstat span{padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.18);font-size:14px;font-weight:700}
+.tline{list-style:none;margin:0 0 14px;padding:0}
+.tst{display:grid;grid-template-columns:52px 26px 1fr;align-items:start}
+.tst time{font-size:15px;font-weight:900;color:var(--navy);text-align:right;padding:16px 6px 0 0}
+.tst i{position:relative;align-self:stretch}
+.tst i::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:5px;background:var(--lc)}
+.tst.first i::before{top:20px}.tst.last i::before{bottom:auto;height:20px}
+.tst i::after{content:'';position:absolute;left:3px;top:14px;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--lc)}
+.tst.first i::after,.tst.last i::after{background:var(--lc)}
+.tbody{margin:6px 0;padding:12px 14px;border:1px solid #e1e6ef;border-radius:14px;background:#fff}
+.tbody b{display:block;font-size:18px}.tbody p{margin:4px 0 8px;font-size:15px;color:var(--sub)}
+.tbody .mini{min-height:40px;font-size:15px;text-decoration:none}
+.tmv{display:grid;grid-template-columns:52px 26px 1fr}
+.tmv::before{content:''}
+.tmv span{grid-column:3;font-size:13px;font-weight:700;color:var(--sub);padding:2px 0}
+.tmv{position:relative}.tmv::after{content:'';position:absolute;left:63px;top:0;bottom:0;width:5px;background:var(--lc);opacity:.45}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .cgrid button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-align:center}
 .cgrid .ce{font-size:30px;line-height:1.2}
@@ -259,6 +293,18 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .ends .pdot{flex:none;width:12px;height:12px}
 .eta{flex:none;text-align:right;display:flex;flex-direction:column;justify-content:center}
 .eta b{font-size:28px;line-height:1.1;color:#fff;white-space:nowrap}.eta span{font-size:15px;opacity:.8;white-space:nowrap}
+.pkdemo{padding:10px 12px;border-radius:12px;background:#fff6d6;border:1px solid #f1d36b;font-size:15px;margin-bottom:10px}
+.pkhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px;color:var(--sub)}
+.pkref{min-height:40px;padding:0 14px;border:1px solid #d7deea;border-radius:10px;background:#fff;font-weight:700;color:var(--acc);cursor:pointer}
+.pkcards{display:grid;gap:10px}
+.pkc{background:#fff;border:1px solid #e1e6ef;border-radius:16px;padding:14px}
+.pkt{display:flex;align-items:center;justify-content:space-between}.pkt b{font-size:19px}
+.pkst{padding:3px 10px;border-radius:999px;font-size:14px;font-weight:900;color:#fff}.pkst.ok{background:#16a34a}.pkst.mid{background:#d97706}.pkst.full{background:#dc2626}
+.pkn{display:flex;align-items:baseline;gap:6px;margin:6px 0}.pkn strong{font-size:34px;color:var(--navy);line-height:1}.pkn span{font-size:15px;color:var(--sub)}
+.pkbar{height:10px;border-radius:5px;background:#e9edf3;overflow:hidden}.pkbar i{display:block;height:100%;border-radius:5px}.pkbar i.ok{background:#16a34a}.pkbar i.mid{background:#d97706}.pkbar i.full{background:#dc2626}
+.pkd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:15px;color:var(--sub)}.pkd .mini{min-height:38px;font-size:14px}
+.pkfee{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #e1e6ef;font-size:15px;line-height:1.6}.pkfee b{display:block;font-size:16px;margin-bottom:2px}
+.pklinks{display:flex;flex-direction:column;gap:6px;margin-top:12px}.pklinks b{font-size:16px}.pklinks .mini{justify-content:flex-start}
 .rsdet{background:#fff;border:1px solid #e1e6ef;border-radius:14px;margin:0 0 14px;overflow:hidden}
 .rsdet summary{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 16px;font-size:18px;font-weight:700;cursor:pointer;list-style:none}
 .rsdet summary::-webkit-details-marker{display:none}
@@ -274,6 +320,11 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .rsteps li.end::before{background:var(--acc);color:#fff}
 .rsteps li:last-child{border-color:transparent}
 .leg{margin-bottom:14px}
+.legnav-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.legnav-h b{flex:1;font-size:18px}.legcnt{font-size:14px;font-weight:700;color:var(--sub)}
+.legdots{display:flex;gap:6px;margin:0 0 8px}.legdots i{flex:1;height:5px;border-radius:3px;background:#dfe4ec}.legdots i.done{background:#9fb5dc}.legdots i.on{background:var(--acc)}
+.legbtns{display:flex;gap:8px;margin-top:10px}
+.legnext{flex:1;min-height:56px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+.legprev{flex:none;min-height:56px;padding:0 16px;border:1px solid #d7deea;border-radius:14px;background:#fff;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
 .leg h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:18px}
 .lno{flex:none;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;display:grid;place-items:center}
 .rm.dim rect,.rm.dim polygon{opacity:.35}.routing .gate text,.routing .blkt{display:none}.rm text.emo{font-weight:400}.routing .gate{opacity:.5}
@@ -383,9 +434,9 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
   <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="장소, 주차, 지하철 검색" aria-label="장소 검색" autocomplete="off"><button type="submit" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
   <div class="chips" id="chips" role="group" aria-label="분류"></div>
  </div>
- <div class="zoom"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zreset" aria-label="대전역으로 이동">역</button><button id="zme" aria-label="내 위치">📍</button></div>
+ <div class="zoom"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zreset" aria-label="대전역으로 이동">🚉</button><button id="zme" aria-label="내 위치">◎</button></div>
  <div class="gpsacc" id="gpsacc" hidden></div><div class="gpsdot" id="gpsdot" hidden></div><div class="gpsmsg" id="gpsmsg" hidden></div>
- <aside class="sheet" id="sheet" data-s="half">
+ <aside class="sheet" id="sheet" data-s="peek">
   <button class="handle" id="handle" aria-label="목록 크기 바꾸기"><span id="count"></span></button>
   <ul class="list" id="list"></ul>
   <div class="foot">비공식 개념도예요. 실제 축척·위치와 다를 수 있어요.</div>
@@ -441,19 +492,15 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 <section class="view page" id="v-parking"><div class="wrap">
  <a class="back" href="#transit">‹ 연계 교통</a>
  <h2 class="t">주차장</h2>
- <p class="lead">주차장별 주차면 · 요금</p>
- <table><thead><tr><th>주차장</th><th class="n">주차면</th><th>특징</th></tr></thead><tbody id="park"></tbody></table>
-  <small class="note">공공기관 공개 자료 기준 기본 30분 1,200원, 추가 10분 300원. 일 최대요금·열차 이용 할인은 현장 정산기에서 확인하세요.</small>
+ <p class="lead">대전역 주차장 빈자리</p>
+ <div class="pkdemo">🧪 시범 화면이에요. 아래 빈자리 숫자는 예시이고 실제 주차 현황이 아니에요.</div>
+ <div class="pkhead"><span id="pktime">업데이트 —</span><button type="button" id="pkref" class="pkref">↻ 새로고침</button></div>
+ <div id="park" class="pkcards"></div>
+ <div class="pkfee"><b>요금</b>기본 30분 1,200원 · 추가 10분 300원<br>열차 이용객은 주차 요금 할인이 있어요. 일 최대요금은 현장 정산기에서 확인하세요.</div>
+ <div class="pklinks"><b>실제 빈자리 확인</b><a class="mini" href="https://www.letskorail.com" target="_blank" rel="noopener">🚆 코레일톡 › 이동·편의 › 주차</a><a class="mini" href="https://apps.apple.com/kr/app/id1596256244" target="_blank" rel="noopener">🅿️ 대전시 꿀파킹 앱</a></div>
 </div></section>
 
-<section class="view page" id="v-tour"><div class="wrap">
- <h2 class="t">관광 코스</h2>
- <p class="lead">대전역에서 출발하는 코스예요. 하나를 고르세요.</p>
- <div class="cgrid" id="ctabs" role="group" aria-label="코스 선택"></div>
- <div id="csum"></div>
- <ol class="csteps" id="steps"></ol>
- <small class="note" style="display:block;margin-top:8px">시간은 예시예요. 운영시간·휴무일은 방문 전에 확인하세요.</small>
-</div></section>
+<section class="view page" id="v-tour"><div class="wrap" id="tourbody"></div></section>
 <div id="fdetail" aria-live="polite"></div>
 </main>
 
@@ -498,7 +545,7 @@ const P=[
 /* 역사 시설: 받은 자료(3층 평면도·층별 피난안내도·3층 매장 위치도) 기준.
    r=[x,y,가로,세로] (도면 1000 단위), p=다각형 좌표. 이름의 \n은 줄바꿈. r 없이 적으면 목록에만 나와요. */
 const FLOORS={
- f1:{n:'1층',s:'서광장 · 매장',h:560,walk:[[40,212,227,288,18],[162,0,115,250,18],[200,470,500,30,0],[619,0,160,500,18],[200,165,480,48,0]],walkLab:[266,330],pad:150,rooms:[
+ f1:{n:'1층',s:'서광장 · 매장',h:560,walk:[[22,0,928,560,18]],walkLab:[266,330],pad:150,rooms:[
   {id:'a1',n:'아트박스',k:'shop',r:[40,500,624,60],d:'문구·생활용품 매장.'},
   {id:'a2',n:'벌꿀\n분식',k:'food',r:[267,437,352,39],d:'분식 매장. 에스컬레이터 왼쪽.'},
   {id:'a3',n:'에스컬레이터\n(3층 맞이방)',k:'move',r:[267,283,352,152],d:'3층 맞이방으로 바로 올라가는 에스컬레이터 2대. 서광장 출구로 들어와 바로 앞이에요.'},
@@ -512,28 +559,28 @@ const FLOORS={
   {id:'a11',n:'예산국수',k:'food',r:[779,286,157,185],d:'국수 전문점.'},
   {id:'a12',n:'롯데리아',k:'food',r:[779,44,157,241],d:'패스트푸드.'}],
   exits:[{n:'서광장 출구',x:-6,y:392,side:'l',d:'서광장으로 나가는 1층 출입구. 택시·버스·지하철 대전역 방면.'}]},
- f2:{n:'2층',s:'성심당',h:430,walk:[[843,94,93,246,18],[700,280,236,60,18],[56,306,720,53,18]],walkLab:[640,333],blockLab:[700,400],pad:200,rooms:[
+ f2:{n:'2층',s:'성심당',h:430,walk:[[40,0,910,404,18]],walkLab:[640,333],pad:200,rooms:[
   {id:'b1',n:'계단\n(서광장 출구)',k:'move',r:[40,0,896,94],door:[840,94],d:'서광장 출구로 내려가는 계단. 3층 맞이방 왼쪽 위 에스컬레이터에서 2층을 거쳐 내려와요.'},
   {id:'b2',n:'성심당',k:'food',p:'840,96 840,306 376,306 376,208 56,208 56,96',lx:584,ly:185,door:[616,306],d:'성심당 대전역점. 튀김소보로·부추빵 등을 바로 포장해 가요. 주말엔 줄이 길어요.'},
   {id:'b3',n:'디저트39',k:'food',r:[56,211,314,110],d:'디저트 카페.'},
   {id:'b4',n:'계단\n(3층)',k:'move',r:[782,311,154,54],d:'3층 맞이방으로 이어지는 계단.'},
   {id:'b5',n:'계단',k:'move',r:[254,358,266,40],d:'2층 비상 계단.'}],
   exits:[{n:'서광장 출구 방향',x:-6,y:47,side:'l',to:'b1',d:'왼쪽 계단으로 내려가면 서광장 출구예요.'}]},
- f3:{n:'3층',s:'맞이방 · 타는 곳',h:700,walkBg:[0,175,1000,525],walk:[[0,175,1000,87,18],[0,230,128,240,0],[360,240,60,200,0],[744,240,56,200,0],[0,400,1000,226,18]],walkLab:[880,604],top:'타는 곳 (승강장으로 내려가는 계단)',
+ f3:{n:'3층',s:'맞이방 · 타는 곳',h:700,walkBg:[0,175,1000,525],walk:[[0,175,934,87,18],[150,150,110,40,0],[290,150,110,40,0],[430,150,110,40,0],[620,150,120,40,0],[800,150,130,40,0],[0,296,128,160,18],[360,240,60,200,0],[744,240,56,200,0],[920,262,28,160,0],[0,400,1000,226,18]],walkLab:[880,604],top:'타는 곳 (승강장으로 내려가는 계단)',
   blocks:[[0,90,150,85],[260,90,30,85],[400,90,30,85],[540,90,80,85],[740,90,60,85],[930,90,70,85]],
   walls:'M0 175H150 M260 175H290 M400 175H430 M540 175H620 M740 175H800 M930 175H1000 M150 90V175 M260 90V175 M290 90V175 M400 90V175 M430 90V175 M540 90V175 M620 90V175 M740 90V175 M800 90V175 M930 90V175 M0 292H128 M128 292V446 M128 262H360V414H128Z M420 262H744V414H420Z M800 230H1000 M800 230V414H1000',
   gates:[{id:'g1',n:'타는 곳 가는 길 ①',x:390,y:338,d:'맞이방에서 홈 입구가 있는 위쪽 통로로 올라가는 길(왼쪽). 매표창구 묶음과 역무실 묶음 사이예요. 3·4번~7·8번 홈은 이쪽이 가까워요.'},
    {id:'g2',n:'타는 곳 가는 길 ②',x:772,y:338,d:'맞이방에서 홈 입구가 있는 위쪽 통로로 올라가는 길(오른쪽). 역무실 오른쪽 매장과 철도사법경찰대 사이예요. 9·10번, 11·12번 홈은 이쪽이 가까워요.'}],
   rooms:[
-  {id:'c1',n:'3·4번 홈',k:'plat',r:[150,96,110,64],door:[175,175],dir:'⬆ 상행 · 서울·수서 방면 KTX·SRT',d:'⬆ 상행(서울 방면) · 경부고속선·경부선 KTX·SRT. 광명·서울·행신, 천안아산·동탄·수서, 수원·영등포 방면. 타기 전에 승차권과 전광판의 타는 곳 번호를 꼭 확인하세요.'},
-  {id:'c2',n:'5·6번 홈',k:'plat',r:[290,96,110,64],door:[313,175],dir:'⬆ 상행 · 서울 방면 일반열차',d:'⬆ 상행(서울 방면) · 경부선 일반열차(ITX-새마을·ITX-마음·무궁화호). 천안·수원·영등포·서울 방면.'},
-  {id:'c3',n:'7·8번 홈',k:'plat',r:[430,96,110,64],door:[523,175],dir:'⬇ 하행 · 부산 방면 일반열차',d:'⬇ 하행(부산 방면) · 경부선 일반열차, 충북선(청주·제천 방면) 열차가 쓰는 홈이에요. 열차마다 달라질 수 있으니 전광판을 꼭 확인하세요.'},
-  {id:'c4',n:'9·10번 홈',k:'plat',r:[620,96,120,64],door:[680,175],dir:'⬇ 하행 · 부산 방면 KTX·SRT',d:'⬇ 하행(부산 방면) · 경부고속선 KTX·SRT(동대구·울산·부산), 경부선 일반열차(부산·신해운대), 경전선(마산·진주 방면).'},
-  {id:'c5',n:'11·12번 홈',k:'plat',r:[800,96,130,64],door:[865,175],dir:'⬇ 하행 · 부산 방면 (임시)',d:'⬇ 하행(부산 방면) 쪽 홈이에요. 공사 등으로 임시로 쓰지 않을 때가 있어 전광판에 이 번호가 뜰 때만 이용하세요.'},
+  {id:'c1',n:'3·4번 홈',k:'plat',r:[150,96,110,82],door:[175,175],dir:'⬆ 상행 · 서울·수서 방면 KTX·SRT',d:'⬆ 상행(서울 방면) · 경부고속선·경부선 KTX·SRT. 광명·서울·행신, 천안아산·동탄·수서, 수원·영등포 방면. 타기 전에 승차권과 전광판의 타는 곳 번호를 꼭 확인하세요.'},
+  {id:'c2',n:'5·6번 홈',k:'plat',r:[290,96,110,82],door:[313,175],dir:'⬆ 상행 · 서울 방면 일반열차',d:'⬆ 상행(서울 방면) · 경부선 일반열차(ITX-새마을·ITX-마음·무궁화호). 천안·수원·영등포·서울 방면.'},
+  {id:'c3',n:'7·8번 홈',k:'plat',r:[430,96,110,82],door:[523,175],dir:'⬇ 하행 · 부산 방면 일반열차',d:'⬇ 하행(부산 방면) · 경부선 일반열차, 충북선(청주·제천 방면) 열차가 쓰는 홈이에요. 열차마다 달라질 수 있으니 전광판을 꼭 확인하세요.'},
+  {id:'c4',n:'9·10번 홈',k:'plat',r:[620,96,120,82],door:[680,175],dir:'⬇ 하행 · 부산 방면 KTX·SRT',d:'⬇ 하행(부산 방면) · 경부고속선 KTX·SRT(동대구·울산·부산), 경부선 일반열차(부산·신해운대), 경전선(마산·진주 방면).'},
+  {id:'c5',n:'11·12번 홈',k:'plat',r:[800,96,130,82],door:[865,175],dir:'⬇ 하행 · 부산 방면 (임시)',d:'⬇ 하행(부산 방면) 쪽 홈이에요. 공사 등으로 임시로 쓰지 않을 때가 있어 전광판에 이 번호가 뜰 때만 이용하세요.'},
   {id:'c6',n:'복순도가',k:'food',r:[200,180,110,40],d:'막걸리·전통주 매장.'},
   {id:'c7',n:'도심속작은자연 flos',k:'shop',r:[316,180,190,40],d:'꽃·식물 매장.'},
-  {id:'c8',n:'여자 화장실',k:'wc',r:[40,300,80,60],door:[40,330],d:'3층 왼쪽 여자 화장실. 위쪽은 막혀 있어서 맞이방 아래쪽에서 왼쪽 통로로 들어가요.'},
-  {id:'c9',n:'남자 화장실',k:'wc',r:[40,380,80,60],door:[40,410],d:'3층 왼쪽 남자 화장실. 맞이방 아래쪽에서 왼쪽 통로로 들어가요.'},
+  {id:'c8',n:'여자 화장실',k:'wc',r:[8,300,84,60],door:[92,330],d:'3층 왼쪽 여자 화장실. 위쪽은 막혀 있어서 맞이방 아래쪽에서 왼쪽 통로로 들어가요.'},
+  {id:'c9',n:'남자 화장실',k:'wc',r:[8,380,84,60],door:[92,410],d:'3층 왼쪽 남자 화장실. 맞이방 아래쪽에서 왼쪽 통로로 들어가요.'},
   {id:'c10',n:'신청도할매김밥',k:'food',r:[150,262,210,44],d:'김밥 매장. 매표창구 위쪽.'},
   {id:'c11',n:'디자인스킨',lab:'디자인\n스킨',k:'shop',r:[150,312,64,102],door:[182,414],d:'휴대폰 액세서리 매장.'},
   {id:'c12',n:'수유실',k:'help',r:[218,312,64,102],door:[250,414],d:'아기를 돌볼 수 있는 수유실. 디자인스킨과 매표창구 사이.'},
@@ -549,9 +596,9 @@ const FLOORS={
   {id:'c36',n:'4층 엘리베이터',lab:'엘리\n베이\n터',k:'move',r:[700,352,44,62],door:[722,414],d:'4층 식당가로 가는 엘리베이터. 명품마루 바로 아래예요.'},
   {id:'c19',n:'편의점',k:'shop',r:[800,262,68,48],door:[800,286],d:'직영 편의점.'},
   {id:'c20',n:'코브라\n독스',k:'food',r:[800,314,68,100],door:[834,414],d:'핫도그 매장.'},
-  {id:'c21',n:'철도\n사법\n경찰대',k:'help',r:[872,230,62,184],door:[903,414],d:'철도사법경찰대. 열차·역 안 사건·분실 신고.'},
-  {id:'c22',n:'여자\n화장실',k:'wc',r:[938,262,62,70],door:[940,414],d:'3층 오른쪽 여자 화장실.'},
-  {id:'c23',n:'남자\n화장실',k:'wc',r:[938,336,62,70],door:[940,414],d:'3층 오른쪽 남자 화장실.'},
+  {id:'c21',n:'철도\n사법\n경찰대',k:'help',r:[872,262,48,152],door:[896,414],d:'철도사법경찰대. 열차·역 안 사건·분실 신고.'},
+  {id:'c22',n:'여자\n화장실',k:'wc',r:[948,262,52,72],door:[948,298],d:'3층 오른쪽 여자 화장실.'},
+  {id:'c23',n:'남자\n화장실',k:'wc',r:[948,338,52,72],door:[948,374],d:'3층 오른쪽 남자 화장실.'},
   {id:'c24',n:'레드아이',k:'shop',r:[900,440,100,50],d:'액세서리 매장. 동광장 출구 쪽.'},
   {id:'c25',n:'삼진어묵',k:'food',r:[900,494,100,50],d:'어묵 매장. 동광장 출구 쪽.'},
   {id:'c26',n:'1층행 에스컬레이터\n· 2층행 계단',k:'move',r:[0,470,170,70],d:'왼쪽 끝. 에스컬레이터로 1층(서광장 출구), 계단으로 2층(성심당)에 가요.'},
@@ -567,7 +614,7 @@ const FLOORS={
   exits:[{n:'서광장 출구',x:-6,y:580,side:'l',d:'3층 맞이방 왼쪽 아래. 에스컬레이터로 1층에 내려가 서광장으로 나가요. 택시·버스·지하철이 가까워요.'},
    {n:'동광장 출구',x:1006,y:600,side:'r',d:'3층 맞이방 오른쪽 끝. 동광장(호국철도광장)으로 나가요. 소제동 카페거리가 가까워요.'},
    {n:'서광장 출구',x:-6,y:206,side:'l',to:'c37',d:'3층 맞이방 왼쪽 위. 에스컬레이터로 2층(성심당)을 거쳐 내려가면 서광장이에요.'}]},
- f4:{n:'4층',s:'식당가',h:520,walk:[[240,20,760,400,18]],walkLab:[975,402],blockLab:[120,150],rooms:[
+ f4:{n:'4층',s:'식당가',h:520,walk:[[240,20,760,400,18],[0,140,262,160,18]],walkLab:[975,402],blockLab:[120,400],rooms:[
   {id:'d9',n:'틈새\n라면',k:'food',r:[290,90,80,240],door:[330,330],d:'라면 전문점.'},
   {id:'d8',n:'정동\n하나미',k:'food',r:[374,90,80,240],door:[414,330],d:'식당.'},
   {id:'d7',n:'던킨\n도넛',k:'food',r:[458,90,80,240],door:[498,330],d:'도넛·커피.'},
@@ -577,8 +624,8 @@ const FLOORS={
   {id:'d2',n:'미미짬뽕',k:'food',r:[644,212,156,118],door:[722,330],d:'중식.'},
   {id:'d1',n:'탐앤탐스',k:'food',r:[804,212,156,118],door:[882,330],d:'카페.'},
   {id:'d5',n:'엘리베이터',k:'move',r:[530,424,122,70],door:[591,420],d:'층간 이동 엘리베이터. 식당가 통로 아래쪽 가운데에 있어요.'},
-  {id:'d10',n:'남자 화장실',k:'wc',r:[0,300,236,56],door:[240,328],d:'4층 남자 화장실.'},
-  {id:'d11',n:'여자 화장실',k:'wc',r:[0,360,236,56],door:[240,388],d:'4층 여자 화장실.'}],
+  {id:'d10',n:'남자 화장실',k:'wc',r:[0,162,236,56],door:[240,190],d:'4층 남자 화장실.'},
+  {id:'d11',n:'여자 화장실',k:'wc',r:[0,222,236,56],door:[240,250],d:'4층 여자 화장실.'}],
   exits:[]}
 };
 /* ===== QR 길찾기 데이터 =====
@@ -598,10 +645,10 @@ const QR=[
 const NODES={
  f1:{p:{a:[216,487],b:[216,358],c:[216,190],d:[696,487],e:[696,358],f:[696,190],g:[696,22]},e:'a-b b-c a-d c-f d-e e-f f-g'},
  f2:{p:{q:[888,95],r:[888,302],r2:[744,302],t:[744,336],s:[616,314],u:[456,336],v:[184,336]},e:'q-r r-r2 r2-t t-s t-u u-v'},
- f3:{p:{A:[135,240],B:[390,240],C:[560,240],D:[770,240],E:[865,205],e0:[780,205],p1:[175,240],p2:[313,240],p3:[523,240],p4:[680,240],Y:[20,240],X:[20,600],T:[890,425],F:[135,460],G:[390,460],H:[560,460],I:[770,460],P:[840,460],J:[880,460],M:[880,600],K:[960,600],L:[40,460],Z:[18,330],N:[380,600],O:[720,600],Q:[135,600],m1:[182,460],m2:[250,460],m3:[323,460],n0:[522,460],n1:[582,460],n2:[632,460],n3:[676,460],n4:[722,460]},
-  e:'A-p1 p1-p2 p2-B B-p3 p3-C C-p4 p4-D D-e0 e0-E F-m1 m1-m2 m2-m3 m3-G G-n0 n0-H H-n1 n1-n2 n2-n3 n3-n4 n4-I I-P P-J J-M M-K B-G D-I L-F G-N I-O Q-N N-O O-M L-Z A-Y Q-X J-T'},
- f4:{p:{tl:[265,55],t1:[330,55],t2:[414,55],t3:[498,55],t4:[591,55],t5:[722,55],t6:[882,55],tr:[980,55],l1:[265,328],l2:[265,388],bl:[265,375],b1:[330,375],b2:[414,375],b3:[498,375],b4:[591,375],b5:[722,375],b6:[882,375],br:[980,375]},
-  e:'tl-t1 t1-t2 t2-t3 t3-t4 t4-t5 t5-t6 t6-tr tr-br tl-l1 l1-bl bl-l2 bl-b1 b1-b2 b2-b3 b3-b4 b4-b5 b5-b6 b6-br'}};
+ f3:{p:{A:[135,240],B:[390,240],C:[560,240],D:[770,240],E:[865,205],e0:[780,205],p1:[175,240],p2:[313,240],p3:[523,240],p4:[680,240],Y:[20,240],X:[20,600],T:[890,425],F:[135,460],G:[390,460],H:[560,460],I:[770,460],P:[840,460],J:[880,460],M:[880,600],K:[960,600],L:[40,460],Z:[18,330],N:[380,600],O:[720,600],Q:[135,600],w1:[110,330],w2:[110,410],k1:[934,298],k2:[934,374],k3:[934,440],m1:[182,460],m2:[250,460],m3:[323,460],n0:[522,460],n1:[582,460],n2:[632,460],n3:[676,460],n4:[722,460]},
+  e:'w1-w2 w2-L k1-k2 k2-k3 k3-J A-p1 p1-p2 p2-B B-p3 p3-C C-p4 p4-D D-e0 e0-E F-m1 m1-m2 m2-m3 m3-G G-n0 n0-H H-n1 n1-n2 n2-n3 n3-n4 n4-I I-P P-J J-M M-K B-G D-I L-F G-N I-O Q-N N-O O-M L-Z A-Y Q-X J-T'},
+ f4:{p:{tl:[265,55],t1:[330,55],t2:[414,55],t3:[498,55],t4:[591,55],t5:[722,55],t6:[882,55],tr:[980,55],l1:[265,190],l2:[265,250],bl:[265,375],b1:[330,375],b2:[414,375],b3:[498,375],b4:[591,375],b5:[722,375],b6:[882,375],br:[980,375]},
+  e:'tl-t1 t1-t2 t2-t3 t3-t4 t4-t5 t5-t6 t6-tr tr-br tl-l1 l1-l2 l2-bl bl-b1 b1-b2 b2-b3 b3-b4 b4-b5 b5-b6 b6-br'}};
 const LINKS=[
  {a:['f1','a3'],b:['f3','c26'],k:'에스컬레이터'},
  {a:['f3','c26'],b:['f2','b4'],k:'계단'},
@@ -636,33 +683,48 @@ const BUS=[
  ['<span class="badge">202</span>','대전역동광장종점에서 출발 · 신도안 방면.'],
  ['<span class="badge g">20</span>','대전역동광장종점에서 출발 · 외곽버스(장안동 방면).'],
  ['<span class="badge">501 외</span>','서광장 건너편 정류소에서 남대전 방면 노선.']];
-const PARK=[['선상 주차장',355,'맞이방 직결, 가장 가까움'],['동광장 제2',102,'동광장·소제동 방면'],['서광장 제1',75,'서광장 택시 승강장 옆'],['판암역 환승주차장','—','지하철 판암역에 세우고 1호선으로 3정거장']];
+const PARK=[['선상 주차장',355,'맞이방 직결, 가장 가까움','pk1'],['동광장 제2',102,'동광장·소제동 방면','pk3'],['서광장 제1',75,'서광장 택시 승강장 옆','pk2']];
 const ETC=[['택시','서광장 택시 승강장. 유성온천 지구까지 약 11km.'],['짐 보관','대전트래블라운지 캐리어 보관실, 역내 물품보관함'],['역 대표번호','1544-7788'],['관광안내','대전역 관광안내소 042-221-1905']];
 const COURSES=[
- {id:'old',e:'🚶',n:'원도심 걸어서',s:'도보 · 반나절',sum:'지하철 없이 걸어서 도는 코스. 시장 먹거리와 빵집, 원도심 거리를 한 번에 봐요.',steps:[
-  ['10:00','대전역 서광장','출발. 트래블라운지에 짐을 맡기면 가볍게 다녀요.','wsq','출발','🚉'],
-  ['10:10','꿈돌이하우스','대전 캐릭터 굿즈와 VR 드라이브. 월요일 휴무.','kkd','도보 약 7분','🧸'],
-  ['10:50','대전 중앙시장','먹거리 골목에서 간단히 요기.','mkt','도보','🛒'],
-  ['11:50','목척교 · 대전천','중앙로가 하천을 건너는 다리, 산책로.','mok','도보','🌉'],
-  ['12:20','으능정이 문화의거리','LED 스카이로드가 있는 번화가.','eun','도보','✨'],
-  ['12:50','성심당 본점','점심 겸 빵 쇼핑. 줄이 길 수 있어요.','ssm','도보','🥐'],
-  ['14:00','중앙로역 → 대전역','지하철로 1정거장, 걷기 지치면 추천.','jng','지하철 1정거장','🚇']]},
- {id:'sj',e:'☕',n:'동광장 소제동',s:'도보 · 2~3시간',sum:'역 뒤편 동광장으로 나가 옛 철도관사촌 골목을 걷는 짧은 코스. 기차 시간이 애매할 때 좋아요.',steps:[
-  ['13:00','대전역 맞이방','동광장 방면으로 나가요.','st','출발','🚉'],
-  ['13:10','동광장 (호국철도광장)','광장 공원과 조형물.','esq','도보','🏞️'],
-  ['13:30','소제동 카페거리','관사촌 골목 카페·식당.','sj','도보','☕'],
-  ['15:30','대전역 성심당 (2층)','열차 타기 전 빵 포장.','ssd','도보','🥐']]},
- {id:'sci',e:'🌳',n:'엑스포·수목원',s:'지하철+버스 · 하루',sum:'1호선 정부청사역에서 내려 한밭수목원과 엑스포과학공원(한빛탑)을 보는 코스. 정부청사역에서 수목원까지는 걸으면 꽤 멀어 버스나 택시를 추천해요.',steps:[
+ {id:'old',col:'#0b56c4',tag:'역사·문화',e:'🏛️',n:'원도심 역사·문화',s:'도보 · 반나절',sum:'대전역에서 걸어서만 도는 원도심 코스. 미술관, 옛 충남도청, 관사촌, 성심당 본점까지 한 번에 봐요.',steps:[
+  ['10:00','대전역 서광장','출발. 서광장 출구로 나가요.','wsq','출발','🚉'],
+  ['10:15','헤레디움','옛 건물을 고친 복합문화공간·미술관. 동구 대전로 735.',null,'도보 약 10분','🖼️'],
+  ['11:00','목척교 · 대전천','원도심 한가운데 다리와 하천 산책로.','mok','도보 약 10분','🌉'],
+  ['11:30','대전근현대사전시관','옛 충남도청사. 중구 중앙로 101.',null,'도보 약 10분','🏛️'],
+  ['12:30','성심당 본점','점심 겸 빵 쇼핑. 줄이 길 수 있어요.','ssm','도보 약 10분','🥐'],
+  ['13:30','테미오래','옛 관사촌을 고친 문화공간. 중구 보문로205번길 13.',null,'도보 약 15분','🏡'],
+  ['15:00','대전역 복귀','중앙로역에서 지하철 1정거장.','jng','도보 + 지하철 1정거장','🏁']]},
+ {id:'night',col:'#4338ca',tag:'야경',e:'🌙',n:'노을·야경',s:'도보+지하철 · 오후~밤',sum:'소제동 골목을 걷고, 지하철로 대동하늘공원 노을과 엑스포다리·한빛탑 야경까지 가는 코스.',steps:[
+  ['15:00','소제동 카페거리','동광장으로 나가 옛 철도관사촌 골목 카페.','sj','동광장 출구 → 도보 5분','☕'],
+  ['17:00','대동하늘공원','언덕 위 노을 명소. 동구 동대전로110번길 182.',null,'지하철 1정거장(대동역) + 도보 약 15분','🌇'],
+  ['19:00','엑스포다리 · 갑천','도보 전용 다리, 대전 대표 야경 명소.',null,'지하철 대동역 → 정부청사역 + 시내버스','🌉'],
+  ['19:40','엑스포과학공원 한빛탑','한빛탑 전망대 야경. 여름엔 음악분수·레이저쇼. 유성구 대덕대로 480.',null,'도보 (다리 건너 바로)','🗼'],
+  ['21:00','대전역 복귀','정부청사역에서 1호선 판암 방면.','st','시내버스 + 지하철','🏁']]},
+ {id:'kids',col:'#0d9488',tag:'가족',e:'🔬',n:'아이와 과학',s:'지하철+버스 · 하루',sum:'지하철 정부청사역에서 버스로 갈 수 있는 과학관·체험관을 모은 가족 코스.',steps:[
+  ['09:30','대전역 (지하철)','1호선 반석 방면 탑승.','mt','출발','🚇'],
+  ['10:00','국립중앙과학관','유성구 대덕대로 481.',null,'지하철 정부청사역 + 시내버스','🔬'],
+  ['13:00','지질박물관','공룡 화석·광물 전시. 유성구 과학로 124.',null,'시내버스','🦕'],
+  ['14:30','창의발명체험관','직접 만들어 보는 발명 체험. 유성구 과학로 82.',null,'도보','💡'],
+  ['16:00','엑스포과학공원 한빛탑','과학도시 대전의 상징. 전망대에 올라가 봐요.',null,'시내버스','🗼'],
+  ['18:00','대전역 복귀','정부청사역에서 1호선 판암 방면.','st','시내버스 + 지하철','🏁']]},
+ {id:'heal',col:'#16a34a',tag:'힐링',e:'🌳',n:'수목원·온천 힐링',s:'지하철 · 하루',sum:'지하철 1호선만으로 도는 힐링 코스. 한밭수목원을 걷고 유성온천 족욕으로 마무리해요.',steps:[
   ['10:00','대전역 (지하철)','1호선 반석 방면 탑승.','mt','출발','🚇'],
-  ['10:20','정부청사역','대전역에서 8정거장.',null,'지하철','🚇'],
-  ['10:40','한밭수목원','도심 속 큰 수목원.',null,'버스·택시 환승','🌳'],
-  ['13:00','엑스포과학공원 · 한빛탑','1993 대전엑스포 기념 공원, 한빛탑 전망.',null,'도보','🗼'],
-  ['16:00','대전역 복귀','정부청사역에서 1호선 판암 방면.','st','지하철','🏁']]},
- {id:'ys',e:'♨️',n:'유성온천',s:'지하철 · 반나절',sum:'1호선 한 번이면 가는 온천 지구. 갈아탈 필요가 없어 짐이 있어도 편해요.',steps:[
-  ['14:00','대전역 (지하철)','1호선 반석 방면 탑승.','mt','출발','🚇'],
-  ['14:30','유성온천역','대전역에서 12정거장.',null,'지하철','🚇'],
-  ['14:40','유성온천 지구','온천 호텔·대중탕, 먹자골목.',null,'도보','♨️'],
-  ['18:00','대전역 복귀','유성온천역에서 판암 방면.','st','지하철','🏁']]}
+  ['10:30','한밭수목원','중부권 최대 도심 수목원. 서구 둔산대로 169.',null,'지하철 정부청사역 + 도보 약 15분','🌳'],
+  ['13:00','엑스포다리 · 갑천','수목원 옆 갑천 산책길과 다리.',null,'도보','🌉'],
+  ['15:00','유성온천공원 족욕체험장','무료 족욕. 유성구 계룡로123번길 52.',null,'지하철 정부청사역 → 유성온천역 + 도보','♨️'],
+  ['17:00','대전역 복귀','유성온천역에서 1호선 판암 방면.','st','지하철','🏁']]},
+ {id:'art',col:'#db2777',tag:'예술',e:'🎨',n:'미술관 투어',s:'도보+지하철 · 하루',sum:'대전역 근처 헤레디움에서 시작해 지하철로 대전시립미술관·이응노미술관까지 잇는 코스.',steps:[
+  ['10:00','헤레디움','동구 대전로 735. 대전역에서 걸어가요.',null,'도보 약 10분','🖼️'],
+  ['12:00','대흥동 문화예술거리','갤러리와 작은 공연장 골목.',null,'도보 약 20분','🎭'],
+  ['14:00','대전시립미술관 · 열린수장고','서구 둔산대로 155.',null,'지하철 중앙로역 → 정부청사역 + 도보','🏛️'],
+  ['15:30','이응노미술관','서구 둔산대로 157. 시립미술관 바로 옆.',null,'도보','🎨'],
+  ['16:30','한밭수목원','미술관 옆 수목원 산책.',null,'도보','🌳'],
+  ['18:00','대전역 복귀','정부청사역에서 1호선 판암 방면.','st','도보 + 지하철','🏁']]},
+ {id:'ball',col:'#ea580c',tag:'맛집·야구',e:'⚾',n:'야구 & 빵',s:'도보+버스 · 반나절',sum:'중앙시장과 성심당에서 배를 채우고, 시내버스로 한화생명볼파크에 가서 야구를 보는 코스.',steps:[
+  ['13:00','대전 중앙시장','먹거리 골목에서 요기.','mkt','도보 약 5분','🛒'],
+  ['14:30','성심당 본점','빵 사서 야구장으로.','ssm','도보 약 10분','🥐'],
+  ['16:00','한화생명볼파크','중구 대종로 373. 경기 일정은 미리 확인하세요.',null,'시내버스','⚾'],
+  ['21:30','대전역 복귀','경기장 앞 정류소에서 대전역 방면 버스.','st','시내버스','🏁']]}
 ];
 /* ===== 공통 ===== */
 const $=s=>document.querySelector(s);
@@ -684,32 +746,36 @@ addEventListener('hashchange',()=>{if(!popping)depth++;popping=false;lastHash=lo
 /* ===== 지도 ===== */
 const svg=$('#map'),stage=$('#stage'),pins=$('#pins'),W0=1200,H0=900;
 svg.innerHTML=`<rect x="-2000" y="-2000" width="5200" height="4900" fill="var(--land)"/>
-<g fill="var(--block)">${[[20,250,230,160],[20,500,230,180],[330,250,170,160],[330,500,160,90],[560,560,60,200],[740,250,130,150],[760,580,120,170],[900,560,250,190],[20,40,230,170],[330,40,250,170],[740,40,410,170],[20,720,230,160],[560,40,60,170]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`).join('')}</g>
+<g fill="var(--block)" stroke="#fff" stroke-width="3">${[[20,250,230,160],[20,500,230,180],[330,250,170,160],[330,500,160,90],[560,560,60,200],[740,250,130,150],[760,580,120,170],[900,560,250,190],[20,40,230,170],[330,40,250,170],[740,40,410,170],[20,720,230,160],[560,40,60,170]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`).join('')}</g>
 <rect x="330" y="540" width="170" height="140" rx="8" fill="var(--road2)" opacity=".55"/>
 <g fill="var(--block)">${Array.from({length:12},(_,i)=>`<rect x="${880+(i%4)*68}" y="${270+Math.floor(i/4)*56}" width="54" height="42" rx="4"/>`).join('')}</g>
 <path d="M265 920 C 300 700, 250 560, 290 440 S 260 180, 300 -20" fill="none" stroke="var(--park)" stroke-width="54" opacity=".35"/>
 <path d="M265 920 C 300 700, 250 560, 290 440 S 260 180, 300 -20" fill="none" stroke="var(--water)" stroke-width="34" stroke-linecap="round"/>
 <rect x="770" y="430" width="90" height="80" rx="10" fill="var(--park)"/>
-<g stroke="var(--road)" stroke-linecap="round" fill="none">
+<g stroke="#d6d2c8" stroke-linecap="round" fill="none">
+ <path d="M-40 440 H 560" stroke-width="38"/><path d="M-40 440 H 560" stroke-width="24"/>
+ <path d="M310 -40 V 940 M 520 -40 V 940 M -40 230 H 620 M -40 700 H 620 M 720 230 H 1240 M 720 540 H 1240 M 880 -40 V 940" stroke-width="18"/>
+ <path d="M730 470 H 900" stroke-width="22"/></g><g stroke="var(--road)" stroke-linecap="round" fill="none">
  <path d="M-40 440 H 560" stroke-width="34"/><path d="M-40 440 H 560" stroke="var(--road2)" stroke-width="20"/>
  <path d="M310 -40 V 940 M 520 -40 V 940 M -40 230 H 620 M -40 700 H 620 M 720 230 H 1240 M 720 540 H 1240 M 880 -40 V 940" stroke-width="14"/>
  <path d="M730 470 H 900" stroke-width="18"/></g>
 <path d="M-40 470 H 500 C 560 470, 600 620, 620 940" stroke="var(--acc)" stroke-width="5" stroke-dasharray="10 7" fill="none" opacity=".75"/>
 <rect x="630" y="-40" width="80" height="980" fill="var(--block)"/>
 ${[642,660,680,698].map(x=>`<line x1="${x}" y1="-40" x2="${x}" y2="940" stroke="var(--rail)" stroke-width="3"/>`).join('')}
-<rect x="595" y="390" width="150" height="100" rx="12" fill="var(--bg)" stroke="var(--acc)" stroke-width="4"/>
-<text x="670" y="452" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">대전역</text>
-<text x="670" y="474" text-anchor="middle" font-size="12" fill="var(--sub)">맞이방 3층</text>
-<rect x="650" y="300" width="80" height="70" rx="6" fill="none" stroke="var(--sub)" stroke-width="2" stroke-dasharray="5 4"/>
-<g font-size="15" font-weight="900" fill="var(--sub)" text-anchor="middle">
+<rect x="595" y="390" width="150" height="100" rx="12" fill="#dbe7fb" stroke="#9bb7e6" stroke-width="3"/>
+<g font-size="15" font-weight="700" fill="#6b7280" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">
  <text x="400" y="425">중앙로</text><text x="286" y="120" transform="rotate(-80 286 120)">대전천</text>
  <text x="1010" y="250">소제동</text><text x="415" y="665">중앙시장</text><text x="670" y="30">경부선</text><text x="100" y="230">은행동</text><text x="120" y="500" font-size="13" fill="var(--acc)">1호선</text></g>`;
 let vb={x:0,y:0,w:W0,h:H0},sel=null,cat='all',term='';
 const size=()=>{const r=stage.getBoundingClientRect();return{W:r.width||1,H:r.height||1}};
 function apply(){const{W,H}=size();vb.h=vb.w*H/W;svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);place();if(typeof gpsShow==='function')gpsShow()}
-function place(){const{W}=size(),k=W/vb.w,crowded=k<1.05;
- for(const el of pins.children){const p=P.find(q=>q.id===el.dataset.id);el.style.left=((p.x-vb.x)*k)+'px';el.style.top=((p.y-vb.y)*k)+'px';el.classList.toggle('hide',crowded&&p.id!==sel)}}
-function fit(){const{W,H}=size();vb.w=W<600?900:W0;vb.h=vb.w*H/W;vb.x=670-vb.w/2;vb.y=440-vb.h/2;apply()}
+function place(){const{W}=size(),k=W/vb.w,boxes=[];
+ const els=[...pins.children].map(el=>({el,p:P.find(q=>q.id===el.dataset.id)}));
+ els.sort((a,b)=>(b.p.id===sel)-(a.p.id===sel)||(b.p.id==='st')-(a.p.id==='st')||(b.p.c==='rail')-(a.p.c==='rail'));
+ for(const{el,p}of els){const x=(p.x-vb.x)*k,y=(p.y-vb.y)*k;el.style.left=x+'px';el.style.top=y+'px';el.style.zIndex=p.id===sel?3:p.id==='st'?2:1;
+  const w=Math.min(160,p.n.replace(/\s*\(.*\)/,'').length*13+8),bx=[x-Math.max(w,34)/2,y-16,x+Math.max(w,34)/2,y+38];
+  const hit=boxes.some(b=>!(bx[2]<b[0]||bx[0]>b[2]||bx[3]<b[1]||bx[1]>b[3]));el.classList.toggle('hide',hit&&p.id!==sel);if(!hit||p.id===sel)boxes.push(bx)}}
+function fit(){const{W,H}=size();vb.w=W<600?640:W0;vb.h=vb.w*H/W;vb.x=670-vb.w/2;vb.y=440-vb.h/2;apply()}
 function zoomAt(f,cx,cy){const{W}=size(),k=vb.w/W,mx=vb.x+cx*k,my=vb.y+cy*k,nw=Math.min(2400,Math.max(260,vb.w*f));vb.x=mx-(mx-vb.x)*nw/vb.w;vb.y=my-(my-vb.y)*nw/vb.w;vb.w=nw;apply()}
 function centerOn(p){const{W,H}=size();if(vb.w>700)vb.w=620;vb.h=vb.w*H/W;vb.x=p.x-vb.w/2;vb.y=p.y-vb.h*.42;apply()}
 const visible=()=>P.filter(p=>(cat==='all'||p.c===cat)&&(!term||(p.n+p.d+p.a).toLowerCase().includes(term)));
@@ -717,11 +783,11 @@ function render(){const v=visible();
  $('#chips').innerHTML=Object.entries(CATS).map(([k,[l]])=>`<button type="button" data-c="${k}" aria-pressed="${k===cat}">${CATS[k][2]} ${l}</button>`).join('');
  $('#count').textContent=term?`'${term}' 검색 결과 ${v.length}곳`:`${CATS[cat][0]} ${v.length}곳`;
  $('#list').innerHTML=v.length?v.map(p=>`<li><button class="item" data-id="${p.id}" aria-current="${p.id===sel}"><span class="ico" style="background:${CATS[p.c][1]}">${emo(p)}</span><span><b>${esc(p.n)}</b><span class="ad">${esc(p.a)}</span></span><span class="ar" aria-hidden="true">›</span></button></li>`).join(''):`<li class="empty">검색 결과가 없어요.<br>다른 이름으로 찾아보세요.</li>`;
- pins.innerHTML=v.map(p=>`<button class="pin${p.id===sel?' on':''}" data-id="${p.id}" aria-label="${esc(p.n)}"><i style="background:${CATS[p.c][1]}"><em>${emo(p)}</em></i><small>${esc(p.n)}</small></button>`).join('');
+ pins.innerHTML=v.map(p=>`<button class="pin${p.id===sel?' on':''}${p.id==='st'?' big':''}" data-id="${p.id}" aria-label="${esc(p.n)}"><i style="background:${CATS[p.c][1]}"><em>${emo(p)}</em></i><small>${esc(p.n.replace(/\s*\(.*\)/,''))}</small></button>`).join('');
  place()}
 const qOf=n=>{const b=n.replace(/\s*\(.*\)/,'').split(' · ')[0];return encodeURIComponent(b.includes('대전')?b:b+' 대전')};
 function open(id){const p=P.find(q=>q.id===id);if(!p)return;sel=id;const c=$('#card'),q=qOf(p.n);
- c.innerHTML=`<button class="x" id="cx" aria-label="닫기">✕</button><div class="cat">${esc(CATS[p.c][0])}</div><h2>${esc(p.n)}</h2><p>${esc(p.d)}</p><dl class="kv"><dt>위치</dt><dd>${esc(p.a)}</dd>${p.t?`<dt>전화</dt><dd>${esc(p.t)}</dd>`:''}</dl><div class="btns"><a href="https://map.kakao.com/?q=${q}" target="_blank" rel="noopener">카카오맵 길찾기</a><a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버지도 길찾기</a></div>`;
+ c.innerHTML=`<button class="x" id="cx" aria-label="닫기">✕</button><div class="cat">${esc(CATS[p.c][0])}</div><h2>${esc(p.n)}</h2><p>${esc(p.d)}</p><dl class="kv"><dt>위치</dt><dd>${esc(p.a)}</dd>${p.t?`<dt>전화</dt><dd>${esc(p.t)}</dd>`:''}</dl><a class="photobtn" href="https://search.naver.com/search.naver?where=image&query=${q}" target="_blank" rel="noopener">📷 ${esc(p.n.replace(/\s*\(.*\)/,''))} 사진 보기 ›</a><div class="btns"><a href="https://map.kakao.com/?q=${q}" target="_blank" rel="noopener">카카오맵 길찾기</a><a href="https://map.naver.com/p/search/${q}" target="_blank" rel="noopener">네이버지도 길찾기</a></div>`;
  c.hidden=false;$('#sheet').hidden=true;render();centerOn(p);$('#cx').onclick=close}
 function close(){sel=null;$('#card').hidden=true;$('#sheet').hidden=false;render()}
 const SH=['peek','half','full'];$('#handle').onclick=()=>{const sh=$('#sheet');sh.dataset.s=SH[(SH.indexOf(sh.dataset.s)+1)%3]};
@@ -814,10 +880,20 @@ function fitLab(r,cx,cy){const nm=r.lab||r.n,lines=(r.k==='plat'&&r.dir?nm+'\n'+
  let best=null;for(const L of opt){const fs=Math.min(BASE_FS,w/Math.max(...L.map(tw)),h/(L.length*1.2));if(!best||fs>best.fs+.5)best={L,fs}}
  return lab(best.L.join('\n'),cx,cy,Math.max(10,Math.floor(best.fs)))}
 function lab(n,x,y,fs){const L=n.split('\n');return `<text x="${x}" y="${y-(L.length-1)*fs*.6}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}">${L.map((l,i)=>`<tspan x="${x}" dy="${i?fs*1.2:0}">${esc(l)}</tspan>`).join('')}</text>`}
-function planSVG(f,o={}){const F=FLOORS[f],H=F.h;let g='';
+/* 칸 테두리: 입구가 있는 쪽만 비우고 나머지는 선을 그어요 */
+function roomBorder(f,r){if(r.k==='open')return'';const F=FLOORS[f],sk=(1000+2*(F.pad||(f==='f3'?150:50)))/1300;let P;
+ if(r.r){const[x,y,w,h]=r.r;P=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]}else if(r.p)P=r.p.trim().split(/\s+/).map(t=>t.split(',').map(Number));else return'';
+ let door=null;try{door=doorOf(f,r)}catch(e){}
+ let bi=-1,bd=1e9;if(door)P.forEach((a,i)=>{const b=P[(i+1)%P.length],vx=b[0]-a[0],vy=b[1]-a[1],L=vx*vx+vy*vy||1;let t=((door[0]-a[0])*vx+(door[1]-a[1])*vy)/L;t=Math.max(0,Math.min(1,t));const d=Math.hypot(a[0]+vx*t-door[0],a[1]+vy*t-door[1]);if(d<bd){bd=d;bi=i}});
+ let d='';P.forEach((a,i)=>{const b=P[(i+1)%P.length];
+  if(i===bi&&bd<20){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),g=Math.min(L*.6,56)/2,ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L;let t=(door[0]-a[0])*ux+(door[1]-a[1])*uy;t=Math.max(g,Math.min(L-g,t));
+   d+=`M${a[0]} ${a[1]}L${a[0]+ux*(t-g)} ${a[1]+uy*(t-g)}M${a[0]+ux*(t+g)} ${a[1]+uy*(t+g)}L${b[0]} ${b[1]}`}
+  else d+=`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`});
+ return `<path class="rmb" d="${d}" style="stroke-width:${(3*sk).toFixed(1)}px"/>`}
+function planSVG(f,o={}){const F=FLOORS[f],H=F.h;let g='';const SK=(1000+2*(F.pad||(f==='f3'?150:50)))/1300;
  if(f==='f3')g+=`<rect x="0" y="0" width="1000" height="90" fill="url(#trk)"/>`;
  if(F.blocks)g+=F.blocks.map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" class="blk"/>`).join('')+(f==='f3'?`<text x="75" y="138" text-anchor="middle" font-size="20" class="blkt">통행 불가</text>`:'');
- if(F.walk){const bg=F.walkBg||[0,0,1000,H],rr=w=>`x="${w[0]}" y="${w[1]}" width="${w[2]}" height="${w[3]}" rx="${w[4]??24}"`;
+ if(F.walk){const bg=F.walkBg||[0,0,1000,H],rr=w=>`x="${w[0]}" y="${w[1]}" width="${w[2]}" height="${w[3]}" rx="${Math.round((w[4]??18)*SK)}"`;
   g+=`<rect x="${bg[0]}" y="${bg[1]}" width="${bg[2]}" height="${bg[3]}" class="blk"/>`+F.walk.map(w=>`<rect ${rr(w)} class="walkS"/>`).join('')+F.walk.map(w=>`<rect ${rr(w)} class="walkF"/>`).join('');
   if(F.walkLab)g+=`<text x="${F.walkLab[0]}" y="${F.walkLab[1]}" text-anchor="end" dominant-baseline="middle" font-size="17" class="walkt">🚶 다닐 수 있는 길</text>`;
   if(F.blockLab)g+=`<text x="${F.blockLab[0]}" y="${F.blockLab[1]}" text-anchor="middle" font-size="24" class="blkt">통행 불가</text>`}
@@ -826,7 +902,7 @@ function planSVG(f,o={}){const F=FLOORS[f],H=F.h;let g='';
  g+=F.rooms.filter(r=>r.r||r.p).map(r=>{const on=(r.id===o.sel||r.id===o.dest)?' on':'',dim=o.path&&r.id!==o.dest&&r.id!==o.via?' dim':'';
   const shape=r.p?`<polygon points="${r.p}"/>`:`<rect x="${r.r[0]}" y="${r.r[1]}" width="${r.r[2]}" height="${r.r[3]}" rx="10"/>`;
   const cx=r.p?r.lx:r.r[0]+r.r[2]/2,cy=r.p?r.ly:r.r[1]+r.r[3]/2;
-  return `<g class="rm ${KC[r.k]}${on}${dim}" data-r="${r.id}"${o.path?'':' tabindex="0" role="button"'} aria-label="${esc(r.n.replace(/\n/g,' '))}">${shape}${fitLab(r,cx,cy)}</g>`}).join('');
+  return `<g class="rm ${KC[r.k]}${on}${dim}" data-r="${r.id}"${o.path?'':' tabindex="0" role="button"'} aria-label="${esc(r.n.replace(/\n/g,' '))}">${shape}${roomBorder(f,r)}${fitLab(r,cx,cy)}</g>`}).join('');
  g+=F.exits.map((e,i)=>{const w=tw(e.n)*17+30,x=e.side==='l'?e.x-w:e.side==='r'?e.x:e.x-w/2,id=f+'x'+i,on=(o.sel===id||o.dest===id)?' on':'';
   return `<g class="ex${on}" data-r="${id}"${o.path?'':' tabindex="0" role="button"'}><rect x="${x}" y="${e.y-23}" width="${w}" height="46" rx="23"/><text x="${x+w/2}" y="${e.y+1}" text-anchor="middle" dominant-baseline="middle" font-size="17">${esc(e.n)}</text></g>`}).join('');
  if(F.gates)g+=F.gates.map(q=>{const on=(o.sel===q.id||o.dest===q.id)?' on':'';return `<g class="gate${on}" data-r="${q.id}"${o.path?'':' tabindex="0" role="button"'} aria-label="${esc(q.n)}"><rect x="${q.x-18}" y="${q.y-40}" width="36" height="80" rx="18"/><path d="M${q.x} ${q.y+22}V${q.y-24}M${q.x-10} ${q.y-13}L${q.x} ${q.y-25}L${q.x+10} ${q.y-13}"/><text x="${q.x}" y="${q.y+104}" text-anchor="middle" font-size="17">${esc(q.n)}</text></g>`}).join('');
@@ -854,7 +930,7 @@ function walk(f,from,to){const G=GRAPH[f],s=nearestNode(f,from),t=nearestNode(f,
  while(Q.size){let u=null;for(const k of Q)if(u===null||dist[k]<dist[u])u=k;Q.delete(u);if(u===t)break;for(const v of G.adj[u]){const nd=dist[u]+D(G.p[u],G.p[v]);if(nd<dist[v]){dist[v]=nd;prev[v]=u}}}
  const seq=[];for(let k=t;k;k=prev[k]){seq.unshift(G.p[k]);if(k===s)break}
  const pts=[from,...seq,to].filter((p,i,a)=>!i||D(p,a[i-1])>1);let len=0;for(let i=1;i<pts.length;i++)len+=D(pts[i-1],pts[i]);return{pts,len}}
-let evOnly=false;try{evOnly=localStorage.getItem('dj-ev')==='1'}catch(e){}
+let evOnly=false;/* '엘리베이터로만 안내' 기능은 뺐어요 */
 const isEv=L=>/엘리베이터/.test(L.k)&&!/계단|에스컬/.test(L.k);
 function floorChain(a,b){if(a===b)return[];return chainBy(a,b,evOnly?isEv:L=>!isEv(L))||(evOnly?null:chainBy(a,b,()=>true))}
 function chainBy(a,b,ok){const q=[[a,[]]],seen=new Set([a]);while(q.length){const[f,ch]=q.shift();for(const L of LINKS.filter(ok))for(const[x,y]of[[L.a,L.b],[L.b,L.a]])if(x[0]===f&&!seen.has(y[0])){const n=[...ch,{from:x,to:y,k:L.k}];if(y[0]===b)return n;seen.add(y[0]);q.push([y[0],n])}}return null}
@@ -885,7 +961,7 @@ function renderHome(){const el=$('#homebody');
  if(goal&&follow){renderFollow();syncBack();return}
  if(goal){renderRoute();syncBack();return}
  if(sub){renderSub();syncBack();return}
- el.innerHTML=`${evBox()}
+ el.innerHTML=`
  <form class="search dsearch" id="dsf" role="search"><input id="dq" type="search" placeholder="어디로 갈까요?" aria-label="목적지 검색" autocomplete="off"><button type="submit" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
  <div class="dchips" id="dchips">${CATS2.slice(0,7).map(c=>`<button type="button" data-cat="${c[0]}">${c[1]} ${c[0]}</button>`).join('')}</div>
  <ul class="dres" id="dres"></ul>
@@ -913,6 +989,14 @@ function searchDest(t){t=t.trim().replace(/\s/g,'');const el=$('#dres');if(!t){e
  if(here)r.sort((x,y)=>(x.f===here.fl?0:1)-(y.f===here.fl?0:1)||fnum(x.f)-fnum(y.f));
  const head=cat&&r.length?`<li class="dhead">${cat[1]} '${esc(cat[0])}' 파는 곳 ${r.length}곳</li>`:'';
  el.innerHTML=head+(r.slice(0,cat?20:8).map(d=>`<li><button type="button" data-go="${d.f}|${d.id}"><span class="fl">${esc(FLN(d.f))}</span><span class="dn">${esc(d.n)}${d.tags&&cat?`<small>${esc(d.tags.split(' ').join(' · '))}</small>`:''}</span></button></li>`).join('')||'<li class="none">찾는 곳이 없어요. 다른 이름으로 검색해 보세요.</li>')}
+/* 층이 바뀌는 길은 지도 한 장으로 보여주고, '도착했어요'를 누르면 다음 구간으로 넘어가요 */
+function legShow(P){return P.legs.map((l,i)=>i).filter(i=>i===0||i===P.legs.length-1||P.legs[i].w.len>60)}
+function legBoxHTML(P){const S=legShow(P);if(goal.li===undefined||!S.includes(goal.li))goal.li=S[0];const k=S.indexOf(goal.li),i=goal.li,l=P.legs[i],last=i===P.legs.length-1,n=S.length;
+ const next=!last&&n>1?P.legs[S[k+1]]:null;
+ return `<section class="leg one">${n>1?`<div class="legnav-h"><span class="lno">${k+1}</span><b>${esc(FLN(l.fl))}${last?' · 도착지까지':` · ${esc(l.link.k)}까지`}</b><span class="legcnt">${k+1} / ${n}</span></div><div class="legdots">${S.map((x,j)=>`<i class="${j<k?'done':j===k?'on':''}"></i>`).join('')}</div>`:''}
+ <div class="plan crop" data-leg="${i}">${planSVG(l.fl,{path:l.w.pts,startHere:i===0,dest:l.dest,via:l.via,crop:l.w.pts,mid:!last,extra:`<g class="me" id="ld-${i}" style="display:none"><circle r="40" class="pulse"/><circle r="19"/></g>`})}</div>
+ ${n>1?`<div class="legbtns">${k>0?`<button type="button" class="legprev" data-legprev>‹ 이전</button>`:''}${next?`<button type="button" class="legnext" data-legnext>도착했어요 · ${esc(l.link.k)} 타고 ${esc(jRo(FLN(next.fl)))} ›</button>`:''}</div>`:''}</section>`}
+function renderLegBox(){const b=$('#legbox');if(b&&goal&&goal.plan)b.innerHTML=legBoxHTML(goal.plan)}
 function renderRoute(){const el=$('#homebody'),P=goal.plan;
  if(!P){el.innerHTML=`${hereBox()}<div class="box"><p>${evOnly?'엘리베이터만으로는 갈 수 없는 곳이에요. (2층 성심당 등) 엘리베이터 안내를 끄거나 역 직원에게 도움을 요청하세요.':'경로를 찾지 못했어요.'}</p><button class="mini" data-back>다시 고르기</button></div>`;return}
  /* 경찰청 횡단보행속도 기준(평균 성인): 1m/s. 층 이동은 1번에 약 40초 */
@@ -927,7 +1011,7 @@ function renderRoute(){const el=$('#homebody'),P=goal.plan;
    <div class="tkt-m"><span>약 ${mins}분</span><i></i><small>${meters(P.len)}m${P.legs.length>1?` · 층 이동 ${P.legs.length-1}번`:''}</small></div>
    <div class="tkt-s r"><small>도착</small><b>${esc(P.dest.n)}</b><em>${arrTxt.replace(' 도착','')}</em></div></div></div>
  <div id="livebox"><button type="button" class="livebtn" data-live>${ic('pin',22)} 실시간 안내 시작</button></div>
- ${P.legs.map((l,i)=>({l,i})).filter(({l,i})=>i===0||i===P.legs.length-1||l.w.len>60).map(({l,i},k,arr)=>{const last=i===P.legs.length-1;return `<section class="leg">${arr.length>1?`<h3><span class="lno">${k+1}</span>${esc(FLN(l.fl))}${last?'':` · ${esc(l.link.k)}까지`}</h3>`:''}<div class="plan crop" data-leg="${i}">${planSVG(l.fl,{path:l.w.pts,startHere:i===0,dest:l.dest,via:l.via,crop:l.w.pts,mid:!last,extra:`<g class="me" id="ld-${i}" style="display:none"><circle r="40" class="pulse"/><circle r="19"/></g>`})}</div></section>`}).join('')}
+ <div id="legbox">${legBoxHTML(P)}</div>
  <details class="rsdet"><summary>📝 글로 된 길 안내 보기 <span>${steps.length}단계</span></summary><ol class="rsteps">${steps.map(s=>`<li class="${s.move?'mv':''}${s.end?' end':''}">${s.t}</li>`).join('')}</ol></details>
  ${goal.d&&goal.d.out?`<button type="button" class="outbtn" data-out="${goal.d.out}">${ic('pin',20)} 밖으로 나가서 주변 지도에서 보기</button>`:''}
  <small class="note">걸리는 시간은 경찰청 보행속도 기준(성인 평균, 1초에 1m)으로 계산한 추정값이에요. 층 이동은 1번에 약 40초로 잡았어요.</small>`;
@@ -940,6 +1024,8 @@ $('#homebody').addEventListener('click',e=>{const t=e.target.closest('button,[da
  if(t.id==='chg'){here=null;goal=null;pickOpen=null;sub=null;follow=null;if(location.hash==='#home')route();else location.hash='home';return}
  if(t.dataset.sub){sub=t.dataset.sub;pushApp('sub');renderHome();$('#v-home').scrollTop=0;return}
  if(t.hasAttribute('data-back')){if(depth>0)history.back();else{if(goal)goal=null;else sub=null;follow=null;renderHome()}return}
+ if(t.hasAttribute('data-legnext')){const S=legShow(goal.plan);goal.li=S[Math.min(S.indexOf(goal.li)+1,S.length-1)];renderLegBox();$('#legbox').scrollIntoView({block:'start',behavior:'smooth'});return}
+ if(t.hasAttribute('data-legprev')){const S=legShow(goal.plan);goal.li=S[Math.max(S.indexOf(goal.li)-1,0)];renderLegBox();return}
  if(t.hasAttribute('data-fstart')){startFollow();return}
  if(t.hasAttribute('data-fnext')){follow.i=Math.min(follow.i+1,follow.steps.length-1);renderFollow();syncBack();$('#v-home').scrollTop=0;return}
  if(t.hasAttribute('data-fprev')){mePrev=null;follow.i=Math.max(0,follow.i-1);renderFollow();$('#v-home').scrollTop=0;return}
@@ -1039,6 +1125,7 @@ function liveRender(){const box=$('#livebox');if(!box||!live)return;const P=goal
  const cal=live.off===null&&live.head!==null&&live.sensor;
  box.innerHTML=`<div class="live"><p class="lt">${t}</p><p class="ls">${s} · ${FLN(leg.fl)}${live.gpsAcc!=null?(live.gpsOut?' · GPS: 대전역 밖이에요':live.gpsAcc<=GEO.maxAcc?` · GPS ±${live.gpsAcc}m`:` · GPS 오차 큼(±${live.gpsAcc}m), 걸음으로 추적`):''}${!live.sensor?' · 동작 센서 권한이 없어요':live.head===null?' · 나침반 없이 경로를 따라 안내해요':cal?' · 방향 맞추는 중(경로대로 몇 걸음 걸어 주세요)':''}</p>
   <div class="lbtns"><button type="button" class="q" data-lend>${live.done?'안내 마치기':'안내 끄기'}</button></div></div>`;
+ if(!document.querySelector(`.plan[data-leg="${live.leg}"]`)&&legShow(P).includes(live.leg)){goal.li=live.leg;renderLegBox()}
  const pl=document.querySelector(`.plan[data-leg="${live.leg}"]`);
  document.querySelectorAll('.plan[data-leg]').forEach(x=>{if(x!==pl&&x.dataset.live){x.innerHTML=x.dataset.orig;delete x.dataset.live}});
  if(pl){if(!pl.dataset.live){pl.dataset.orig=pl.innerHTML;pl.dataset.live=1;pl.scrollIntoView({block:'center',behavior:'smooth'})}
@@ -1099,16 +1186,36 @@ const me=LINE1.findIndex(s=>s[1]==='me');
 $('#line1').innerHTML=LINE1.map((s,i)=>{const d=Math.abs(i-me),hint=s[1]&&s[1]!=='me';return `<li class="${s[1]==='me'?'me':''}${!hint&&d>2&&s[1]!=='me'?' dim':''}"><span>${esc(s[0])}${hint?`<em>${esc(s[1])}</em>`:''}</span><span class="n">${s[1]==='me'?'현재 역':d+'정거장'}</span></li>`}).join('');
 $('#more').onclick=()=>{const w=$('#l1wrap'),on=w.classList.toggle('all');$('#more').textContent=on?'주요 역만 보기':'전체 역 보기'};
 $('#bus').innerHTML=BUS.map(b=>`<tr><td>${b[0]}</td><td>${esc(b[1])}</td></tr>`).join('');
-$('#park').innerHTML=PARK.map(p=>`<tr><td>${esc(p[0])}</td><td class="n">${typeof p[1]==='number'?p[1]+'면':'—'}</td><td>${esc(p[2])}</td></tr>`).join('');
+/* 주차장 빈자리: 지금은 시범 화면(예시 숫자). 실제 API를 붙이면 pkData()만 바꾸면 돼요. */
+function pkData(){const h=new Date().getHours(),busy=h>=7&&h<=10||h>=17&&h<=20?.85:h>=11&&h<=16?.65:.35;
+ return PARK.map((p,i)=>{const occ=Math.min(.99,Math.max(.1,busy+((i*37+new Date().getMinutes())%17-8)/100));return Math.round(p[1]*(1-occ))})}
+function renderPark(){const free=pkData(),n=new Date();
+ $('#pktime').textContent=`업데이트 ${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')} 기준 (예시)`;
+ $('#park').innerHTML=PARK.map((p,i)=>{const f=free[i],r=f/p[1],st=r>.3?['여유','ok']:r>.1?['보통','mid']:['혼잡','full'];
+  return `<div class="pkc"><div class="pkt"><b>🅿️ ${esc(p[0])}</b><span class="pkst ${st[1]}">${st[0]}</span></div><div class="pkn"><strong>${f}</strong><span>/ ${p[1]}면 빈자리</span></div><div class="pkbar"><i class="${st[1]}" style="width:${Math.round((1-r)*100)}%"></i></div><div class="pkd"><span>${esc(p[2])}</span><button type="button" class="mini" data-pkmap="${p[3]}">🗺️ 위치</button></div></div>`}).join('')}
+renderPark();$('#pkref').onclick=renderPark;
+$('#park').addEventListener('click',e=>{const b=e.target.closest('[data-pkmap]');if(!b)return;cat='all';term='';$('#q').value='';location.hash='map';route();fitted=true;requestAnimationFrame(()=>{fit();open(b.dataset.pkmap)})});
 $('#etc').innerHTML=ETC.map(e=>`<dt>${esc(e[0])}</dt><dd>${esc(e[1])}</dd>`).join('');
-/* ===== 관광 코스 ===== */
-let cid=COURSES[0].id;
-function renderTour(){const C=COURSES.find(c=>c.id===cid);const [mode,dur]=C.s.split(' · ');
- $('#ctabs').innerHTML=COURSES.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${c.id===cid}"><span class="ce">${c.e}</span><b>${esc(c.n)}</b><span>${esc(c.s)}</span></button>`).join('');
- $('#csum').innerHTML=`<div class="cstat"><div><small>⏱ 걸리는 시간</small><b>${esc(dur)}</b></div><div><small>🧭 이동</small><b>${esc(mode)}</b></div><div><small>📍 들르는 곳</small><b>${C.steps.length}곳</b></div></div><p class="csum">${C.e} ${esc(C.sum)}</p>`;
- $('#steps').innerHTML=C.steps.map((s,i)=>`${i?`<li class="cmove">↓ ${esc(s[4])}</li>`:''}<li class="cstop"><div class="chead"><span class="cnum">${i+1}</span><span class="cem">${s[5]||'📍'}</span><span class="ctm">${esc(s[0])}</span></div><b>${esc(s[1])}</b><p>${esc(s[2])}</p>${s[3]?`<button type="button" class="mini" data-go="${s[3]}">🗺️ 지도에서 보기</button>`:`<a class="mini" href="https://map.kakao.com/?q=${encodeURIComponent(s[1]+' 대전')}" target="_blank" rel="noopener">🔗 카카오맵에서 보기</a>`}</li>`).join('')}
-$('#ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cid=b.dataset.c;renderTour()}});
-$('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;cat='all';term='';$('#q').value='';location.hash='map';route();fitted=true;requestAnimationFrame(()=>{fit();open(b.dataset.go)})});
+/* ===== 관광 코스: 여행 노선 ===== */
+let tsel=null,tfil='전체';
+function renderTour(){const el=$('#tourbody');
+ if(tsel){const C=COURSES.find(c=>c.id===tsel),[mode,dur]=C.s.split(' · ');
+  el.innerHTML=`<button type="button" class="back" data-tback>‹ 여행 노선 목록</button>
+  <div class="tdhead" style="--lc:${C.col}"><span class="tdtag">${esc(C.tag)} 노선</span><div class="tdtitle"><span>${C.e}</span><h2>${esc(C.n)}</h2></div><p>${esc(C.sum)}</p>
+   <div class="tdstat"><span>⏱ ${esc(dur)}</span><span>🧭 ${esc(mode)}</span><span>📍 ${C.steps.length}곳</span></div></div>
+  <h3 class="sec">🗺️ 노선도</h3>
+  <ol class="tline" style="--lc:${C.col}">${C.steps.map((t,i)=>`<li class="tst${i===0?' first':''}${i===C.steps.length-1?' last':''}"><time>${esc(t[0])}</time><i></i><div class="tbody"><b>${t[5]||'📍'} ${esc(t[1])}</b><p>${esc(t[2])}</p>${t[3]?`<button type="button" class="mini" data-go="${t[3]}">🗺️ 지도에서 보기</button>`:`<a class="mini" href="https://map.kakao.com/?q=${encodeURIComponent(t[1].split(' · ')[0]+' 대전')}" target="_blank" rel="noopener">🔗 카카오맵</a>`}</div></li>${i<C.steps.length-1?`<li class="tmv"><span>${esc(C.steps[i+1][4])}</span></li>`:''}`).join('')}</ol>
+  <small class="note">장소는 대전시 공식 관광사이트 '대전관광' 추천코스를 바탕으로 골랐어요. 시간은 예시예요. 운영시간·휴무일은 방문 전에 확인하세요.</small>`;return}
+ const tags=['전체',...new Set(COURSES.map(c=>c.tag))],list=COURSES.filter(c=>tfil==='전체'||c.tag===tfil);
+ el.innerHTML=`<div class="thero"><small>🚉 대전역 출발</small><h2>대중교통을 활용한<br>대전 여행 노선</h2><p>대전역에서 지하철·버스·도보로만 갈 수 있는 곳을 모았어요. 테마를 골라 노선을 타 보세요.</p></div>
+ <div class="dchips tchips">${tags.map(t=>`<button type="button" data-tf="${esc(t)}" aria-pressed="${t===tfil}">${esc(t)}</button>`).join('')}</div>
+ <div class="tcards">${list.map(c=>{const st=c.steps.filter(x=>!/대전역/.test(x[1]));return `<button type="button" class="tcard" data-tc="${c.id}" style="--lc:${c.col}"><div class="tctop"><span class="tce">${c.e}</span><span class="tct"><small>${esc(c.tag)}</small><b>${esc(c.n)}</b><em>${esc(c.s)}</em></span><span class="tgo">›</span></div><div class="tcline">${st.slice(0,3).map(x=>`<span><i></i>${esc(x[1].split(' · ')[0])}</span>`).join('')}${st.length>3?`<span class="tmore">+${st.length-3}</span>`:''}</div></button>`}).join('')}</div>
+ <small class="note">장소 출처: 대전시 공식 관광사이트 '대전관광' 추천코스</small>`}
+$('#tourbody').addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.tf){tfil=t.dataset.tf;renderTour();return}
+ if(t.dataset.tc){tsel=t.dataset.tc;renderTour();$('#v-tour').scrollTop=0;return}
+ if(t.hasAttribute('data-tback')){tsel=null;renderTour();return}
+ if(t.dataset.go){cat='all';term='';$('#q').value='';location.hash='map';route();fitted=true;requestAnimationFrame(()=>{fit();open(t.dataset.go)})}});
 render();renderStation();renderTour();route();
 window.__dbg={get follow(){return follow}};
 }

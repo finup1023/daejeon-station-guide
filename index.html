@@ -3465,13 +3465,13 @@ function legBoxHTML(P){const S=legShow(P);if(goal.li===undefined||!S.includes(go
  ${n>1?`<div class="legbtns">${k>0?`<button type="button" class="legprev" data-legprev>‹ 이전</button>`:''}${next?`<button type="button" class="legnext" data-legnext>도착했어요 · ${esc(l.link.k)} 타고 ${esc(jRo(FLN(next.fl)))} ›</button>`:''}</div>`:''}</section>`}
 function renderLegBox(){const b=$('#legbox');if(b&&goal&&goal.plan)b.innerHTML=legBoxHTML(goal.plan)}
 function renderRoute(){const el=$('#homebody'),P=goal.plan;
- if(!P){el.innerHTML=`${hereBox()}<div class="box"><p>${evOnly?'엘리베이터만으로는 갈 수 없는 곳이에요. (2층 성심당 등) 엘리베이터 안내를 끄거나 역 직원에게 도움을 요청하세요.':'경로를 찾지 못했어요.'}</p><button class="mini" data-back>다시 고르기</button></div>`;return}
+ if(!P){el.innerHTML=`${hereBox()}<div class="box"><p>${evOnly?'엘리베이터만으로는 갈 수 없는 곳이에요. (2층 성심당 등) 엘리베이터 안내를 끄거나 역 직원에게 도움을 요청하세요.':'경로를 찾지 못했어요.'}</p>${goal&&goal.fid?`<button type="button" class="evt" data-evre aria-pressed="${evOnly}" style="margin:12px 0">${ic('elev',24)}<span><b>엘리베이터로만 안내</b><small></small></span><i></i></button>`:''}<button class="mini" data-back>다시 고르기</button></div>`;return}
  /* 경찰청 횡단보행속도 기준(평균 성인): 1m/s. 층 이동은 1번에 약 40초 */
  const spd=1.0,secs=meters(P.len)/spd+(P.legs.length-1)*40,mins=Math.max(1,Math.round(secs/60));
  const arr=new Date(Date.now()+secs*1000),hh=arr.getHours(),arrTxt=`${String(hh).padStart(2,'0')}:${String(arr.getMinutes()).padStart(2,'0')} 도착`,nw=new Date(),nowTxt=`${String(nw.getHours()).padStart(2,'0')}:${String(nw.getMinutes()).padStart(2,'0')}`;
  const steps=[];P.legs.forEach((l,i)=>{steps.push({t:`${FLN(l.fl)}에서 <b>${esc(l.to)}</b> 쪽으로 약 ${meters(l.w.len)}m 걸어가세요.`,leg:i});
-  if(l.link){const up=fnum(l.link.to[0])>fnum(l.fl);steps.push({t:`<b>${esc(jRo(l.link.k))}</b> ${up?FLN(l.link.to[0])+'에 올라가세요':jRo(FLN(l.link.to[0]))+' 내려가세요'}.`,move:1})}});
- steps.push({t:`<b>${esc(P.dest.n)}</b> 도착${goal.d&&goal.d.note?` · ${esc(goal.d.note)}`:''}`,end:1});
+  if(l.link){const up=fnum(l.link.to[0])>fnum(l.fl);steps.push({t:`<b>${esc(jRo(l.link.k))}</b> ${up?FLN(l.link.to[0])+'에 올라가세요':jRo(FLN(l.link.to[0]))+' 내려가세요'}.`,move:1,leg:i})}});
+ steps.push({t:`<b>${esc(P.dest.n)}</b> 도착${goal.d&&goal.d.note?` · ${esc(goal.d.note)}`:''}`,end:1,leg:P.legs.length-1});
  const hasEsc=P.legs.some(l=>l.link&&l.link.k==='에스컬레이터')||P.dest.k==='plat'||(here&&/홈|승강장/.test(here.n||''));
  el.innerHTML=`<button type="button" class="back" data-back>‹ 다른 곳 고르기</button>${hasEsc?`<div class="escwarn" role="alert"><span class="ewi" aria-hidden="true">!</span><div><b>에스컬레이터 안전 주의</b><p>손잡이를 꼭 잡고, 걷거나 뛰지 마세요. 큰 짐·유모차·휠체어는 엘리베이터를 이용하세요.</p></div></div>`:''}
  <div class="tkt"><div class="tkt-h"><span>콕길 길안내</span><span>${FLN(here.fl)} → ${FLN(P.legs[P.legs.length-1].fl)}</span></div>
@@ -3479,23 +3479,24 @@ function renderRoute(){const el=$('#homebody'),P=goal.plan;
    <div class="tkt-m"><span>약 ${mins}분</span><i></i><small>${meters(P.len)}m${P.legs.length>1?` · 층 이동 ${P.legs.length-1}번`:''}</small></div>
    <div class="tkt-s r"><small>도착</small><b>${esc(P.dest.n)}</b><em>${arrTxt.replace(' 도착','')}</em></div></div></div>
  <div id="livebox"><button type="button" class="livebtn" data-live>${ic('pin',22)} 실시간 안내 시작</button></div>
- <div class="ractions"><button type="button" data-say aria-pressed="false">${ic('sound',18)} <span class="sl">소리로 듣기</span></button><button type="button" data-share>${ic('share',18)} 공유</button></div>
+ <div class="ractions"><button type="button" data-say aria-pressed="${rvOn}">${ic('sound',18)} <span class="sl">${rvOn?'음성 끄기':'단계별 음성 안내'}</span></button><button type="button" data-share>${ic('share',18)} 공유</button></div>
  <div id="legbox">${legBoxHTML(P)}</div>
- <details class="rsdet"><summary>글로 된 길 안내 보기 <span>${steps.length}단계</span></summary><ol class="rsteps">${steps.map(s=>`<li class="${s.move?'mv':''}${s.end?' end':''}">${s.t}</li>`).join('')}</ol></details>
+ <details class="rsdet"><summary>글로 된 길 안내 보기 <span>${steps.length}단계</span></summary><ol class="rsteps">${steps.map(s=>`<li class="${s.move?'mv':''}${s.end?' end':''}" data-leg="${s.leg}">${s.t}</li>`).join('')}</ol></details>
  ${goal.d&&goal.d.out?`<button type="button" class="outbtn" data-out="${goal.d.out}">${ic('pin',20)} 밖으로 나가서 주변 지도에서 보기</button>`:''}
  <small class="note">예상 시간은 성인 평균 걸음(초당 1m) 기준이에요.</small>`;
  if(live)requestAnimationFrame(liveRender);
  el.querySelectorAll('.plan.wide').forEach(pl=>{const i=+pl.dataset.leg,pts=P.legs[i].w.pts,cx=pts.reduce((a,p)=>a+p[0],0)/pts.length;requestAnimationFrame(()=>{pl.scrollLeft=Math.max(0,(cx+120)/1240*pl.scrollWidth-pl.clientWidth/2)})})}
-function go(f,id,d){liveStop();goal={plan:plan(here,f,id),d,fid:[f,id]};try{addRecent(f,id,goal.plan&&goal.plan.dest.n)}catch(e){}follow=null;pickOpen=null;pushApp('route');renderHome();$('#v-home').scrollTop=0}
+function go(f,id,d){liveStop();try{speechSynthesis.cancel()}catch(e){}rvOn=!!voiceOn;if(rvOn)setTimeout(()=>{if(rvOn&&goal&&goal.plan)sayLeg()},450);goal={plan:plan(here,f,id),d,fid:[f,id]};try{addRecent(f,id,goal.plan&&goal.plan.dest.n)}catch(e){}follow=null;pickOpen=null;pushApp('route');renderHome();$('#v-home').scrollTop=0}
 $('#homebody').addEventListener('click',e=>{const t=e.target.closest('button,[data-back]');if(!t)return;
  if(t.dataset.q){location.hash=t.dataset.q;return}
  if(t.id==='evt'){evOnly=!evOnly;try{localStorage.setItem('dj-ev',evOnly?'1':'0')}catch(e){}renderHome();return}
  if(t.id==='chg'){here=null;goal=null;pickOpen=null;sub=null;follow=null;if(location.hash==='#home')route();else location.hash='home';return}
  if(t.dataset.sub){sub=t.dataset.sub;pushApp('sub');renderHome();$('#v-home').scrollTop=0;return}
- if(t.hasAttribute('data-back')){if(depth>0)history.back();else{if(goal)goal=null;else sub=null;follow=null;renderHome()}return}
- if(t.hasAttribute('data-legnext')){const S=legShow(goal.plan);goal.li=S[Math.min(S.indexOf(goal.li)+1,S.length-1)];renderLegBox();$('#legbox').scrollIntoView({block:'start',behavior:'smooth'});return}
- if(t.hasAttribute('data-legprev')){const S=legShow(goal.plan);goal.li=S[Math.max(S.indexOf(goal.li)-1,0)];renderLegBox();return}
- if(t.hasAttribute('data-say')){say([...document.querySelectorAll('.rsteps li')].map(x=>(x.innerText||x.textContent).trim().replace(/[.。]?$/,'.')).join(' '),true);return}
+ if(t.hasAttribute('data-back')){rvOn=false;try{speechSynthesis.cancel()}catch(e){}if(depth>0)history.back();else{if(goal)goal=null;else sub=null;follow=null;renderHome()}return}
+ if(t.hasAttribute('data-legnext')){const S=legShow(goal.plan);goal.li=S[Math.min(S.indexOf(goal.li)+1,S.length-1)];renderLegBox();if(rvOn)sayLeg();$('#legbox').scrollIntoView({block:'start',behavior:'smooth'});return}
+ if(t.hasAttribute('data-legprev')){const S=legShow(goal.plan);goal.li=S[Math.max(S.indexOf(goal.li)-1,0)];renderLegBox();if(rvOn)sayLeg();return}
+ if(t.hasAttribute('data-evre')){evOnly=!evOnly;try{localStorage.setItem('dj-ev',evOnly?'1':'0')}catch(e){}const fd=goal.fid,dd=goal.d;go(fd[0],fd[1],dd);return}
+ if(t.hasAttribute('data-say')){rvOn=!rvOn;if(rvOn)sayLeg();else{try{speechSynthesis.cancel()}catch(e){}}sayUI(rvOn);return}
  if(t.hasAttribute('data-fav')){const on=toggleFav(goal.fid[0],goal.fid[1],goal.plan.dest.n);t.setAttribute('aria-pressed',on);toast(on?'즐겨찾기에 넣었어요':'즐겨찾기에서 뺐어요');return}
  if(t.hasAttribute('data-share')){shareHere();return}
  if(t.hasAttribute('data-fstart')){startFollow();return}
@@ -3506,7 +3507,7 @@ $('#homebody').addEventListener('click',e=>{const t=e.target.closest('button,[da
  if(t.dataset.go){const[f,id]=t.dataset.go.split('|');go(f,id,null);return}
  if(t.dataset.d!==undefined){const d=DEST[+t.dataset.d];
   if(d.pick){sub='plat';pushApp('sub');renderHome();$('#v-home').scrollTop=0;return}
-  if(d.near){const p=nearestOf(here,d.near);goal={plan:p,d};follow=null;pickOpen=null;pushApp('route');renderHome();$('#v-home').scrollTop=0;return}
+  if(d.near){const p=nearestOf(here,d.near);goal={plan:p,d};try{speechSynthesis.cancel()}catch(e){}rvOn=!!voiceOn;if(rvOn)setTimeout(()=>{if(rvOn&&goal&&goal.plan)sayLeg()},450);follow=null;pickOpen=null;pushApp('route');renderHome();$('#v-home').scrollTop=0;return}
   go(d.to[0],d.to[1],d)}});
 /* ===== 단계별 따라가기 ===== */
 const jong=w=>{const z=String(w).trim().slice(-1),cm={'①':8,'③':16,'⑥':1,'⑦':8,'⑧':8,'②':0,'④':0,'⑤':0,'⑨':0};if(z in cm)return cm[z];const c=z.charCodeAt(0);if(c>=0xAC00&&c<=0xD7A3)return(c-0xAC00)%28;return /[0136789]$/.test(w)?1:0};
@@ -3676,6 +3677,7 @@ $('#qrbody').addEventListener('click',async e=>{const b=e.target.closest('[data-
  Object.assign(DICT,{"엘리베이터로만 안내해요": ["Elevator-only routes on", "仅电梯路线已开启", "エレベーターのみで案内します"], "계단·에스컬레이터도 함께 안내해요": ["Stairs and escalators included", "将包含楼梯和自动扶梯", "階段・エスカレーターも含めて案内します"]});
  Object.assign(DICT,{"도움 연락처 · 위치 공유 · 설정": ["Help · Share location · Settings", "求助电话 · 分享位置 · 设置", "問い合わせ · 位置共有 · 設定"]});
  Object.assign(DICT,{"도움 연락처, 위치 공유, 설정을 모았어요.": ["Help contacts, location sharing and settings.", "汇集了求助电话、位置分享和设置。", "問い合わせ先、位置共有、設定をまとめました。"]});
+ Object.assign(DICT,{"단계별 음성 안내": ["Voice guide", "分步语音", "音声で案内"], "음성 끄기": ["Voice off", "关闭语音", "音声オフ"]});
  Object.assign(DICT,{"큰글씨":["Big text","大字","大文字"],"확대":["Zoom in","放大","拡大"],"축소 (전체)":["Zoom out (all)","缩小(全部)","縮小(全体)"],"엘리베이터로만 안내":["Elevator-only route","仅电梯路线","エレベーターのみ案内"],"QR 붙이는 분께":["For QR installers","QR张贴人员须知","QR設置担当の方へ"],"여기서 출발":["Start here","从这里出发","ここから出発"],"주소 복사":["Copy link","复制链接","リンクをコピー"],"요금":["Fees","费用","料金"],"실제 빈자리 확인":["Check real availability","查看实际空位","実際の空き確認"]});
  PAT.push(["^(\\d+)층 · (.+)$",["$1F · $2","$1层 · $2","$1階 · $2"]]);
  Object.assign(DICT,{"두 손가락으로 벌리거나 두 번 톡톡, 또는 + 버튼으로 크게 볼 수 있어요.":["Pinch, double-tap or press + to zoom in.","双指张开、双击或按 + 放大查看。","2本指で広げるか、ダブルタップ、または + ボタンで拡大できます。"],"끌어서 옮기고, 「전체」를 누르면 처음 크기로 돌아가요.":["Drag to move. Press “All” to reset.","拖动移动，按“全部”恢复原始大小。","ドラッグで移動、「すべて」で元の大きさに戻ります。"],"받은 자료(대전역사 3층 평면도, 층별 피난안내도, 3층 매장 위치도)를 바탕으로 다시 그린 안내도예요. 매장은 바뀔 수 있으니 현장에서 확인하세요.":["Redrawn from the 3F floor plan, evacuation maps and the 3F shop map. Shops may change, so check on site.","根据3层平面图、各层疏散图和3层店铺位置图重新绘制。店铺可能变动，请以现场为准。","3階平面図・各階避難案内図・3階店舗位置図をもとに描き直した案内図です。店舗は変わることがあるので現地で確認してください。"]});
@@ -3774,8 +3776,14 @@ function xsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.pa
 function toast(t){const e=$('#xtoast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)}
 /* 음성 안내 */
 let voiceOn=xsGet('dj-voice',false);
-let sayBtn=null;
-function sayUI(on){document.querySelectorAll('[data-say]').forEach(b=>{b.setAttribute('aria-pressed',on);const l=b.querySelector('.sl');if(l)l.textContent=on?'멈추기':'소리로 듣기'})}
+let sayBtn=null,rvOn=false;
+function sayLeg(){if(!goal||!goal.plan)return;const S=legShow(goal.plan),li=goal.li===undefined?S[0]:goal.li,k=Math.max(0,S.indexOf(li)),nx=S[k+1];
+ /* 이 단계에 해당하는 구간: 지금 구간부터 다음 표시 구간 전까지 */
+ const legs=[];for(let i=li;i<(nx===undefined?goal.plan.legs.length:nx);i++)legs.push(i);
+ const tx=[...document.querySelectorAll('.rsteps li')].filter(x=>legs.includes(+x.dataset.leg)).map(x=>(x.textContent||'').trim().replace(/[.。]?$/,'.')).join(' ');
+ const pre=S.length>1?({en:'Step '+(k+1)+'. ','zh-CN':'第'+(k+1)+'步。',ja:'ステップ'+(k+1)+'。'}[curLang()]||(k+1)+'단계. '):'';
+ say(pre+tx)}
+function sayUI(on){on=rvOn;document.querySelectorAll('[data-say]').forEach(b=>{b.setAttribute('aria-pressed',on);const l=b.querySelector('.sl');if(l)l.textContent=on?'음성 끄기':'단계별 음성 안내'})}
 function curLang(){try{return localStorage.getItem('dj-lang')||'ko'}catch(e){return'ko'}}
 function say(t,fromBtn){
  const ss=window.speechSynthesis;

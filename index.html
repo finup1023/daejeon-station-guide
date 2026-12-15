@@ -116,7 +116,7 @@ dl.kv dt{color:var(--sub)}dl.kv dd{margin:0}
 .floors button b{display:block;font-size:18px}.floors button span{display:block;font-size:12px;font-weight:500;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .floors button[aria-pressed=true]{background:var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .floors button[aria-pressed=true] b{color:var(--acc)}
-.plan{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:4px;overflow-x:auto}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px;overflow-x:auto}
 .plan svg{display:block;width:100%;height:auto}
 .plan svg{min-width:810px}.plan.wide svg{min-width:960px}.plan.crop svg{min-width:0;max-height:52vh;margin:0 auto}
 .hint{font-size:15px;color:var(--sub);margin:6px 2px 0}
@@ -423,7 +423,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .me circle{fill:#2f7bff;stroke:#fff;stroke-width:6}.me .pulse{fill:rgba(47,123,255,.3);stroke:none}
 .me text{fill:#2f7bff;font-weight:900;paint-order:stroke;stroke:var(--bg);stroke-width:7}
 @media(prefers-reduced-motion:reduce){.me,.fbar i{transition:none}}
-.blk{fill:url(#hatch)}.walkS{fill:#fff;stroke:#27303d;stroke-width:8;stroke-linejoin:round}.walkF{fill:#fff;stroke:none}.walkt{fill:#4a6aa5;font-weight:900}.routing .walkt{display:none}.blkt{fill:#7a828c;font-weight:900}
+.blk{fill:#fff}.walkS{fill:#fff;stroke:#27303d;stroke-width:8;stroke-linejoin:round}.walkF{fill:#fff;stroke:none}.walkt{fill:#4a6aa5;font-weight:900}.routing .walkt{display:none}.blkt{fill:#7a828c;font-weight:900}
 .wall{fill:none;stroke:#8a929c;stroke-width:5;stroke-linecap:square}
 .gate{cursor:pointer;outline:none}.gate rect{fill:#1f9a6b;stroke:#fff;stroke-width:3}.gate path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .gate text{fill:#0f6545;font-weight:900;paint-order:stroke;stroke:var(--soft);stroke-width:7}
@@ -447,7 +447,7 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 @media(prefers-reduced-motion:no-preference){.pin.on i{animation:pop .35s ease}@keyframes pop{0%{transform:rotate(-45deg) scale(.6)}100%{transform:rotate(-45deg) scale(1)}}}
 
 /* ===== 추가 기능 (시안) ===== */
-.xgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.xgrid .xcard{padding:14px 10px;align-items:center;text-align:center}.xgrid .xcard b{font-size:16px}.xgrid .xcard small{font-size:12px}
 .xcard{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:14px;background:#fff;border:1px solid #e1e6ef;color:var(--ink);text-decoration:none;text-align:left;font:inherit;cursor:pointer}
 .xcard .xe{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--acc2);color:var(--acc);margin-bottom:6px}.xcard b{font-size:17px}.xcard small{font-size:13px;color:var(--sub);line-height:1.35}
 .xbox{background:#fff;border:1px solid #e1e6ef;border-radius:16px;padding:16px;margin-bottom:12px}
@@ -592,36 +592,27 @@ html[data-theme=dark] img{filter:invert(1) hue-rotate(180deg)}
 <section class="view page" id="v-more"><div class="wrap">
  <a class="back" href="#home">‹ 길찾기로</a>
  <h2 class="t">편의 기능</h2>
- <p class="lead">열차 시간, 도움 연락처, 설정을 모았어요.</p>
+ <p class="lead">도움 연락처, 위치 공유, 설정을 모았어요.</p>
  <div class="xgrid">
-  <a class="xcard" href="#train"><span class="xe" data-ic="train"></span><b>열차·타는 곳</b><small>타는 곳 · 남은 시간</small></a>
+  
   <a class="xcard" href="#help"><span class="xe" data-ic="phone"></span><b>도움 연락처</b><small>고객센터 · 유실물 · 긴급</small></a>
   <button type="button" class="xcard" id="xshare"><span class="xe" data-ic="share"></span><b>내 위치 공유</b><small>만날 장소 링크 보내기</small></button>
   <a class="xcard" href="#feedback"><span class="xe" data-ic="mail"></span><b>의견 보내기</b><small>오류 신고 · 후기</small></a>
  </div>
- <h3 class="sec">첫차·막차 <span class="xtag">임시</span></h3>
- <div class="xbox"><ul class="xlist">
-  <li><span>도시철도 1호선 (대전역)</span><small>첫차 05:30 무렵 · 막차 24:00 무렵</small></li>
-  <li><span>시내버스</span><small>노선마다 달라요</small></li>
- </ul><p style="font-size:14px;color:var(--sub)">임시 값이에요. 정확한 시간은 대전교통공사에서 확인하세요.</p></div>
  <h3 class="sec">다른 편의시설 <span class="xtag">위치 확인 중</span></h3>
  <div class="xbox"><ul class="xlist">
   <li><span>ATM</span><small>위치 확인 중</small></li>
   <li><span>휴대폰 충전</span><small>위치 확인 중</small></li>
   <li><span>물품보관함</span><small>위치 확인 중</small></li>
   <li><span>흡연구역</span><small>위치 확인 중</small></li>
-  <li><span>대기 의자</span><small>위치 확인 중</small></li>
   <li><span>자동심장충격기(AED)</span><small>위치 확인 중</small></li>
-  <li><span>장애인 화장실</span><small>위치 확인 중</small></li>
  </ul><p style="font-size:14px;color:var(--sub)">현장 확인 후 안내도에 추가돼요.</p></div>
  <h3 class="sec">설정</h3>
  <div class="xbox">
   <div class="xrow"><span>엘리베이터로만 안내</span><button type="button" class="xsw" id="xev" aria-pressed="false" aria-label="엘리베이터로만 안내"></button></div>
   <div class="xrow"><span>음성 안내</span><button type="button" class="xsw" id="xvoice" aria-pressed="false" aria-label="음성 안내"></button></div>
   <div class="xrow"><span>다크 모드 <span class="xtag">임시</span></span><button type="button" class="xsw" id="xdark" aria-pressed="false" aria-label="다크 모드"></button></div>
-  <div class="xrow"><span>홈 화면에 추가</span><button type="button" class="mini" id="xinstall">추가하기</button></div>
  </div>
- <p id="xinsthelp" class="xbox" hidden style="font-size:15px">아이폰: Safari 아래 공유 버튼 → <b>홈 화면에 추가</b><br>갤럭시: Chrome 오른쪽 위 ⋮ → <b>홈 화면에 추가</b><br><span style="color:var(--sub)">인터넷 없이 쓰는 기능(오프라인)은 준비 중이에요.</span></p>
 </div></section>
 <section class="view page" id="v-train"><div class="wrap">
  <a class="back" href="#more">‹ 편의 기능</a>
@@ -3298,7 +3289,8 @@ $('#zme').onclick=()=>{if(!navigator.geolocation){gpsMsg('이 기기는 위치 �
 /* ===== 역사 안내 ===== */
 let fl='f3',fsel=null,pz=null,f3big=true;
 /* 도면 확대: pz={x,y,w,h} (null이면 전체) */
-function fullVB(f){const H=FLOORS[f].h,pad=FLOORS[f].pad||(f==='f3'?150:50);return{x:-pad,y:-60,w:1000+pad*2,h:H+130}}
+const VBC={};function fullVB(f){if(VBC[f])return Object.assign({},VBC[f]);const H=FLOORS[f].h,pad=FLOORS[f].pad||(f==='f3'?150:50);return{x:-pad,y:-60,w:1000+pad*2,h:H+130}}
+function calcVB(){for(const f in FLOORS){try{delete VBC[f];const d=document.createElement('div');d.style.cssText='position:absolute;left:-99999px;top:0;width:1200px;visibility:hidden';d.innerHTML=planSVG(f);document.body.appendChild(d);const sv=d.querySelector('svg'),bb=sv.getBBox();d.remove();if(bb.width>100)VBC[f]={x:Math.floor(bb.x-14),y:Math.floor(bb.y-14),w:Math.ceil(bb.width+28),h:Math.ceil(bb.height+28)}}catch(e){}}}
 function pzApply(){const sv=$('#plan svg');if(!sv)return;const v=pz||fullVB(fl);sv.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);$('#plan').classList.toggle('zoomed',!!pz);$('#phint').textContent=pz?'끌어서 옮기고, 「전체」를 누르면 처음 크기로 돌아가요.':'두 손가락으로 벌리거나 두 번 톡톡, 또는 + 버튼으로 크게 볼 수 있어요.'}
 function pzClamp(v){const F=fullVB(fl);v.w=Math.min(F.w,Math.max(F.w/6,v.w));v.h=v.w*F.h/F.w;v.x=Math.max(F.x,Math.min(F.x+F.w-v.w,v.x));v.y=Math.max(F.y,Math.min(F.y+F.h-v.h,v.y));return v.w>=F.w-1?null:v}
 function pzZoom(k,fx=.5,fy=.5){const v=pz?{...pz}:fullVB(fl),nw=v.w*k,nh=v.h*k;pz=pzClamp({x:v.x+(v.w-nw)*fx,y:v.y+(v.h-nh)*fy,w:nw,h:nh});pzApply()}
@@ -3368,14 +3360,13 @@ function fitPlans(){document.querySelectorAll('.plan svg g.rm').forEach(g=>{cons
   t.setAttribute('transform',`translate(${tx} ${ty}) scale(${sc.toFixed(3)}) translate(${-cx} ${-cy})`)}})}
 {let fq=0;new MutationObserver(()=>{if(fq)return;fq=1;setTimeout(()=>requestAnimationFrame(()=>{fq=0;fitPlans()}),30)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})}
 function planSVG0(f,o={}){const F=FLOORS[f],H=F.h;let g='';const SK=(1000+2*(F.pad||(f==='f3'?150:50)))/1300;
- if(f==='f3')g+=`<rect x="0" y="0" width="1000" height="90" fill="url(#trk)"/>`;
- if(F.blocks)g+=F.blocks.map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" class="blk"/>`).join('')+(f==='f3'?`<text x="75" y="138" text-anchor="middle" font-size="20" class="blkt">${XLF!==1?'🚫':'통행 불가'}</text>`:'');
+ if(F.blocks)g+=F.blocks.map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" class="blk"/>`).join('');
  if(F.walk){const bg=F.walkBg||[0,0,1000,H],rr=w=>`x="${w[0]}" y="${w[1]}" width="${w[2]}" height="${w[3]}" rx="${Math.round((w[4]??18)*SK)}"`;
   g+=`<rect x="${bg[0]}" y="${bg[1]}" width="${bg[2]}" height="${bg[3]}" class="blk"/>`+F.walk.map(w=>`<rect ${rr(w)} class="walkS"/>`).join('')+F.walk.map(w=>`<rect ${rr(w)} class="walkF"/>`).join('');
   if(F.walkLab)g+=`<text x="${F.walkLab[0]}" y="${F.walkLab[1]}" text-anchor="end" dominant-baseline="middle" font-size="${XLF!==1?40:17}" data-xl="1" class="walkt">${XLF!==1?'🚶':'🚶 다닐 수 있는 길'}</text>`;
-  if(F.blockLab)g+=`<text x="${F.blockLab[0]}" y="${F.blockLab[1]}" text-anchor="middle" font-size="${XLF!==1?46:24}" data-xl="1" class="blkt">${XLF!==1?'🚫':'통행 불가'}</text>`}
+}
  if(F.walls&&!F.walk)g+=`<path d="${F.walls}" class="wall"/>`;
- if(F.top)g+=`<text x="${o.zx?(o.zx[0]+o.zx[1])/2:500}" y="-22" text-anchor="middle" font-size="${XLF!==1?40:19}" data-xl="1" font-weight="700" fill="var(--sub)">${XLF!==1?'🚆 ↑':esc(F.top)+' ↑'}</text>`;
+
  g+=F.rooms.filter(r=>r.r||r.p).map(r=>{const on=(r.id===o.sel||r.id===o.dest)?' on':'',dim=o.path&&r.id!==o.dest&&r.id!==o.via?' dim':'';
   const shape=r.p?`<polygon points="${r.p}"/>`:`<rect x="${r.r[0]}" y="${r.r[1]}" width="${r.r[2]}" height="${r.r[3]}" rx="10"/>`;
   const cx=r.p?r.lx:r.r[0]+r.r[2]/2,cy=r.p?r.ly:r.r[1]+r.r[3]/2;
@@ -3390,7 +3381,7 @@ function planSVG0(f,o={}){const F=FLOORS[f],H=F.h;let g='';const SK=(1000+2*(F.p
   g+=o.mid?`<circle cx="${e[0]}" cy="${e[1]}" r="15" class="via-dot"/>`:`<g class="dest-pin" transform="translate(${e[0]} ${e[1]})"><path d="M0 0c-14-18-22-28-22-40a22 22 0 0 1 44 0c0 12-8 22-22 40z"/><circle cy="-40" r="8" fill="#fff"/></g>`}
  if(o.extra)g+=o.extra;
  if(!o.path&&o.here){const q=o.here;g+=`<g class="here"><circle cx="${q.x}" cy="${q.y}" r="34" class="pulse"/><circle cx="${q.x}" cy="${q.y}" r="16"/><text x="${q.x}" y="${q.y+62}" text-anchor="middle" font-size="${XLF!==1?44:26}" data-xl="1">${XLF!==1?'📍':'현재 위치'}</text></g>`}
- const pad=FLOORS[f].pad||(f==='f3'?150:50);let vbx=o.zx?`${o.zx[0]} -60 ${o.zx[1]-o.zx[0]} ${H+130}`:`${-pad} -60 ${1000+pad*2} ${H+130}`;
+ const pad=FLOORS[f].pad||(f==='f3'?150:50);const FV=fullVB(f);let vbx=o.zx?`${o.zx[0]} ${FV.y} ${o.zx[1]-o.zx[0]} ${FV.h}`:`${FV.x} ${FV.y} ${FV.w} ${FV.h}`;
  if(o.crop){const xs=o.crop.map(p=>p[0]),ys=o.crop.map(p=>p[1]);let x0=Math.min(...xs)-150,x1=Math.max(...xs)+150,y0=Math.min(...ys)-170,y1=Math.max(...ys)+130;if(x1-x0<620){const c=(x0+x1)/2;x0=c-310;x1=c+310}if(y1-y0<420){const c=(y0+y1)/2;y0=c-210;y1=c+210}vbx=`${x0} ${y0} ${x1-x0} ${y1-y0}`}
  return `<svg viewBox="${vbx}" role="img" aria-label="${F.n} 평면 안내도"${o.path?' class="routing"':''}><defs><pattern id="trk" width="1000" height="18" patternUnits="userSpaceOnUse"><line x1="0" y1="9" x2="1000" y2="9" stroke="var(--rail)" stroke-width="2"/></pattern><pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#f0f2f5"/><line x1="0" y1="0" x2="0" y2="16" stroke="#e1e5ea" stroke-width="4"/></pattern></defs><rect x="-10" y="-10" width="1020" height="${H+20}" rx="18" fill="#f7f8fa" stroke="#dfe3ea" stroke-width="2"/>${g}</svg>`}
 /* ===== 경로 계산 ===== */
@@ -3444,7 +3435,7 @@ function renderHome(){const el=$('#homebody');
  <form class="search dsearch" id="dsf" role="search"><input id="dq" type="search" placeholder="어디로 갈까요?" aria-label="목적지 검색" autocomplete="off"><button type="submit" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
  <ul class="dres" id="dres"></ul>
  <div class="duo"><button type="button" class="duob" data-sub="freq"><span class="dui">${ic('pin',30)}</span><b>자주 찾는 곳</b><small>화장실 · 매표창구 · 식당가 등</small></button><button type="button" class="duob" data-sub="out"><span class="dui">${ic('door',30)}</span><b>밖으로 나가기</b><small>출구 · 지하철 · 택시·버스</small></button></div>
- <nav class="menus" style="margin-top:14px"><a class="menu" href="#more">${ic('train',26)}<span class="at"><b>편의 기능</b><small>열차·타는 곳 · 도움 연락처 · 설정</small></span></a><a class="menu" href="#qrcodes">${ic('qr',26)}<span class="at"><b>주변 QR 찾기</b><small>역 안 QR 위치 · 여기서 출발</small></span></a></nav>`;
+ <nav class="menus" style="margin-top:14px"><a class="menu" href="#more">${ic('train',26)}<span class="at"><b>편의 기능</b><small>도움 연락처 · 위치 공유 · 설정</small></span></a><a class="menu" href="#qrcodes">${ic('qr',26)}<span class="at"><b>주변 QR 찾기</b><small>역 안 QR 위치 · 여기서 출발</small></span></a></nav>`;
  $('#dq').addEventListener('input',e=>searchDest(e.target.value));
  $('#dsf').addEventListener('submit',e=>{e.preventDefault();const b=$('#dres button');if(b)b.click()});
  syncBack()}
@@ -3683,6 +3674,8 @@ $('#qrbody').addEventListener('click',async e=>{const b=e.target.closest('[data-
  Object.assign(DICT,{"기차 타러 가기 · 승강장 안내": ["Go to your train · Platform guide", "去乘车 · 站台指引", "列車に乗る · 乗り場案内"]});
  Object.assign(DICT,{"화장실 · 매표창구 · 식당가 등": ["Restrooms, tickets, food court…", "卫生间 · 售票处 · 美食街等", "トイレ・切符売り場・レストラン街など"], "가고 싶은 곳을 누르면 길을 보여드려요.": ["Tap a place to see the way.", "点击想去的地方即可查看路线。", "行きたい場所を押すと道を表示します。"]});
  Object.assign(DICT,{"엘리베이터로만 안내해요": ["Elevator-only routes on", "仅电梯路线已开启", "エレベーターのみで案内します"], "계단·에스컬레이터도 함께 안내해요": ["Stairs and escalators included", "将包含楼梯和自动扶梯", "階段・エスカレーターも含めて案内します"]});
+ Object.assign(DICT,{"도움 연락처 · 위치 공유 · 설정": ["Help · Share location · Settings", "求助电话 · 分享位置 · 设置", "問い合わせ · 位置共有 · 設定"]});
+ Object.assign(DICT,{"도움 연락처, 위치 공유, 설정을 모았어요.": ["Help contacts, location sharing and settings.", "汇集了求助电话、位置分享和设置。", "問い合わせ先、位置共有、設定をまとめました。"]});
  Object.assign(DICT,{"큰글씨":["Big text","大字","大文字"],"확대":["Zoom in","放大","拡大"],"축소 (전체)":["Zoom out (all)","缩小(全部)","縮小(全体)"],"엘리베이터로만 안내":["Elevator-only route","仅电梯路线","エレベーターのみ案内"],"QR 붙이는 분께":["For QR installers","QR张贴人员须知","QR設置担当の方へ"],"여기서 출발":["Start here","从这里出发","ここから出発"],"주소 복사":["Copy link","复制链接","リンクをコピー"],"요금":["Fees","费用","料金"],"실제 빈자리 확인":["Check real availability","查看实际空位","実際の空き確認"]});
  PAT.push(["^(\\d+)층 · (.+)$",["$1F · $2","$1层 · $2","$1階 · $2"]]);
  Object.assign(DICT,{"두 손가락으로 벌리거나 두 번 톡톡, 또는 + 버튼으로 크게 볼 수 있어요.":["Pinch, double-tap or press + to zoom in.","双指张开、双击或按 + 放大查看。","2本指で広げるか、ダブルタップ、または + ボタンで拡大できます。"],"끌어서 옮기고, 「전체」를 누르면 처음 크기로 돌아가요.":["Drag to move. Press “All” to reset.","拖动移动，按“全部”恢复原始大小。","ドラッグで移動、「すべて」で元の大きさに戻ります。"],"받은 자료(대전역사 3층 평면도, 층별 피난안내도, 3층 매장 위치도)를 바탕으로 다시 그린 안내도예요. 매장은 바뀔 수 있으니 현장에서 확인하세요.":["Redrawn from the 3F floor plan, evacuation maps and the 3F shop map. Shops may change, so check on site.","根据3层平面图、各层疏散图和3层店铺位置图重新绘制。店铺可能变动，请以现场为准。","3階平面図・各階避難案内図・3階店舗位置図をもとに描き直した案内図です。店舗は変わることがあるので現地で確認してください。"]});
@@ -3825,7 +3818,7 @@ $('#xvoice').addEventListener('click',()=>{voiceOn=!voiceOn;xsSet('dj-voice',voi
 $('#xdark').addEventListener('click',()=>{xsSet('dj-dark',!xsGet('dj-dark',false));applyDark();renderMore()});
 
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
-$('#xinstall').addEventListener('click',async()=>{if(instEv){instEv.prompt();instEv=null;return}$('#xinsthelp').hidden=false});
+
 try{const mf={name:'콕길 · 대전역 길잡이',short_name:'콕길',start_url:location.pathname,display:'standalone',background_color:'#ffffff',theme_color:'#0a2f6b',icons:[{src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#0a2f6b"/><text x="48" y="64" font-size="52" text-anchor="middle">🚄</text></svg>'),sizes:'any',type:'image/svg+xml'}]};
  const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(mf));document.head.appendChild(l);
  if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
@@ -3854,7 +3847,7 @@ $('#trf').addEventListener('submit',e=>{e.preventDefault();const dir=$('#trdir')
 $('#fbf').addEventListener('submit',e=>{e.preventDefault();const a=xsGet('dj-fb',[]);a.push({k:$('#fbk').value,t:$('#fbt').value,at:new Date().toISOString(),from:here?here.id:''});xsSet('dj-fb',a);$('#fbt').value='';$('#fbmsg').textContent=`고마워요! 이 기기에 저장했어요. (저장된 의견 ${a.length}개 · 서버 전송은 준비 중)`});
 
 
-document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic,24));
+calcVB();document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic,24));
 render();renderStation();renderTour();route();
 window.__dbg={get follow(){return follow}};
 }

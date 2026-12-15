@@ -121,9 +121,9 @@ dl.kv dt{color:var(--sub)}dl.kv dd{margin:0}
 .plan svg{min-width:810px}.plan.wide svg{min-width:960px}.plan.crop svg{min-width:0;max-height:52vh;margin:0 auto}
 .hint{font-size:15px;color:var(--sub);margin:6px 2px 0}
 .pzwrap{position:relative}
-.pzbtn{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:2}
-.pzbtn button{width:46px;height:44px;border:0;border-bottom:1px solid var(--line);background:#fff;color:var(--ink);font-size:24px;cursor:pointer}
-.pzbtn button:last-child{border:0;font-size:14px;font-weight:900;color:var(--acc)}
+.pzbtn{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:2}
+.pzbtn button{width:34px;height:32px;border:0;border-bottom:1px solid var(--line);background:#fff;color:var(--ink);font-size:19px;line-height:1;cursor:pointer;padding:0}
+.pzbtn button:last-child{border:0;font-size:11px;font-weight:900;color:var(--acc)}
 .f3mode{display:flex;gap:6px;margin:0 0 8px}.f3mode[hidden]{display:none}.f3mode button{flex:1;min-height:42px;border:1px solid #d7deea;border-radius:12px;background:#fff;color:var(--ink);font-size:15px;font-weight:800;cursor:pointer}.f3mode button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .plan.zplan{touch-action:pan-y}.plan.zplan.hscroll{overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;margin:0 -16px;border-radius:0;border-left:0;border-right:0}.plan.zplan.hscroll svg{width:230%;height:auto;min-height:0;max-height:none;max-width:none}.plan.zplan.zoomed{touch-action:none}
 .plan.zplan{overflow:hidden;padding:6px}.plan.zplan svg{min-width:0;max-height:62vh;margin:0 auto}
@@ -265,7 +265,10 @@ td.n{text-align:right;white-space:nowrap}
 .dres .dn{display:flex;flex-direction:column;line-height:1.25}.dres .dn small{font-size:14px;color:var(--sub);font-weight:500}
 .dres .none{padding:10px;color:var(--sub);font-size:17px}
 .sec{margin:22px 0 10px;font-size:16px;color:var(--sub);font-weight:700}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tiles .tile{min-height:88px}.tiles .tile span{font-size:15px;text-align:center;line-height:1.25}
+.freqg .tiles{grid-template-columns:1fr 1fr;gap:10px}.freqg .tile{flex-direction:row;justify-content:flex-start;gap:12px;min-height:76px;padding:14px 16px}.freqg .tile svg{flex:none}.freqg .tile span{font-size:18px;text-align:left}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.duob{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:150px;padding:18px 16px;border:1px solid #dbe3f0;border-radius:20px;background:#fff;box-shadow:0 2px 8px rgba(10,47,107,.07);font:inherit;color:var(--ink);text-align:left;cursor:pointer}.duob:active{transform:scale(.98)}.duob .dui{width:52px;height:52px;border-radius:15px;background:var(--acc2);color:var(--acc);display:grid;place-items:center;margin-bottom:4px}.duob b{font-size:21px;letter-spacing:-.3px;line-height:1.2}.duob small{font-size:14px;color:var(--sub);line-height:1.35}
+.bigplat{display:flex;align-items:center;gap:16px;width:100%;min-height:150px;margin:4px 0 14px;padding:22px 20px;border:0;border-radius:22px;background:linear-gradient(135deg,#0a2f6b,#1d5bd8);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(10,47,107,.28)}.bigplat:active{transform:scale(.985)}.bigplat .bpi{flex:none;width:76px;height:76px;border-radius:20px;background:rgba(255,255,255,.16);display:grid;place-items:center}.bigplat .bpt{flex:1;display:flex;flex-direction:column;gap:6px}.bigplat b{font-size:32px;line-height:1.1;letter-spacing:-.5px}.bigplat small{font-size:16px;opacity:.9}.bigplat .bpg{font-size:40px;line-height:1;opacity:.85}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;padding:10px 4px;border:1px solid #e1e6ef;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(10,47,107,.06);color:var(--ink);cursor:pointer;font-size:16px;font-weight:700;line-height:1.2;text-align:center}
 .tile svg{color:var(--acc)}.tile small{font-size:15px;font-weight:500;color:var(--sub);margin-top:-4px}
 .tile.open{background:var(--acc2);box-shadow:inset 0 0 0 2px var(--acc)}
@@ -613,10 +616,10 @@ html[data-theme=dark] img{filter:invert(1) hue-rotate(180deg)}
  </ul><p style="font-size:14px;color:var(--sub)">현장 확인 후 안내도에 추가돼요.</p></div>
  <h3 class="sec">설정</h3>
  <div class="xbox">
+  <div class="xrow"><span>엘리베이터로만 안내</span><button type="button" class="xsw" id="xev" aria-pressed="false" aria-label="엘리베이터로만 안내"></button></div>
   <div class="xrow"><span>음성 안내</span><button type="button" class="xsw" id="xvoice" aria-pressed="false" aria-label="음성 안내"></button></div>
   <div class="xrow"><span>다크 모드 <span class="xtag">임시</span></span><button type="button" class="xsw" id="xdark" aria-pressed="false" aria-label="다크 모드"></button></div>
   <div class="xrow"><span>홈 화면에 추가</span><button type="button" class="mini" id="xinstall">추가하기</button></div>
-  <div class="xrow"><span>즐겨찾기·최근 기록 지우기</span><button type="button" class="mini" id="xclear">지우기</button></div>
  </div>
  <p id="xinsthelp" class="xbox" hidden style="font-size:15px">아이폰: Safari 아래 공유 버튼 → <b>홈 화면에 추가</b><br>갤럭시: Chrome 오른쪽 위 ⋮ → <b>홈 화면에 추가</b><br><span style="color:var(--sub)">인터넷 없이 쓰는 기능(오프라인)은 준비 중이에요.</span></p>
 </div></section>
@@ -3428,6 +3431,7 @@ function hereBox(){return here?`<div class="herecard"><span class="hdot"></span>
 function tileGrid(list){return `<div class="tiles">${list.map(([d,i])=>`<button type="button" class="tile" data-d="${i}">${ic(d.i,26)}<span>${esc(d.n)}</span>${d.s?`<small>${esc(d.s)}</small>`:''}</button>`).join('')}</div>`}
 function renderSub(){const el=$('#homebody');
  if(sub==='plat'){const d=DEST.find(x=>x.pick);el.innerHTML=`<button type="button" class="back" data-back>‹ 처음으로</button><h2 class="t">몇 번 홈으로 가세요?</h2><p class="lead">승차권이나 전광판에 적힌 타는 곳 번호를 고르세요.</p><div class="bigpick">${d.pick.map(id=>`<button type="button" class="trow" data-go="f3|${id}"><span class="tbadge ${/상행/.test(findRoom('f3',id).dir||'')?'up':'dn'}">${/상행/.test(findRoom('f3',id).dir||'')?'상행':'하행'}</span><b>${esc(findRoom('f3',id).n)}</b><small class="pdir">${esc((findRoom('f3',id).dir||'').split(' · ')[1]||'')}</small><span class="tgo">›</span></button>`).join('')}</div>`;return}
+ if(sub==='freq'){el.innerHTML=`<button type="button" class="back" data-back>‹ 처음으로</button><h2 class="t">자주 찾는 곳</h2><p class="lead">가고 싶은 곳을 누르면 길을 보여드려요.</p><div class="freqg">${tileGrid(DEST.map((d,i)=>[d,i]).filter(([d])=>!d.g&&d.n!=='타는 곳'))}</div>`;return}
  if(sub==='out'){el.innerHTML=`<button type="button" class="back" data-back>‹ 처음으로</button><h2 class="t">밖으로 나가기</h2><p class="lead">나갈 곳을 고르면 그 출구까지 길을 보여드려요.</p><ul class="qlist">${DEST.map((d,i)=>[d,i]).filter(([d])=>d.g==='out').map(([d,i])=>`<li><button type="button" data-d="${i}"><span class="oi">${ic(d.i,22)}</span><span><b>${esc(d.n)}</b><small>${esc(d.s||'')}</small></span></button></li>`).join('')}</ul>`}}
 const d0=i=>DEST[i];
 function renderHome(){const el=$('#homebody');
@@ -3435,13 +3439,12 @@ function renderHome(){const el=$('#homebody');
  if(goal&&follow){renderFollow();syncBack();return}
  if(goal){renderRoute();syncBack();return}
  if(sub){renderSub();syncBack();return}
- el.innerHTML=`${evBox()}
+ el.innerHTML=`
+ ${(()=>{const pi=DEST.findIndex(d=>d.n==='타는 곳');return pi<0?'':`<button type="button" class="bigplat" data-d="${pi}"><span class="bpi">${ic('train',44)}</span><span class="bpt"><b>타는 곳</b><small>기차 타러 가기 · 승강장 안내</small></span><span class="bpg">›</span></button>`})()}
  <form class="search dsearch" id="dsf" role="search"><input id="dq" type="search" placeholder="어디로 갈까요?" aria-label="목적지 검색" autocomplete="off"><button type="submit" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
  <ul class="dres" id="dres"></ul>
- ${favHTML()}
- <h3 class="sec">자주 찾는 곳</h3>
- ${tileGrid(DEST.map((d,i)=>[d,i]).filter(([d])=>!d.g))}
- <nav class="menus" style="margin-top:16px"><button type="button" class="menu" data-sub="out">${ic('door',26)}<span class="at"><b>밖으로 나가기</b><small>출구 · 지하철 · 택시·버스</small></span></button><a class="menu" href="#qrcodes">${ic('qr',26)}<span class="at"><b>주변 QR 찾기</b><small>역 안 QR 위치 · 여기서 출발</small></span></a><a class="menu" href="#more">${ic('train',26)}<span class="at"><b>편의 기능</b><small>열차·타는 곳 · 도움 연락처 · 설정</small></span></a></nav>`;
+ <div class="duo"><button type="button" class="duob" data-sub="freq"><span class="dui">${ic('pin',30)}</span><b>자주 찾는 곳</b><small>화장실 · 매표창구 · 식당가 등</small></button><button type="button" class="duob" data-sub="out"><span class="dui">${ic('door',30)}</span><b>밖으로 나가기</b><small>출구 · 지하철 · 택시·버스</small></button></div>
+ <nav class="menus" style="margin-top:14px"><a class="menu" href="#more">${ic('train',26)}<span class="at"><b>편의 기능</b><small>열차·타는 곳 · 도움 연락처 · 설정</small></span></a><a class="menu" href="#qrcodes">${ic('qr',26)}<span class="at"><b>주변 QR 찾기</b><small>역 안 QR 위치 · 여기서 출발</small></span></a></nav>`;
  $('#dq').addEventListener('input',e=>searchDest(e.target.value));
  $('#dsf').addEventListener('submit',e=>{e.preventDefault();const b=$('#dres button');if(b)b.click()});
  syncBack()}
@@ -3485,7 +3488,7 @@ function renderRoute(){const el=$('#homebody'),P=goal.plan;
    <div class="tkt-m"><span>약 ${mins}분</span><i></i><small>${meters(P.len)}m${P.legs.length>1?` · 층 이동 ${P.legs.length-1}번`:''}</small></div>
    <div class="tkt-s r"><small>도착</small><b>${esc(P.dest.n)}</b><em>${arrTxt.replace(' 도착','')}</em></div></div></div>
  <div id="livebox"><button type="button" class="livebtn" data-live>${ic('pin',22)} 실시간 안내 시작</button></div>
- <div class="ractions"><button type="button" data-say aria-pressed="false">${ic('sound',18)} <span class="sl">소리로 듣기</span></button>${goal.fid?`<button type="button" data-fav aria-pressed="${isFav(goal.fid[0],goal.fid[1])}">${ic('star',18)} 즐겨찾기</button>`:''}<button type="button" data-share>${ic('share',18)} 공유</button></div>
+ <div class="ractions"><button type="button" data-say aria-pressed="false">${ic('sound',18)} <span class="sl">소리로 듣기</span></button><button type="button" data-share>${ic('share',18)} 공유</button></div>
  <div id="legbox">${legBoxHTML(P)}</div>
  <details class="rsdet"><summary>글로 된 길 안내 보기 <span>${steps.length}단계</span></summary><ol class="rsteps">${steps.map(s=>`<li class="${s.move?'mv':''}${s.end?' end':''}">${s.t}</li>`).join('')}</ol></details>
  ${goal.d&&goal.d.out?`<button type="button" class="outbtn" data-out="${goal.d.out}">${ic('pin',20)} 밖으로 나가서 주변 지도에서 보기</button>`:''}
@@ -3677,6 +3680,9 @@ $('#qrbody').addEventListener('click',async e=>{const b=e.target.closest('[data-
  Object.assign(DICT,{"멈추기": ["Stop", "停止", "停止"], "이 기기·브라우저는 음성 안내를 지원하지 않아요.": ["This device or browser doesn't support voice guidance.", "此设备或浏览器不支持语音导航。", "この端末・ブラウザは音声案内に対応していません。"], "읽을 안내가 없어요.": ["Nothing to read.", "没有可朗读的内容。", "読み上げる案内がありません。"], "음성을 재생하지 못했어요. 소리 설정이나 무음 모드를 확인해 주세요.": ["Couldn't play audio. Check your volume or silent mode.", "无法播放语音。请检查音量或静音模式。", "音声を再生できませんでした。音量やマナーモードを確認してください。"], "음성을 재생하지 못했어요.": ["Couldn't play audio.", "无法播放语音。", "音声を再生できませんでした。"]});
  Object.assign(DICT,{"에스컬레이터 안전 주의": ["Escalator safety", "自动扶梯安全提示", "エスカレーター安全注意"], "손잡이를 꼭 잡고, 걷거나 뛰지 마세요. 큰 짐·유모차·휠체어는 엘리베이터를 이용하세요.": ["Hold the handrail and don't walk or run. Use the elevator with large luggage, strollers or wheelchairs.", "请握紧扶手，不要行走或奔跑。携带大件行李、婴儿车或轮椅请乘电梯。", "手すりにつかまり、歩いたり走ったりしないでください。大きな荷物・ベビーカー・車いすはエレベーターをご利用ください。"]});
  Object.assign(DICT,{"어떻게 안내할까요?": ["How should we guide you?", "如何为您导航？", "どのように案内しますか？"], "휠체어·유모차·큰 짐이 있으면 켜 주세요.": ["Turn on if you have a wheelchair, stroller or large luggage.", "如有轮椅、婴儿车或大件行李请开启。", "車いす・ベビーカー・大きな荷物があればオンにしてください。"], "계단과 에스컬레이터 없이 안내해요.": ["We'll guide you without stairs or escalators.", "将避开楼梯和自动扶梯为您导航。", "階段とエスカレーターを使わずに案内します。"], "길찾기 시작": ["Start", "开始导航", "道案内を開始"]});
+ Object.assign(DICT,{"기차 타러 가기 · 승강장 안내": ["Go to your train · Platform guide", "去乘车 · 站台指引", "列車に乗る · 乗り場案内"]});
+ Object.assign(DICT,{"화장실 · 매표창구 · 식당가 등": ["Restrooms, tickets, food court…", "卫生间 · 售票处 · 美食街等", "トイレ・切符売り場・レストラン街など"], "가고 싶은 곳을 누르면 길을 보여드려요.": ["Tap a place to see the way.", "点击想去的地方即可查看路线。", "行きたい場所を押すと道を表示します。"]});
+ Object.assign(DICT,{"엘리베이터로만 안내해요": ["Elevator-only routes on", "仅电梯路线已开启", "エレベーターのみで案内します"], "계단·에스컬레이터도 함께 안내해요": ["Stairs and escalators included", "将包含楼梯和自动扶梯", "階段・エスカレーターも含めて案内します"]});
  Object.assign(DICT,{"큰글씨":["Big text","大字","大文字"],"확대":["Zoom in","放大","拡大"],"축소 (전체)":["Zoom out (all)","缩小(全部)","縮小(全体)"],"엘리베이터로만 안내":["Elevator-only route","仅电梯路线","エレベーターのみ案内"],"QR 붙이는 분께":["For QR installers","QR张贴人员须知","QR設置担当の方へ"],"여기서 출발":["Start here","从这里出发","ここから出発"],"주소 복사":["Copy link","复制链接","リンクをコピー"],"요금":["Fees","费用","料金"],"실제 빈자리 확인":["Check real availability","查看实际空位","実際の空き確認"]});
  PAT.push(["^(\\d+)층 · (.+)$",["$1F · $2","$1层 · $2","$1階 · $2"]]);
  Object.assign(DICT,{"두 손가락으로 벌리거나 두 번 톡톡, 또는 + 버튼으로 크게 볼 수 있어요.":["Pinch, double-tap or press + to zoom in.","双指张开、双击或按 + 放大查看。","2本指で広げるか、ダブルタップ、または + ボタンで拡大できます。"],"끌어서 옮기고, 「전체」를 누르면 처음 크기로 돌아가요.":["Drag to move. Press “All” to reset.","拖动移动，按“全部”恢复原始大小。","ドラッグで移動、「すべて」で元の大きさに戻ります。"],"받은 자료(대전역사 3층 평면도, 층별 피난안내도, 3층 매장 위치도)를 바탕으로 다시 그린 안내도예요. 매장은 바뀔 수 있으니 현장에서 확인하세요.":["Redrawn from the 3F floor plan, evacuation maps and the 3F shop map. Shops may change, so check on site.","根据3层平面图、各层疏散图和3层店铺位置图重新绘制。店铺可能变动，请以现场为准。","3階平面図・各階避難案内図・3階店舗位置図をもとに描き直した案内図です。店舗は変わることがあるので現地で確認してください。"]});
@@ -3813,10 +3819,11 @@ async function shareHere(){const q=here||QR[0],url=location.origin+location.path
 $('#xshare').addEventListener('click',shareHere);
 /* 설정 */
 const sw=(id,v)=>$(id).setAttribute('aria-pressed',v);
-function renderMore(){sw('#xvoice',voiceOn);sw('#xdark',xsGet('dj-dark',false))}
+function renderMore(){sw('#xev',evOnly);sw('#xvoice',voiceOn);sw('#xdark',xsGet('dj-dark',false))}
+$('#xev').addEventListener('click',()=>{evOnly=!evOnly;try{localStorage.setItem('dj-ev',evOnly?'1':'0')}catch(e){}renderMore();toast(evOnly?'엘리베이터로만 안내해요':'계단·에스컬레이터도 함께 안내해요')});
 $('#xvoice').addEventListener('click',()=>{voiceOn=!voiceOn;xsSet('dj-voice',voiceOn);renderMore();if(voiceOn)say('음성 안내를 켰어요')});
 $('#xdark').addEventListener('click',()=>{xsSet('dj-dark',!xsGet('dj-dark',false));applyDark();renderMore()});
-$('#xclear').addEventListener('click',()=>{xsSet('dj-fav',[]);xsSet('dj-recent',[]);toast('지웠어요')});
+
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
 $('#xinstall').addEventListener('click',async()=>{if(instEv){instEv.prompt();instEv=null;return}$('#xinsthelp').hidden=false});
 try{const mf={name:'콕길 · 대전역 길잡이',short_name:'콕길',start_url:location.pathname,display:'standalone',background_color:'#ffffff',theme_color:'#0a2f6b',icons:[{src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#0a2f6b"/><text x="48" y="64" font-size="52" text-anchor="middle">🚄</text></svg>'),sizes:'any',type:'image/svg+xml'}]};

@@ -30,7 +30,7 @@ button,a,input{font:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* 상단 앱바 */
 header{display:flex;align-items:center;gap:10px;height:58px;padding:0 12px 0 16px;background:var(--navy);color:#fff;z-index:8;position:relative}
-.hctl{margin-left:auto;display:flex;align-items:center;gap:4px}
+.hctl{margin-left:auto;display:flex;align-items:center;gap:4px}.hctl>button,.lang>button{height:30px!important;min-width:0!important;padding:0 8px!important;border-radius:8px!important;font-size:12px!important;letter-spacing:-.2px}.lang>button{font-size:12px!important}.hctl{gap:5px}
 .hctl>button,.lang>button{min-width:38px;height:36px;padding:0 8px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
 .hctl sub,.hctl sup{font-size:11px}
 .lang{position:relative}.langmenu{position:absolute;right:0;top:42px;z-index:20;min-width:140px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);overflow:hidden}
@@ -463,12 +463,12 @@ button.menu{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}.men
 .xres{margin-top:12px;padding:14px;border-radius:14px;background:var(--acc2)}
 .xres .xplat{font-size:28px;font-weight:900;color:var(--navy)}.xres .xok{color:#15803d;font-weight:800}.xres .xwarn{color:#b45309;font-weight:800}.xres .xbad{color:#b91c1c;font-weight:800}
 .xbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.xbtns>*{flex:1 1 140px}
-.ractions{display:flex;gap:8px;margin:10px 0}.ractions button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.escwarn{display:flex;gap:12px;align-items:flex-start;margin:4px 0 12px;padding:14px 16px;border-radius:14px;background:#fff4e5;border:1.5px solid #f5a524;color:#7a3e00}.escwarn .ewi{flex:none;width:28px;height:28px;border-radius:50%;background:#f59e0b;color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center}.escwarn b{display:block;font-size:17px;margin-bottom:2px}.escwarn p{margin:0;font-size:15px;line-height:1.45}.ractions{display:flex;gap:8px;margin:10px 0}.ractions button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .ractions button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.ractions button svg{color:var(--acc)}.favs button{display:inline-flex;align-items:center;gap:5px}.favs .fav svg{color:#e0a400;fill:#ffd34d}.startbar .sbi{color:var(--acc);display:flex}.ractions button:active{transform:scale(.97);background:var(--acc2)}.ractions button[data-say][aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}.ractions button[data-say][aria-pressed=true] svg{color:#fff}.ractions button[aria-pressed=true]{background:#fff4d6;border-color:#f5c451}
 .favs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.favs::-webkit-scrollbar{display:none}
 .favs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
 .xtoast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#1b1f24;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}.xtoast.on{opacity:.95}
-#onb{position:fixed;inset:0;z-index:90;background:rgba(10,47,107,.55);display:grid;place-items:center;padding:20px}
+.onbev{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;font:inherit;color:var(--ink);cursor:pointer;text-align:left}.onbev b{flex:1;font-size:17px}.onbev .oei{display:flex;color:var(--ink)}.onbev[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}.onbev[aria-pressed=true] .xsw{background:var(--acc)}.onbev[aria-pressed=true] .xsw::after{left:25px}.onbc h3{margin:0 0 6px;font-size:21px}.onbc p{margin:0 0 14px;font-size:15px;color:var(--sub);line-height:1.5}#onb{position:fixed;inset:0;z-index:90;background:rgba(10,47,107,.55);display:grid;place-items:center;padding:20px}
 #onb[hidden]{display:none}
 .onbc{width:min(420px,100%);background:#fff;border-radius:22px;padding:26px 22px 18px;text-align:center}
 .onbc .oe{font-size:64px;line-height:1.1}.onbc h3{margin:12px 0 6px;font-size:22px}.onbc p{margin:0 0 16px;font-size:17px;color:var(--sub)}
@@ -616,7 +616,6 @@ html[data-theme=dark] img{filter:invert(1) hue-rotate(180deg)}
   <div class="xrow"><span>음성 안내</span><button type="button" class="xsw" id="xvoice" aria-pressed="false" aria-label="음성 안내"></button></div>
   <div class="xrow"><span>다크 모드 <span class="xtag">임시</span></span><button type="button" class="xsw" id="xdark" aria-pressed="false" aria-label="다크 모드"></button></div>
   <div class="xrow"><span>홈 화면에 추가</span><button type="button" class="mini" id="xinstall">추가하기</button></div>
-  <div class="xrow"><span>사용법 다시 보기</span><button type="button" class="mini" id="xonb">보기</button></div>
   <div class="xrow"><span>즐겨찾기·최근 기록 지우기</span><button type="button" class="mini" id="xclear">지우기</button></div>
  </div>
  <p id="xinsthelp" class="xbox" hidden style="font-size:15px">아이폰: Safari 아래 공유 버튼 → <b>홈 화면에 추가</b><br>갤럭시: Chrome 오른쪽 위 ⋮ → <b>홈 화면에 추가</b><br><span style="color:var(--sub)">인터넷 없이 쓰는 기능(오프라인)은 준비 중이에요.</span></p>
@@ -661,7 +660,7 @@ html[data-theme=dark] img{filter:invert(1) hue-rotate(180deg)}
  </form><p id="fbmsg" style="font-size:15px;color:var(--sub)"></p></div>
  <small class="note">서버로 보내는 기능은 준비 중이에요. 지금은 이 기기에만 저장돼요.</small>
 </div></section>
-<div id="onb" hidden><div class="onbc" role="dialog" aria-modal="true" aria-label="사용법"><div id="onbin"></div><div class="onbdots" id="onbdots"></div><div class="onbb"><button type="button" class="xbtn sub" id="onbskip">건너뛰기</button><button type="button" class="xbtn" id="onbnext">다음</button></div></div></div>
+<div id="onb" hidden><div class="onbc" role="dialog" aria-modal="true" aria-labelledby="onbt"><h3 id="onbt">어떻게 안내할까요?</h3><p>휠체어·유모차·큰 짐이 있으면 켜 주세요.<br>계단과 에스컬레이터 없이 안내해요.</p><button type="button" class="onbev" id="onbev" aria-pressed="false"><span class="oei" data-ic="elev"></span><b>엘리베이터로만 안내</b><i class="xsw" aria-hidden="true"></i></button><button type="button" class="xbtn" id="onbgo" style="width:100%">길찾기 시작</button></div></div>
 <div class="xtoast" id="xtoast" role="status"></div>
 <section class="view page" id="v-tour"><div class="wrap" id="tourbody"></div></section>
 <div id="fdetail" aria-live="polite"></div>
@@ -3436,13 +3435,13 @@ function renderHome(){const el=$('#homebody');
  if(goal&&follow){renderFollow();syncBack();return}
  if(goal){renderRoute();syncBack();return}
  if(sub){renderSub();syncBack();return}
- el.innerHTML=`<div class="startbar"><span class="sbi">${ic('pin',18)}</span><span class="sbl">출발</span><b>${esc(here.n)}</b><a href="#qrcodes">변경</a></div>${evBox()}
+ el.innerHTML=`${evBox()}
  <form class="search dsearch" id="dsf" role="search"><input id="dq" type="search" placeholder="어디로 갈까요?" aria-label="목적지 검색" autocomplete="off"><button type="submit" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
  <ul class="dres" id="dres"></ul>
  ${favHTML()}
  <h3 class="sec">자주 찾는 곳</h3>
  ${tileGrid(DEST.map((d,i)=>[d,i]).filter(([d])=>!d.g))}
- <nav class="menus" style="margin-top:16px"><button type="button" class="menu" data-sub="out">${ic('door',26)}<span class="at"><b>밖으로 나가기</b><small>출구 · 지하철 · 택시·버스</small></span></button><a class="menu" href="#station">${ic('info',26)}<span class="at"><b>층별 안내도</b><small>1층~4층 전체 보기</small></span></a><a class="menu" href="#qrcodes">${ic('qr',26)}<span class="at"><b>주변 QR 찾기</b><small>역 안 QR 위치 · 여기서 출발</small></span></a><a class="menu" href="#more">${ic('train',26)}<span class="at"><b>편의 기능</b><small>열차·타는 곳 · 도움 연락처 · 설정</small></span></a></nav>`;
+ <nav class="menus" style="margin-top:16px"><button type="button" class="menu" data-sub="out">${ic('door',26)}<span class="at"><b>밖으로 나가기</b><small>출구 · 지하철 · 택시·버스</small></span></button><a class="menu" href="#qrcodes">${ic('qr',26)}<span class="at"><b>주변 QR 찾기</b><small>역 안 QR 위치 · 여기서 출발</small></span></a><a class="menu" href="#more">${ic('train',26)}<span class="at"><b>편의 기능</b><small>열차·타는 곳 · 도움 연락처 · 설정</small></span></a></nav>`;
  $('#dq').addEventListener('input',e=>searchDest(e.target.value));
  $('#dsf').addEventListener('submit',e=>{e.preventDefault();const b=$('#dres button');if(b)b.click()});
  syncBack()}
@@ -3479,7 +3478,8 @@ function renderRoute(){const el=$('#homebody'),P=goal.plan;
  const steps=[];P.legs.forEach((l,i)=>{steps.push({t:`${FLN(l.fl)}에서 <b>${esc(l.to)}</b> 쪽으로 약 ${meters(l.w.len)}m 걸어가세요.`,leg:i});
   if(l.link){const up=fnum(l.link.to[0])>fnum(l.fl);steps.push({t:`<b>${esc(jRo(l.link.k))}</b> ${up?FLN(l.link.to[0])+'에 올라가세요':jRo(FLN(l.link.to[0]))+' 내려가세요'}.`,move:1})}});
  steps.push({t:`<b>${esc(P.dest.n)}</b> 도착${goal.d&&goal.d.note?` · ${esc(goal.d.note)}`:''}`,end:1});
- el.innerHTML=`<button type="button" class="back" data-back>‹ 다른 곳 고르기</button>
+ const hasEsc=P.legs.some(l=>l.link&&l.link.k==='에스컬레이터')||P.dest.k==='plat'||(here&&/홈|승강장/.test(here.n||''));
+ el.innerHTML=`<button type="button" class="back" data-back>‹ 다른 곳 고르기</button>${hasEsc?`<div class="escwarn" role="alert"><span class="ewi" aria-hidden="true">!</span><div><b>에스컬레이터 안전 주의</b><p>손잡이를 꼭 잡고, 걷거나 뛰지 마세요. 큰 짐·유모차·휠체어는 엘리베이터를 이용하세요.</p></div></div>`:''}
  <div class="tkt"><div class="tkt-h"><span>콕길 길안내</span><span>${FLN(here.fl)} → ${FLN(P.legs[P.legs.length-1].fl)}</span></div>
   <div class="tkt-b"><div class="tkt-s"><small>출발</small><b>${esc(here.n.replace(/^\d층 /,''))}</b><em>${nowTxt}</em></div>
    <div class="tkt-m"><span>약 ${mins}분</span><i></i><small>${meters(P.len)}m${P.legs.length>1?` · 층 이동 ${P.legs.length-1}번`:''}</small></div>
@@ -3675,6 +3675,8 @@ $('#qrbody').addEventListener('click',async e=>{const b=e.target.closest('[data-
  PAT.unshift(...[["^(.+)에서 걸어서 약 (\\d+)분 · 출발까지 (\\d+)분$", ["About $2 min walk from $1 · $3 min to departure", "从$1步行约$2分钟 · 距发车$3分钟", "$1から徒歩約$2分 · 出発まで$3分"]], ["^여유 있어요 · 약 (\\d+)분 남아요$", ["Plenty of time · about $1 min to spare", "时间充裕 · 约剩$1分钟", "余裕あり · 約$1分残っています"]], ["^조금 서두르세요 · 약 (\\d+)분 남아요$", ["Hurry a little · about $1 min to spare", "请稍快一点 · 约剩$1分钟", "少し急いで · 約$1分残っています"]], ["^고마워요! 이 기기에 저장했어요\\. \\(저장된 의견 (\\d+)개 · 서버 전송은 준비 중\\)$", ["Thanks! Saved on this device. ($1 saved · server sending coming soon)", "谢谢！已保存在本设备。（已保存$1条 · 服务器发送准备中）", "ありがとう！この端末に保存しました。（保存済み$1件 · サーバー送信は準備中）"]], ["^대전역 (.+)에서 만나요$", ["Meet me at $1, Daejeon Station", "在大田站$1见面", "大田駅の$1で会いましょう"]]].map(p=>[new RegExp(p[0]),p[1]]));
  Object.assign(DICT,{"3층 맞이방 오른쪽": ["Right side of 3F concourse", "3层候车厅右侧", "3階コンコース右側"], "가고 싶은 곳을 입력하면 가장 빠른 길을 알려드려요.": ["Enter a destination to get the fastest route.", "输入目的地即可查看最快路线。", "行き先を入力すると最速ルートを案内します。"], "가까운 QR을 카메라로 찍거나 '여기서 출발'을 누르세요.": ["Scan a nearby QR or tap 'Start here'.", "扫描附近的QR码或点击“从这里出发”。", "近くのQRを読み取るか「ここから出発」を押してください。"], "글로 된 길 안내 보기": ["Text directions", "文字导航", "文字で道案内を見る"], "노선도": ["Route map", "线路图", "路線図"], "대전시 꿀파킹 앱": ["Daejeon 'Kkul Parking' app", "大田市“蜜停车”App", "大田市「クルパーキング」アプリ"], "대전역 주요 버스 노선": ["Main bus routes at Daejeon Station", "大田站主要公交线路", "大田駅の主なバス路線"], "대전역 출발": ["From Daejeon Station", "大田站出发", "大田駅出発"], "도시철도 1호선 노선도": ["Subway Line 1 map", "地铁1号线线路图", "地下鉄1号線路線図"], "만날 장소 링크 보내기": ["Send a meeting-point link", "发送见面地点链接", "待ち合わせ場所のリンクを送る"], "설치 안내 (관리자용)": ["Installation guide (staff)", "张贴说明（管理员）", "設置案内（管理者用）"], "시범 화면이에요. 빈자리 숫자는 예시예요.": ["Demo screen. Free-space numbers are examples.", "演示画面，空位数仅为示例。", "デモ画面です。空き台数は例です。"], "실제 혼잡도가 아닌 예시예요.": ["Examples, not real crowd levels.", "示例，并非实际拥挤程度。", "実際の混雑度ではなく例です。"], "안내도 출처": ["Floor plan sources", "平面图来源", "案内図の出典"], "역 안에서 길찾기": ["Directions inside the station", "站内导航", "駅構内の道案内"], "열차를 고르면 타는 곳과 남은 시간을 알려드려요.": ["Pick your train to see the platform and time left.", "选择列车即可查看站台和剩余时间。", "列車を選ぶと乗り場と残り時間を表示します。"], "예상 시간은 성인 평균 걸음(초당 1m) 기준이에요.": ["Times assume average adult walking speed (1 m/s).", "预计时间按成人平均步速（每秒1米）计算。", "所要時間は成人の平均歩行速度（秒速1m）基準です。"], "임시 값이에요. 정확한 시간은 대전교통공사에서 확인하세요.": ["Provisional. Check Daejeon Transportation Corp. for exact times.", "临时值，准确时间请查看大田交通公社。", "仮の値です。正確な時間は大田交通公社で確認してください。"], "즐겨찾기 · 최근": ["Favorites · Recent", "收藏 · 最近", "お気に入り · 最近"], "지도": ["Map", "地图", "地図"], "지하철·버스·택시·주차 안내": ["Subway, bus, taxi and parking", "地铁·公交·出租车·停车指南", "地下鉄・バス・タクシー・駐車案内"], "코레일톡 › 이동·편의 › 주차": ["Korail Talk › Mobility · Convenience › Parking", "Korail Talk › 出行·便利 › 停车", "コレイルトーク › 移動・便利 › 駐車"], "타는 곳 · 남은 시간": ["Platform · Time left", "站台 · 剩余时间", "乗り場 · 残り時間"], "타는 곳은 추정이에요. 승차권과 전광판을 꼭 확인하세요.": ["Platform is an estimate. Always check your ticket and the departure board.", "站台为推测，请务必核对车票和电子屏。", "乗り場は推定です。乗車券と電光掲示板を必ず確認してください。"], "현장 확인 후 안내도에 추가돼요.": ["Will be added to the map after on-site checks.", "现场确认后将加入平面图。", "現地確認後に案内図へ追加されます。"], "지도에서 보기": ["View on map", "在地图上查看", "地図で見る"], "전체 보기": ["View all", "查看全部", "すべて表示"], "사진 보기": ["Photos", "查看照片", "写真を見る"], "사진 보기 ›": ["Photos ›", "查看照片 ›", "写真を見る ›"], "카카오맵": ["Kakao Map", "Kakao地图", "カカオマップ"], "위치": ["Location", "位置", "位置"]});
  Object.assign(DICT,{"멈추기": ["Stop", "停止", "停止"], "이 기기·브라우저는 음성 안내를 지원하지 않아요.": ["This device or browser doesn't support voice guidance.", "此设备或浏览器不支持语音导航。", "この端末・ブラウザは音声案内に対応していません。"], "읽을 안내가 없어요.": ["Nothing to read.", "没有可朗读的内容。", "読み上げる案内がありません。"], "음성을 재생하지 못했어요. 소리 설정이나 무음 모드를 확인해 주세요.": ["Couldn't play audio. Check your volume or silent mode.", "无法播放语音。请检查音量或静音模式。", "音声を再生できませんでした。音量やマナーモードを確認してください。"], "음성을 재생하지 못했어요.": ["Couldn't play audio.", "无法播放语音。", "音声を再生できませんでした。"]});
+ Object.assign(DICT,{"에스컬레이터 안전 주의": ["Escalator safety", "自动扶梯安全提示", "エスカレーター安全注意"], "손잡이를 꼭 잡고, 걷거나 뛰지 마세요. 큰 짐·유모차·휠체어는 엘리베이터를 이용하세요.": ["Hold the handrail and don't walk or run. Use the elevator with large luggage, strollers or wheelchairs.", "请握紧扶手，不要行走或奔跑。携带大件行李、婴儿车或轮椅请乘电梯。", "手すりにつかまり、歩いたり走ったりしないでください。大きな荷物・ベビーカー・車いすはエレベーターをご利用ください。"]});
+ Object.assign(DICT,{"어떻게 안내할까요?": ["How should we guide you?", "如何为您导航？", "どのように案内しますか？"], "휠체어·유모차·큰 짐이 있으면 켜 주세요.": ["Turn on if you have a wheelchair, stroller or large luggage.", "如有轮椅、婴儿车或大件行李请开启。", "車いす・ベビーカー・大きな荷物があればオンにしてください。"], "계단과 에스컬레이터 없이 안내해요.": ["We'll guide you without stairs or escalators.", "将避开楼梯和自动扶梯为您导航。", "階段とエスカレーターを使わずに案内します。"], "길찾기 시작": ["Start", "开始导航", "道案内を開始"]});
  Object.assign(DICT,{"큰글씨":["Big text","大字","大文字"],"확대":["Zoom in","放大","拡大"],"축소 (전체)":["Zoom out (all)","缩小(全部)","縮小(全体)"],"엘리베이터로만 안내":["Elevator-only route","仅电梯路线","エレベーターのみ案内"],"QR 붙이는 분께":["For QR installers","QR张贴人员须知","QR設置担当の方へ"],"여기서 출발":["Start here","从这里出发","ここから出発"],"주소 복사":["Copy link","复制链接","リンクをコピー"],"요금":["Fees","费用","料金"],"실제 빈자리 확인":["Check real availability","查看实际空位","実際の空き確認"]});
  PAT.push(["^(\\d+)층 · (.+)$",["$1F · $2","$1层 · $2","$1階 · $2"]]);
  Object.assign(DICT,{"두 손가락으로 벌리거나 두 번 톡톡, 또는 + 버튼으로 크게 볼 수 있어요.":["Pinch, double-tap or press + to zoom in.","双指张开、双击或按 + 放大查看。","2本指で広げるか、ダブルタップ、または + ボタンで拡大できます。"],"끌어서 옮기고, 「전체」를 누르면 처음 크기로 돌아가요.":["Drag to move. Press “All” to reset.","拖动移动，按“全部”恢复原始大小。","ドラッグで移動、「すべて」で元の大きさに戻ります。"],"받은 자료(대전역사 3층 평면도, 층별 피난안내도, 3층 매장 위치도)를 바탕으로 다시 그린 안내도예요. 매장은 바뀔 수 있으니 현장에서 확인하세요.":["Redrawn from the 3F floor plan, evacuation maps and the 3F shop map. Shops may change, so check on site.","根据3层平面图、各层疏散图和3层店铺位置图重新绘制。店铺可能变动，请以现场为准。","3階平面図・各階避難案内図・3階店舗位置図をもとに描き直した案内図です。店舗は変わることがあるので現地で確認してください。"]});
@@ -3821,11 +3823,14 @@ try{const mf={name:'콕길 · 대전역 길잡이',short_name:'콕길',start_url
  const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(mf));document.head.appendChild(l);
  if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 /* 사용법 */
-const ONB=[['📷','QR을 찍으면 시작','역 안 기둥·안내판의 QR을 휴대폰 카메라로 찍으면 그 자리에서 길찾기가 시작돼요.'],['🧭','가고 싶은 곳을 고르세요','자주 찾는 곳을 누르거나 검색하면 층마다 지도와 걸리는 시간을 보여드려요.'],['🔍','글씨가 작으면 큰글씨','오른쪽 위 큰글씨 버튼으로 글씨를 키울 수 있어요. 언어도 바꿀 수 있어요.']];
-let onbI=0;function onbShow(i){onbI=i;const o=ONB[i];$('#onbin').innerHTML=`<div class="oe">${o[0]}</div><h3>${o[1]}</h3><p>${o[2]}</p>`;$('#onbdots').innerHTML=ONB.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');$('#onbnext').textContent=i===ONB.length-1?'시작하기':'다음';$('#onb').hidden=false}
-function onbClose(){$('#onb').hidden=true;xsSet('dj-onb',true)}
-$('#onbnext').addEventListener('click',()=>onbI<ONB.length-1?onbShow(onbI+1):onbClose());$('#onbskip').addEventListener('click',onbClose);$('#xonb').addEventListener('click',()=>onbShow(0));
-if(!xsGet('dj-onb',false))setTimeout(()=>onbShow(0),400);
+function onbSync(){$('#onbev').setAttribute('aria-pressed',evOnly)}
+function onbShow(){onbSync();$('#onb').hidden=false;setTimeout(()=>$('#onbgo').focus(),50)}
+function onbClose(){$('#onb').hidden=true;xsSet('dj-onb',true);renderHome()}
+$('#onbev').addEventListener('click',()=>{evOnly=!evOnly;try{localStorage.setItem('dj-ev',evOnly?'1':'0')}catch(e){}onbSync()});
+$('#onbgo').addEventListener('click',onbClose);
+$('#onb').addEventListener('click',e=>{if(e.target.id==='onb')onbClose()});
+/* QR을 찍고 들어왔을 때(또는 처음 방문) 한 번 물어봐요 */
+if(/^#qr-/.test(location.hash)||!xsGet('dj-onb',false))setTimeout(onbShow,300);
 /* 열차·타는 곳 */
 const TRP={up:{ktx:'c1',gen:'c2',cb:'c2',gj:'c1'},down:{ktx:'c4',gen:'c3',cb:'c3',gj:'c4'}};
 {const n=new Date(Date.now()+20*60000);$('#trtime').value=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`}
